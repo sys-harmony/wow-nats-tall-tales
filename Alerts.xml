@@ -1,0 +1,26 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.blizzard.com/wow/ui/ ..\FrameXML\UI.xsd">
+    <!--
+        The banners of Nat's Tall Tales: the game's own achievement and legendary loot banners,
+        with our click and hover handlers. Registered in Alerts.lua through
+        AlertFrame:AddQueuedAlertFrameSubSystem, so they stack with the game's other toasts and
+        follow the alert position the player chose.
+    -->
+
+    <!-- Every tale: the game's achievement banner. -->
+    <ContainedAlertFrame name="NatsTallTalesAchievementAlertTemplate" inherits="AchievementAlertFrameTemplate" virtual="true">
+        <Scripts>
+            <OnClick function="NatsTallTalesAlert_OnClick"/>
+            <OnEnter function="NatsTallTalesAlert_OnEnter"/>
+            <OnLeave function="NatsTallTalesAlert_OnLeave"/>
+        </Scripts>
+    </ContainedAlertFrame>
+
+    <!-- The Legend tales: the game's legendary loot banner. -->
+    <ContainedAlertFrame name="NatsTallTalesLegendaryAlertTemplate" inherits="LegendaryItemAlertFrameTemplate" virtual="true">
+        <Scripts>
+            <OnClick function="NatsTallTalesAlert_OnClick"/>
+            <OnEnter function="NatsTallTalesAlert_OnEnter"/>
+            <OnLeave function="NatsTallTalesAlert_OnLeave"/>
+        </Scripts>
+    </ContainedAlertFrame>
+</Ui>

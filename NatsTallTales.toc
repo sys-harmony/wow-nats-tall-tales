@@ -1,0 +1,47 @@
+## Interface: 16001
+## Title: Nat's Tall Tales
+## Title-frFR: Les histoires de pêcheur de Nat
+## Title-deDE: Nats Anglerlatein
+## Title-esES: Las historias de pescador de Nat
+## Title-esMX: Las historias de pescador de Nat
+## Title-ptBR: As histórias de pescador do Nat
+## Title-ruRU: Байки рыбака Ната
+## Title-koKR: 냇의 낚시꾼 허풍
+## Title-zhTW: 納特的漁夫奇談
+## Notes: Absurd achievements for WoW Forever, told by Nat Pagle.
+## Notes-frFR: Des hauts faits absurdes pour WoW Forever, racontés par Nat Pagle.
+## Notes-deDE: Absurde Erfolge für WoW Forever, erzählt von Nat Pagle.
+## Notes-esES: Logros absurdos para WoW Forever, contados por Nat Pagle.
+## Notes-esMX: Logros absurdos para WoW Forever, contados por Nat Pagle.
+## Notes-ptBR: Conquistas absurdas para WoW Forever, contadas por Nat Pagle.
+## Notes-ruRU: Абсурдные достижения для WoW Forever в пересказе Ната Пэгла.
+## Notes-koKR: 냇 페이글이 들려주는 WoW Forever의 엉뚱한 업적.
+## Notes-zhTW: 由納特·帕格講述的 WoW Forever 荒謬成就。
+## Author: sys-harmony
+## Version: @project-version@
+## IconTexture: Interface\Icons\Achievement_Faction_Anglers
+## AddonCompartmentFunc: NatsTallTales_OnAddonCompartmentClick
+## AddonCompartmentFuncOnEnter: NatsTallTales_OnAddonCompartmentEnter
+## AddonCompartmentFuncOnLeave: NatsTallTales_OnAddonCompartmentLeave
+## SavedVariables: NatsTallTalesDB
+## SavedVariablesPerCharacter: NatsTallTalesCharDB
+
+Locales\enUS.lua
+Locales\frFR.lua
+Locales\deDE.lua
+Locales\esES.lua
+Locales\ptBR.lua
+Locales\ruRU.lua
+Locales\koKR.lua
+Locales\zhTW.lua
+
+Feats.lua
+Core.lua
+Alerts.xml
+Alerts.lua
+Nat.lua
+Nat.xml
+Journal.xml
+Journal.lua
+Options.lua
+Minimap.lua

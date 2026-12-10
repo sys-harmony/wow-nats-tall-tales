@@ -1,0 +1,261 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.blizzard.com/wow/ui/ ..\FrameXML\UI.xsd">
+    <!--
+        Tale journal templates. They reuse the art of WoW: Forever's own Legacy window
+        (challenge cards, progress bars, divider) so the journal looks like part of the game.
+    -->
+
+    <!-- Progress bar, as in the Legacy window. -->
+    <StatusBar name="NatsTallTalesProgressBarTemplate" minValue="0" maxValue="1" virtual="true">
+        <Size x="200" y="14"/>
+        <BarTexture atlas="Legacy-Progressbar-Fill"/>
+        <Layers>
+            <Layer level="BACKGROUND">
+                <Texture parentKey="Background" atlas="Legacy-Progressbar-BG">
+                    <Anchors>
+                        <Anchor point="TOPLEFT" x="-2" y="2"/>
+                        <Anchor point="BOTTOMRIGHT" x="2" y="-2"/>
+                    </Anchors>
+                </Texture>
+            </Layer>
+            <Layer level="OVERLAY">
+                <Texture parentKey="Border" atlas="Legacy-Progressbar-Frame">
+                    <Anchors>
+                        <Anchor point="TOPLEFT" x="-8" y="7"/>
+                        <Anchor point="BOTTOMRIGHT" x="8" y="-10"/>
+                    </Anchors>
+                </Texture>
+                <FontString parentKey="Text" inherits="NumberFontNormal" justifyH="CENTER">
+                    <Anchors>
+                        <Anchor point="CENTER" y="1"/>
+                    </Anchors>
+                </FontString>
+            </Layer>
+        </Layers>
+    </StatusBar>
+
+    <!-- One tale, laid out like a Legacy challenge card. -->
+    <Button name="NatsTallTalesTaleTemplate" mixin="NatsTallTalesTaleMixin" registerForClicks="LeftButtonUp" virtual="true">
+        <Size x="516" y="122"/>
+        <Layers>
+            <Layer level="BACKGROUND">
+                <Texture parentKey="Background" atlas="Legacy-Challenge-Cards" setAllPoints="true"/>
+            </Layer>
+            <Layer level="BORDER">
+                <Texture parentKey="SelectedOverlay" atlas="Legacy-Challenge-Cards-selected" setAllPoints="true" hidden="true"/>
+            </Layer>
+            <Layer level="ARTWORK">
+                <Texture parentKey="TitleBar" atlas="Legacy-Challenge-Cards-Ribbon-Brown" useAtlasSize="true">
+                    <Anchors>
+                        <Anchor point="TOPLEFT" x="5" y="-4"/>
+                        <Anchor point="TOPRIGHT" x="-80" y="-4"/>
+                    </Anchors>
+                </Texture>
+            </Layer>
+            <Layer level="OVERLAY">
+                <FontString parentKey="Label" inherits="GameFontHighlightLarge" justifyH="LEFT" wordwrap="false">
+                    <Anchors>
+                        <Anchor point="TOPLEFT" x="86" y="-14"/>
+                        <Anchor point="RIGHT" x="-90" y="0"/>
+                    </Anchors>
+                </FontString>
+                <FontString parentKey="Description" inherits="SystemFont_Shadow_Med1" justifyH="LEFT" justifyV="TOP">
+                    <Anchors>
+                        <Anchor point="TOPLEFT" relativeKey="$parent.Label" relativePoint="BOTTOMLEFT" x="0" y="-14"/>
+                        <Anchor point="RIGHT" x="-80" y="0"/>
+                    </Anchors>
+                </FontString>
+                <FontString parentKey="Quip" inherits="GameFontNormal" justifyH="LEFT" justifyV="TOP">
+                    <Anchors>
+                        <Anchor point="TOPLEFT" relativeKey="$parent.Description" relativePoint="BOTTOMLEFT" x="0" y="-6"/>
+                        <Anchor point="RIGHT" x="-80" y="0"/>
+                    </Anchors>
+                </FontString>
+            </Layer>
+            <Layer level="HIGHLIGHT">
+                <Texture atlas="Legacy-Challenge-Cards-selected" alphaMode="ADD" alpha="0.35" setAllPoints="true"/>
+            </Layer>
+        </Layers>
+        <Frames>
+            <!-- Icon, masked and framed as in the Legacy window. -->
+            <Frame parentKey="Icon">
+                <Size x="60" y="60"/>
+                <Anchors>
+                    <Anchor point="TOPLEFT" x="12" y="-26"/>
+                </Anchors>
+                <Layers>
+                    <Layer level="ARTWORK">
+                        <Texture parentKey="texture">
+                            <Size x="50" y="50"/>
+                            <Anchors>
+                                <Anchor point="CENTER"/>
+                            </Anchors>
+                        </Texture>
+                        <MaskTexture parentKey="TextureMask" atlas="UI-Frame-IconMask" hWrapMode="CLAMPTOBLACKADDITIVE" vWrapMode="CLAMPTOBLACKADDITIVE">
+                            <Anchors>
+                                <Anchor point="TOPLEFT" relativeKey="$parent.texture"/>
+                                <Anchor point="BOTTOMRIGHT" relativeKey="$parent.texture"/>
+                            </Anchors>
+                            <MaskedTextures>
+                                <MaskedTexture childKey="texture"/>
+                            </MaskedTextures>
+                        </MaskTexture>
+                    </Layer>
+                    <Layer level="OVERLAY">
+                        <Texture parentKey="frame" atlas="Legacy-Tree-Frame-icon-frame" useAtlasSize="true">
+                            <Anchors>
+                                <Anchor point="CENTER"/>
+                            </Anchors>
+                        </Texture>
+                    </Layer>
+                </Layers>
+            </Frame>
+
+            <!-- Points shield, check mark and date. -->
+            <Frame parentKey="Shield">
+                <Size x="64" y="64"/>
+                <Anchors>
+                    <Anchor point="TOPRIGHT" x="-6" y="-2"/>
+                </Anchors>
+                <Layers>
+                    <Layer level="BACKGROUND">
+                        <Texture parentKey="Icon" atlas="ui-achievement-shield-2">
+                            <Size x="40" y="44"/>
+                            <Anchors>
+                                <Anchor point="TOPRIGHT" x="-12" y="-30"/>
+                            </Anchors>
+                        </Texture>
+                    </Layer>
+                    <Layer level="OVERLAY">
+                        <FontString parentKey="Points" inherits="GameFontNormalMed3" justifyH="CENTER">
+                            <Anchors>
+                                <Anchor point="CENTER" relativeKey="$parent.Icon" x="1" y="2"/>
+                            </Anchors>
+                        </FontString>
+                        <Texture parentKey="CheckBackground" atlas="Legacy-Challenge-Cards-Date-BG" useAtlasSize="true">
+                            <Anchors>
+                                <Anchor point="TOPRIGHT" x="0" y="-1"/>
+                            </Anchors>
+                        </Texture>
+                        <Texture parentKey="Check" atlas="worldquest-tracker-checkmark" useAtlasSize="true" scale="0.5">
+                            <Anchors>
+                                <Anchor point="TOPRIGHT" x="-4" y="-4"/>
+                            </Anchors>
+                        </Texture>
+                        <FontString parentKey="Date" inherits="GameFontNormal">
+                            <Anchors>
+                                <Anchor point="RIGHT" relativeKey="$parent.Check" relativePoint="LEFT" x="0" y="0"/>
+                            </Anchors>
+                        </FontString>
+                    </Layer>
+                </Layers>
+            </Frame>
+
+            <StatusBar parentKey="Progress" inherits="NatsTallTalesProgressBarTemplate">
+                <Size x="250" y="14"/>
+                <Anchors>
+                    <Anchor point="BOTTOMLEFT" x="88" y="16"/>
+                </Anchors>
+            </StatusBar>
+        </Frames>
+        <Scripts>
+            <OnClick method="OnClick"/>
+        </Scripts>
+    </Button>
+
+    <!-- Section title in the summary. -->
+    <Frame name="NatsTallTalesHeaderTemplate" virtual="true">
+        <Size x="516" y="32"/>
+        <Layers>
+            <Layer level="OVERLAY">
+                <FontString parentKey="Text" inherits="GameFontNormalLarge" justifyH="LEFT">
+                    <Anchors>
+                        <Anchor point="BOTTOMLEFT" x="8" y="6"/>
+                    </Anchors>
+                </FontString>
+            </Layer>
+        </Layers>
+    </Frame>
+
+    <!-- A category and its progress, in the summary. Clicking opens the category. -->
+    <Button name="NatsTallTalesCategoryBarTemplate" registerForClicks="LeftButtonUp" virtual="true">
+        <Size x="516" y="30"/>
+        <Layers>
+            <Layer level="OVERLAY">
+                <FontString parentKey="Name" inherits="GameFontHighlight" justifyH="LEFT">
+                    <Anchors>
+                        <Anchor point="LEFT" x="12" y="0"/>
+                    </Anchors>
+                </FontString>
+            </Layer>
+            <Layer level="HIGHLIGHT">
+                <Texture atlas="common-button-list-collapseExpand" alphaMode="ADD" alpha="0.3" setAllPoints="true"/>
+            </Layer>
+        </Layers>
+        <Frames>
+            <StatusBar parentKey="Progress" inherits="NatsTallTalesProgressBarTemplate">
+                <Size x="250" y="14"/>
+                <Anchors>
+                    <Anchor point="RIGHT" x="-16" y="0"/>
+                </Anchors>
+            </StatusBar>
+        </Frames>
+    </Button>
+
+    <!-- One counter on the Statistics page: its name on the left, its value on the right. -->
+    <Frame name="NatsTallTalesStatRowTemplate" virtual="true">
+        <Size x="516" y="22"/>
+        <Layers>
+            <Layer level="BACKGROUND">
+                <Texture parentKey="Stripe" setAllPoints="true">
+                    <Color r="1" g="1" b="1" a="0.05"/>
+                </Texture>
+            </Layer>
+            <Layer level="OVERLAY">
+                <FontString parentKey="Label" inherits="GameFontHighlight" justifyH="LEFT">
+                    <Anchors>
+                        <Anchor point="LEFT" x="20" y="0"/>
+                    </Anchors>
+                </FontString>
+                <FontString parentKey="Value" inherits="GameFontNormal" justifyH="RIGHT">
+                    <Anchors>
+                        <Anchor point="RIGHT" x="-20" y="0"/>
+                    </Anchors>
+                </FontString>
+            </Layer>
+        </Layers>
+    </Frame>
+
+    <!-- A line of text (empty list, no search match). -->
+    <Frame name="NatsTallTalesMessageTemplate" virtual="true">
+        <Size x="516" y="60"/>
+        <Layers>
+            <Layer level="OVERLAY">
+                <FontString parentKey="Text" inherits="GameFontDisableLarge" justifyH="CENTER" setAllPoints="true"/>
+            </Layer>
+        </Layers>
+    </Frame>
+
+    <!-- Category button in the left-hand list. -->
+    <Button name="NatsTallTalesCategoryButtonTemplate" virtual="true">
+        <Size x="300" y="26"/>
+        <NormalTexture atlas="common-button-list-collapseExpand"/>
+        <HighlightTexture atlas="common-button-list-collapseExpand" alphaMode="ADD" alpha="0.4"/>
+        <ButtonText parentKey="ButtonText" justifyH="LEFT" wordwrap="false">
+            <Anchors>
+                <Anchor point="LEFT" x="12" y="0"/>
+                <Anchor point="RIGHT" x="-60" y="0"/>
+            </Anchors>
+        </ButtonText>
+        <NormalFont style="GameFontNormal"/>
+        <HighlightFont style="GameFontHighlight"/>
+        <Layers>
+            <Layer level="OVERLAY">
+                <FontString parentKey="Count" inherits="GameFontHighlightSmall" justifyH="RIGHT">
+                    <Anchors>
+                        <Anchor point="RIGHT" x="-12" y="0"/>
+                    </Anchors>
+                </FontString>
+            </Layer>
+        </Layers>
+    </Button>
+</Ui>

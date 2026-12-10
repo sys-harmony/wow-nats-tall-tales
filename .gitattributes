@@ -1,0 +1,16 @@
+* text=auto eol=lf
+*.ogg binary
+*.tga binary
+*.blp binary
+*.png binary
+
+# Development files stay out of the zip made by tools/build.sh (git archive).
+# The BigWigs packager uses .pkgmeta for the same job.
+tools/          export-ignore
+tests/          export-ignore
+DEVELOPING.md   export-ignore
+README.md       export-ignore
+.pkgmeta        export-ignore
+.gitattributes  export-ignore
+.gitignore      export-ignore
+.github/        export-ignore

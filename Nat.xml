@@ -1,0 +1,170 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.blizzard.com/wow/ui/ ..\FrameXML\UI.xsd">
+    <!--
+        Nat speaks: a copy of the game's talking head (TalkingHeadFrame, the portrait that
+        appears when an NPC talks to you), with the same art, fonts, size and entrance
+        animation. The game's own frame only plays Blizzard's lines, so Nat gets his own.
+        Like the game's, it is a ContainedAlertFrame: once Alerts.lua puts it in the alert
+        chain, showing or hiding it moves the banners above it. Driven by Nat.lua.
+    -->
+    <ContainedAlertFrame name="NatsTallTalesNatFrame" parent="UIParent" mixin="NatsTallTalesNatMixin" hidden="true" frameStrata="HIGH" toplevel="true" registerForClicks="LeftButtonUp, RightButtonUp">
+        <Size x="570" y="155"/>
+        <Anchors>
+            <Anchor point="BOTTOM" x="0" y="200"/>
+        </Anchors>
+        <Layers>
+            <Layer level="BACKGROUND">
+                <Texture parentKey="TextBackground" atlas="TalkingHeads-TextBackground" useAtlasSize="true">
+                    <Anchors>
+                        <Anchor point="TOPLEFT"/>
+                    </Anchors>
+                </Texture>
+            </Layer>
+            <Layer level="ARTWORK">
+                <!-- Anchored to the portrait frame in Nat.lua, as the game does. -->
+                <FontString parentKey="Name" inherits="Fancy22Font" justifyH="LEFT">
+                    <Anchors>
+                        <Anchor point="TOPLEFT" x="160" y="-25"/>
+                        <Anchor point="RIGHT" x="-42" y="0"/>
+                    </Anchors>
+                    <Color r="1" g=".82" b="0"/>
+                </FontString>
+                <FontString parentKey="Text" inherits="GameFontHighlightLarge" justifyH="LEFT" justifyV="TOP">
+                    <Anchors>
+                        <Anchor point="TOPLEFT" relativeKey="$parent.Name" relativePoint="BOTTOMLEFT" x="0" y="-3"/>
+                        <Anchor point="BOTTOMRIGHT" x="-42" y="12"/>
+                    </Anchors>
+                    <Color r="1" g="1" b="1"/>
+                </FontString>
+            </Layer>
+            <Layer level="OVERLAY">
+                <Texture parentKey="Portrait" atlas="TalkingHeads-Alliance-PortraitFrame" useAtlasSize="true">
+                    <Anchors>
+                        <Anchor point="TOPLEFT" x="5" y="-6"/>
+                    </Anchors>
+                </Texture>
+                <Texture parentKey="Sheen" alpha="0" alphaMode="ADD" atlas="TalkingHeads-Glow-Sheen" useAtlasSize="true">
+                    <Anchors>
+                        <Anchor point="LEFT" relativeKey="$parent.Name" x="-48"/>
+                    </Anchors>
+                </Texture>
+                <Texture parentKey="TextSheen" alpha="0" alphaMode="ADD" atlas="TalkingHeads-Glow-TextSheen" useAtlasSize="true">
+                    <Anchors>
+                        <Anchor point="LEFT" relativeKey="$parent.Text" x="-48" y="16"/>
+                    </Anchors>
+                </Texture>
+            </Layer>
+        </Layers>
+        <Frames>
+            <PlayerModel parentKey="Model">
+                <Size x="115" y="115"/>
+                <Anchors>
+                    <Anchor point="TOPLEFT" x="21" y="-21"/>
+                </Anchors>
+                <Layers>
+                    <Layer level="BACKGROUND">
+                        <Texture parentKey="PortraitBg" atlas="TalkingHeads-PortraitBg" useAtlasSize="true">
+                            <Anchors>
+                                <Anchor point="TOPLEFT"/>
+                            </Anchors>
+                        </Texture>
+                    </Layer>
+                </Layers>
+            </PlayerModel>
+            <!-- Shown instead of the 3D model if the game cannot load Nat's model. -->
+            <Frame parentKey="Fallback" hidden="true">
+                <Size x="115" y="115"/>
+                <Anchors>
+                    <Anchor point="TOPLEFT" x="21" y="-21"/>
+                </Anchors>
+                <Layers>
+                    <Layer level="ARTWORK">
+                        <Texture parentKey="Icon" file="Interface\Icons\Achievement_Profession_Fishing_OldManBarlowned" setAllPoints="true">
+                            <TexCoords left="0.08" right="0.92" top="0.08" bottom="0.92"/>
+                        </Texture>
+                    </Layer>
+                </Layers>
+            </Frame>
+            <Frame parentKey="Overlay">
+                <Size x="96" y="96"/>
+                <Anchors>
+                    <Anchor point="TOPLEFT" x="21" y="-17"/>
+                </Anchors>
+                <Layers>
+                    <Layer level="OVERLAY" textureSubLevel="1">
+                        <Texture parentKey="Glow_TopBar" alpha="0" alphaMode="ADD" atlas="TalkingHeads-Glow-TopBarGlow" useAtlasSize="true">
+                            <Anchors>
+                                <Anchor point="CENTER" relativeKey="$parent.$parent.Portrait" relativePoint="TOP" x="0" y="-11"/>
+                            </Anchors>
+                        </Texture>
+                        <Texture parentKey="Glow_LeftBar" alpha="0" alphaMode="ADD" atlas="TalkingHeads-Glow-SideBarGlow" useAtlasSize="true">
+                            <Anchors>
+                                <Anchor point="CENTER" relativeKey="$parent.$parent.Portrait" relativePoint="LEFT" x="11" y="25"/>
+                            </Anchors>
+                        </Texture>
+                        <Texture parentKey="Glow_RightBar" alpha="0" alphaMode="ADD" atlas="TalkingHeads-Glow-SideBarGlow" useAtlasSize="true">
+                            <Anchors>
+                                <Anchor point="CENTER" relativeKey="$parent.$parent.Portrait" relativePoint="RIGHT" x="-11" y="25"/>
+                            </Anchors>
+                        </Texture>
+                    </Layer>
+                </Layers>
+            </Frame>
+            <Button parentKey="CloseButton" inherits="UIPanelCloseButtonNoScripts">
+                <Anchors>
+                    <Anchor point="TOPRIGHT" x="-12" y="-12"/>
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        self:GetParent():Close();
+                    </OnClick>
+                </Scripts>
+            </Button>
+        </Frames>
+        <Animations>
+            <!-- Whole frame: fade in and out. -->
+            <AnimationGroup parentKey="FadeIn" setToFinalAlpha="true">
+                <Alpha duration="0.35" order="1" fromAlpha="0" toAlpha="1"/>
+            </AnimationGroup>
+            <AnimationGroup parentKey="FadeOut" setToFinalAlpha="true">
+                <Alpha duration="0.8" order="1" fromAlpha="1" toAlpha="0"/>
+                <Scripts>
+                    <OnFinished>
+                        self:GetParent():OnFadedOut();
+                    </OnFinished>
+                </Scripts>
+            </AnimationGroup>
+            <!-- The game's entrance glows: bars around the portrait, then a sheen on the name and the text. -->
+            <AnimationGroup parentKey="Glows" setToFinalAlpha="true">
+                <Alpha childKey="Overlay.Glow_TopBar" startDelay="0.15" duration="0.25" order="1" fromAlpha="0" toAlpha="0.7"/>
+                <Scale childKey="Overlay.Glow_TopBar" startDelay="0.15" duration="0.25" order="1" fromScaleX="0.25" fromScaleY="1" toScaleX="1.5" toScaleY="1"/>
+                <Alpha childKey="Overlay.Glow_TopBar" startDelay="0.4" duration="0.5" order="1" fromAlpha="0.7" toAlpha="0"/>
+                <Alpha childKey="Overlay.Glow_LeftBar" startDelay="0.35" duration="0.25" order="1" fromAlpha="0" toAlpha="0.7"/>
+                <Translation childKey="Overlay.Glow_LeftBar" startDelay="0.35" duration="0.8" order="1" offsetX="0" offsetY="-10"/>
+                <Scale childKey="Overlay.Glow_LeftBar" startDelay="0.35" duration="0.7" order="1" fromScaleX="1" fromScaleY="0.5" toScaleX="1" toScaleY="1.6">
+                    <Origin point="TOP"/>
+                </Scale>
+                <Alpha childKey="Overlay.Glow_LeftBar" startDelay="0.85" duration="0.25" order="1" fromAlpha="0.7" toAlpha="0"/>
+                <Alpha childKey="Overlay.Glow_RightBar" startDelay="0.35" duration="0.25" order="1" fromAlpha="0" toAlpha="0.7"/>
+                <Translation childKey="Overlay.Glow_RightBar" startDelay="0.35" duration="0.8" order="1" offsetX="0" offsetY="-10"/>
+                <Scale childKey="Overlay.Glow_RightBar" startDelay="0.35" duration="0.7" order="1" fromScaleX="1" fromScaleY="0.5" toScaleX="1" toScaleY="1.6">
+                    <Origin point="TOP"/>
+                </Scale>
+                <Alpha childKey="Overlay.Glow_RightBar" startDelay="0.95" duration="0.25" order="1" fromAlpha="0.7" toAlpha="0"/>
+                <Alpha childKey="Sheen" startDelay="0.5" duration="0.5" order="1" fromAlpha="0" toAlpha="0.7"/>
+                <Scale childKey="Sheen" startDelay="0.5" duration="0.25" order="1" fromScaleX="0.25" fromScaleY="1" toScaleX="1" toScaleY="1">
+                    <Origin point="LEFT"/>
+                </Scale>
+                <Alpha childKey="Sheen" startDelay="1" duration="0.5" order="1" fromAlpha="0.7" toAlpha="0"/>
+                <Alpha childKey="TextSheen" startDelay="0.75" duration="0.5" order="1" fromAlpha="0" toAlpha="0.7"/>
+                <Scale childKey="TextSheen" startDelay="0.75" duration="0.25" order="1" fromScaleX="0.25" fromScaleY="1" toScaleX="1" toScaleY="1">
+                    <Origin point="LEFT"/>
+                </Scale>
+                <Alpha childKey="TextSheen" startDelay="1.25" duration="0.5" order="1" fromAlpha="0.7" toAlpha="0"/>
+            </AnimationGroup>
+        </Animations>
+        <Scripts>
+            <OnLoad method="OnLoad"/>
+            <OnClick method="OnClick"/>
+        </Scripts>
+    </ContainedAlertFrame>
+</Ui>

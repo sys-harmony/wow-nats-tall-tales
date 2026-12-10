@@ -1,0 +1,11 @@
+package-as: NatsTallTales
+
+ignore:
+  - tools
+  - tests
+  - DEVELOPING.md
+  - README.md
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown

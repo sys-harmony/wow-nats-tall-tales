@@ -1,0 +1,85 @@
+# Changelog
+
+## 0.5.0 (2026-12-10)
+
+- 19 new tales, 79 in all, 1,170 points, 18 secret. A new category, **Tangled Lines**, for the game's red error messages:
+  - Facing the Wrong Way (100 times), Just Out of Reach (500), Magpie (bags full, 100), Running on Empty (not enough mana, 250), Always Lost (open the world map 500 times). The same message counts at most once a second, so mashing a key does not count ten times.
+  - Hot Feet: step into lava or a fire, outside of a fight. Soft Landing: survive a fall with less than 5% health. Nat Said It Was That Way: swim out to sea until the fatigue bar appears.
+  - Died in Your Sleep (die while AFK), Express Return (die again less than 10 seconds after coming back), Humbled (killed by a grey-level monster), Hogger Says Hi.
+  - Finally, an Audience: go and meet Nat Pagle himself. City Angler: catch something in a capital. Second Breakfast: eat 50 times at full health. Charm Offensive: `/kiss` or `/dance` at an NPC. Bookworm: read 25 books, plaques or letters. Frequent Flyer: 100 flights.
+  - Lord of the Lake: a third Legend, for 60 tales.
+- Nat has two lines for every tale now. One is picked when you earn it and stays: the banner, Nat, the journal and the chat all tell the same version. Tales you already had keep their line.
+- Nat's asides: now and then, Nat has a word for you when you die again and again, fall or drown once more, or while you fish. Never on top of a new tale, at most one every few minutes. Can be turned off in the options.
+- Guild news: guildmates with the addon see your new tales in their chat, in their own language, and you see theirs. The tales of one moment travel in one message; secrets stay "???" for those who haven't earned them. Nothing goes out when "Share my score" is off, or when guild announcements already post the tale. The display can be turned off in the options.
+- The journal has a Statistics page: every counter the addon keeps (deaths, jumps, catches, flights, errors, books...), grouped by category.
+- `/nat debug` prints every counter and the five tales closest to done.
+- Aura updates that change nothing are skipped before any work.
+- Unchanged: all tales from 0.4 and their counts, your earned tales and their dates, the banners, Nat speaks, sharing, the minimap button.
+
+## 0.4.0 (2026-12-07)
+
+- The tale journal: `/nat`, a key binding (Options > Keybindings > AddOns), the add-ons menu next to the minimap or the new minimap button opens a window built with the art of Forever's own Legacy window. A summary with your progress in each category and your latest tales, then one page per category: icon, Nat's line, points, the date you earned it, and a progress bar for tales you are counting towards, which moves as you play, even with the journal open. A search box finds any tale by its name, its description or Nat's line. Nat's lines are in gold, like the flavour text of an item, and tales you haven't earned yet stay readable on their greyed-out cards.
+- Secret tales: 13 tales show as "???" until you earn them. Nat isn't telling. Not yet.
+- Tales now pop up in the game's achievement banner, with 1, 2 or 3 stars next to "Nat tells a tale..." depending on their points. The two Legend tales get the legendary loot banner instead.
+- Tales earned together come in one single file, as a crescendo: one star first, then two, then three, and the Legends close the parade.
+- Every tale sounds like a catch: the splash of a bite, then the reel-in the game plays when you land a fish. Serious tales (levels 30 and 60, 100 gold, 25 zones, 1,000 quests, 1,000 fish, your first Legacy challenge) add the achievement fanfare, the Legends the legendary loot sound. The slide whistle is gone.
+- Nat speaks: Nat Pagle appears in the game's talking head, the portrait NPCs use when they speak to you, and reads every tale in full. No more hovering a banner to read his line. The parade follows his pace: one banner at a time, which stays while he speaks and leaves with him, and the banners stack above him like they do above any talking head.
+  - Click Nat to skip to the next tale; right-click to silence him for the rest of the batch (the remaining banners then come two by two).
+  - In a fight, the banners come as usual and Nat reads their lines once it is over.
+  - On by default. Can be turned off in the options: his lines then stay in your chat.
+- Minimap button: a fishing hook on the edge of the minimap. Left-click opens the journal, right-click the options, drag it to move it around the minimap (round or square). Hide it in the options or with `/nat minimap`.
+- Click a banner to open the journal on that tale. Right-click dismisses it, as with any game banner.
+- 28 new tales, 60 in all, in 11 categories. Two new categories: Back to the Surface (resurrections) and Fishing Buddies (social). Among the new ones:
+  - Same Player Casts Again I: die twice within 5 minutes. Same Player Casts Again II: die 3 times within 10 minutes;
+  - Ding, Dong: die less than a minute after gaining a level;
+  - Birthday Suit, Seeing Red, Salty Bill, Buyer's Remorse, Rotten Luck and Golden Hand (`/roll` 1 or 100), Free Hugs, Sunday Duelist, Night Owl, The Long Haul, and more;
+  - Nat's Favorite: earn 40 tales.
+- Nat comments on your Legacy challenges each time you complete one, in his talking head (or your chat), only for you. Can be turned off.
+- Options panel: Options > AddOns > Nat's Tall Tales. Group and guild announcements, sharing your score, the tooltip line, sounds, Nat speaks, Legacy comments, the minimap button. `/nat options` opens it.
+- Every text speaks the 8 languages of the client: English, French, German, Spanish (Spain and Latin America), Brazilian Portuguese, Russian, Korean and Traditional Chinese.
+- Campfires count when you sit by the fire (the "Welcoming Campfire" buff), in every language, instead of when you walk near one.
+- The Hearthstone is recognised from the item itself, whatever spell Forever gives it.
+- Drowning is recognised even when the game stops the breath bar just before your death.
+- Jumps count only when you actually leave the ground: mashing the jump key, or pressing it in the air or while swimming, no longer adds jumps.
+- Saved data now carries a version number and upgrades itself on login. Everything from 0.1 to 0.3 is kept.
+- Scores of other players older than a day are dropped from your saved file, so it does not grow forever.
+- `/nat test` shows a few banners and Nat speaking, without earning anything.
+- Unchanged: all tales from 0.3 and their counts, the tooltip line, the death count, sharing, the first-login parade.
+
+## 0.3.0 (2026-12-07)
+
+- Tales now pop up in the game's own golden banner, the one that says "New recipe learned". It stacks with loot and recipe toasts instead of covering them, and appears where the game shows its other alerts.
+- On the banner: hover to read the whole tale (what you did, Nat's line, the points), right-click to dismiss it, left-click to list all your tales.
+- Nat's line always reaches your chat: in the group or guild announcement when there is one, otherwise just for you.
+- If the game's banner is ever unavailable, the old toast takes over on its own.
+- Unchanged: the 32 tales, the sound, the tooltip line, sharing.
+
+## 0.2.2 (2026-11-29)
+
+- The tooltip now shows deaths too: "Nat's Tall Tales: 120 pts - 42 deaths" ("1 death" for a lucky one).
+- First login: if the game still keeps its "Total deaths" statistic, the count starts from your real total instead of zero.
+- Players on 0.2.1 or older show "0 deaths" until they update: everyone should update.
+- Unchanged: tales, banner, sound, sharing.
+
+## 0.2.1 (2026-11-29)
+
+- First login: every tale you have already earned pops up, one after another. On purpose.
+- Unchanged: tales, sound, tooltip line, sharing.
+
+## 0.2.0 (2026-11-29)
+
+- Renamed Nat's Tall Tales ("Les histoires de pêcheur de Nat" in French). Every line is now told by Nat Pagle. The command is `/nat`.
+- 32 tales in 8 categories: The Long Cast (levels), The Tackle Box (gold), Uncharted Waters (zones and campfires), Odd Jobs (quests and Hearthstone), By the Water (fishing and drowning), Big Splashes (deaths and falls), Shenanigans (jumps, dances, chickens, idling) and Legend.
+- New things counted: quests turned in, zones visited, fish caught, drownings, Hearthstone uses and `/chicken`.
+- Your score is sent once, 5 seconds after your last new tale, instead of once per tale.
+- Unchanged: toast, sound, tooltip line, group announcements.
+
+## 0.1.0 (2026-11-29)
+
+First version, called Absurd Feats, for WoW: Forever 1.60.x.
+
+- 15 silly achievements: jumps, deaths, deaths from a fall, campfires, idling in town, dancing, a few level and gold oddities.
+- A golden toast with its own sound, a slide whistle and a "boing".
+- Your points in the tooltip of other players who have the addon. Nothing is asked of anyone more than once every 2 minutes.
+- Group announcements on by default, guild announcements off until you turn them on, at most one every 30 seconds.
+- Fair play: no combat data, nothing computed in combat, nothing sent to players of the other faction.

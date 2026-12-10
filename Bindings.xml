@@ -1,0 +1,5 @@
+<Bindings>
+    <Binding name="NATSTALLTALES_TOGGLE" header="NATSTALLTALES">
+        NatsTallTales_ToggleJournal()
+    </Binding>
+</Bindings>
