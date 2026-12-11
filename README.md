@@ -15,7 +15,7 @@ Download Nat's Tall Tales from CurseForge or Wago with your addon manager, or ta
 
 Then type `/nat` to open the journal.
 
-What changed in each version is in [`CHANGELOG.md`](CHANGELOG.md).
+What changed in each version is in [`NatsTallTales/CHANGELOG.md`](NatsTallTales/CHANGELOG.md).
 
 ## Report a bug
 
@@ -25,10 +25,11 @@ Open an [issue](../../issues) with your addon version, what you were doing, and 
 
 | Path | Content |
 |---|---|
-| `*.lua`, `*.xml`, `Locales/`, `NatsTallTales.toc` | The addon, at the root of the repository |
+| `NatsTallTales/` | The addon, exactly as players get it |
 | `tests/` | Smoke tests, run outside the game with Node.js |
 | `tools/` | Checks and a local build script |
-| `DEVELOPING.md` | How to add a tale (in French) |
+| `docs/development.md` | How the addon is built, and how to add a tale |
+| `docs/description.md` | The text of the CurseForge and Wago page, in English and French |
 | `.pkgmeta` | Packaging rules for the BigWigs packager |
 
 ## Not affiliated with Blizzard

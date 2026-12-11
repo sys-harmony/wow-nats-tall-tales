@@ -6,7 +6,7 @@ const path = require('path');
 const fs = require('fs');
 const { lua, lauxlib, lualib, to_luastring } = require('fengari');
 
-const addonDir = path.resolve(__dirname, '..') + '/';
+const addonDir = path.resolve(__dirname, '..', 'NatsTallTales') + '/';
 const harness = path.join(__dirname, 'harness.lua');
 const toc = fs.readFileSync(path.join(addonDir, 'NatsTallTales.toc'), 'utf8')
     .split(/\r?\n/).map(l => l.trim()).filter(l => l && !l.startsWith('#'));
