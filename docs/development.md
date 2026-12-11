@@ -1,0 +1,116 @@
+# Developing Nat's Tall Tales
+
+This file, `tools/` and `tests/` are for development: they never go into the players' zip (see `.pkgmeta`).
+
+## The files
+
+Everything below lives in `NatsTallTales/`, the addon folder.
+
+| File | Role |
+|---|---|
+| `Feats.lua` | The list of tales and categories: data only |
+| `Locales/*.lua` | The texts, one language per file. `enUS.lua` is the fallback for every other one |
+| `Core.lua` | Saved variables and migrations, tracking of game events, score sharing, tooltip, `/nat` commands |
+| `Alerts.lua`, `Alerts.xml` | The banners (the achievement one with 1 to 3 stars, the legendary one for the Legends), their sounds and the parade: tales earned together are queued, in a crescendo, the Legends last |
+| `Nat.lua`, `Nat.xml` | Nat speaking: his portrait and his line, a copy of the game's talking head, registered in the alert chain so that banners stack above him. `Nat.lua` loads before `Nat.xml` |
+| `Journal.lua`, `Journal.xml` | The journal window |
+| `Options.lua` | Options panel, add-ons menu button, key binding |
+| `Minimap.lua` | The minimap button |
+| `CHANGELOG.md` | What changes, version by version, for players |
+
+The text of the CurseForge and Wago page is in `docs/description.md`, English first, then French.
+
+## Adding a tale
+
+### 1. Define it in `Feats.lua`
+
+One line, in the category you want. Three ways to earn it:
+
+```lua
+-- A counter reaches a threshold (the most common)
+{ id = "FISH500", cat = "WATER", points = 20, icon = I.."INV_Fishingpole_02", stat = "fish", goal = 500 },
+
+-- A condition checked regularly (level, gold, number of tales...)
+{ id = "LVL40", cat = "LEVEL", points = 15, icon = I.."INV_Misc_Fish_02", check = level(40) },
+
+-- A specific event, fired from Core.lua with Trigger("MY_ID")
+{ id = "MY_ID", cat = "SILLY", points = 10, icon = I.."INV_Misc_QuestionMark", event = true },
+```
+
+Optional fields:
+
+- `secret = true`: shown as "???" in the journal until it is earned.
+- `serious = true`: plays the achievement fanfare instead of the fishing splash (level milestones, big counters).
+- `legendary = true`: legendary banner and sound. Kept for the rarest tales (today, the Legends).
+
+All the others get the achievement banner, with 1 star up to 5 points, 2 up to 15, 3 above. When several tales come together, they parade from the smallest to the biggest, the Legends last. Nat reads every tale: the parade follows his pace, one banner at a time, held on screen while he speaks (without Nat, in combat or after a right-click, banners come two by two).
+
+Rules:
+
+- **An identifier never changes once published**: it is the key of the players' saved data.
+- Removing a tale breaks nothing: the addon ignores old entries.
+- Icons are the game's own (`Interface\Icons\...`). A missing icon shows as a green square: check it with `/nat test` or in the journal.
+
+### 2. Write its texts
+
+One line in each file of `Locales/`: name, condition, Nat's line.
+
+```lua
+T.FISH500 = { "Big Catch", "Catch 500 things while fishing.", "Five hundred. Leave a few for me." }
+```
+
+English (`enUS.lua`) is required. A language that does not have its line yet shows the English one, without an error.
+
+Nat can have several lines for the same tale: add the extra ones in the `ns.AddLines(T, { ... })` block at the bottom of the language file (`FISH500 = "Again? There won't be any left for anyone.",`). One line is drawn at random when the tale is earned, then kept (`cdb.lines`): the banner, Nat, the journal and the chat all tell the same version. `tools/check.py` reports the tales that have a single line.
+
+### 3. If the counter does not exist yet: `Core.lua`
+
+Existing counters: `jumps`, `deaths`, `fallDeaths`, `drownDeaths`, `camps`, `afkCitySeconds`, `dances`, `chickens`, `quests`, `zones`, `fish`, `hearths`, `ghostRuns`, `spiritRes`, `needs`, `duelLosses`, `mails`, `buybacks`, `barbers`, `binds`, `abandons`, `taxis`, `hugs`, `books`, `snacks`, `mapOpens`, and the red error message ones: `wrongWay`, `outOfRange`, `bagsFull`, `noMana`.
+
+A red error message from the game is counted without code: add the name of the game string (`ERR_...` or `SPELL_FAILED_...`) to `ERROR_STRINGS` at the top of `Core.lua`. The same error counts at most once per second.
+
+A new counter also goes on the Statistics page of the journal: add it to `STAT_GROUPS` (`Journal.lua`) and write its label `L.STAT_MY_COUNTER` in each language (the counter's name in capitals, a `_` before each capital).
+
+For a new counter, listen to the game event and call `Inc("myCounter")`:
+
+```lua
+-- in the PLAYER_LOGIN event list: "MY_EVENT",
+function handlers.MY_EVENT() Inc("myCounter") end
+```
+
+For an `event = true` tale, call `Trigger("MY_ID")` at the right moment. Both take care of the rest: banner, sound, Nat's line, announcement, shared score, journal, Legends.
+
+Before using a game function or event, check that it exists in Forever: the generated API documentation is in the public copy of the client's interface code, `forever` branch of the `Gethe/wow-ui-source` GitHub repository (folder `Interface/AddOns/Blizzard_APIDocumentationGenerated`). Nothing that happens in combat may be used for calculations: Forever's rules forbid it. The combat log (`COMBAT_LOG_EVENT_UNFILTERED`) is reserved for the game: the addon does without it. Some values (health, GUID, etc.) can be "secret": test them with `isSecret` before comparing them.
+
+### 4. Adding a category (optional)
+
+Add its identifier to `ns.Categories` (`Feats.lua`), at the place you want, and a line `L.CAT_MYID = "..."` in each language. The journal creates the button by itself.
+
+## Checking
+
+```sh
+python3 tools/check.py          # definitions and translations
+cd tests && npm install         # once (installs fengari, a Lua VM)
+node tests/run.js               # simulated test in the 8 languages
+node tests/run.js frFR          # one language, with the details
+```
+
+`tools/check.py` stops on a real error (unknown category, missing English text, `%d` lost in a translation, `event` tale never fired...) and reports the translations still missing.
+
+The simulated test loads the addon as the game does (from the `.toc`), starts from 0.3.0 saved data, fires the events and checks every counter, the banners and their stars, the sounds, Nat speaking, the journal, the options and the minimap button. It also checks that **every** tale, old or new, has its text, its banner and its journal card. It does not replace a test in game: the real display, the sounds, Nat's 3D model and the icons are checked with `/nat test` and `/nat`.
+
+## Saved data and migrations
+
+Data lives in `NatsTallTalesDB` (account) and `NatsTallTalesCharDB` (character), each with a `schema` number. To change their format, raise `SCHEMA` in `Core.lua` and add a numbered migration to `ACCOUNT_MIGRATIONS` or `CHAR_MIGRATIONS`. Never edit a migration that has been published: add a new one.
+
+A new option is declared in `ACCOUNT_DEFAULTS` (`Core.lua`) and in the `OPTIONS` list (`Options.lua`), with its texts in each language.
+
+## Releasing a version
+
+The version number comes from the git tag: the TOC holds `@project-version@`, which the BigWigs packager fills in. While the addon is in beta, versions are `0.x.y-beta`.
+
+1. Add the version at the top of `NatsTallTales/CHANGELOG.md`, in the same style: what the player sees, then an "Unchanged:" line.
+2. If the page changes, update `docs/description.md`.
+3. Commit and push, then tag the version and push the tag (`git tag -a 0.6.0-beta -m "Nat's Tall Tales 0.6.0-beta"`, then `git push origin 0.6.0-beta`). The GitHub workflow runs the packager, which reads `.pkgmeta` and publishes to CurseForge, Wago and GitHub Releases.
+
+`sh tools/build.sh` runs the checks and tests, then builds a local zip from the last commit, without publishing anything.
