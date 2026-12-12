@@ -67,7 +67,9 @@ function PlaySoundFile(f) table.insert(sounds, "file:" .. tostring(f)); return t
 function BreakUpLargeNumbers(n) return tostring(n) end
 function strtrim(s) return (s:gsub("^%s+", ""):gsub("%s+$", "")) end
 function GetLocale() return LOCALE end
-function issecretvalue() return false end
+-- SECRET stands for a value the game hides from addons (in combat, for example).
+SECRET = setmetatable({}, { __tostring = function() return "<secret>" end })
+function issecretvalue(v) return v == SECRET end
 function wipe(t) for k in pairs(t) do t[k] = nil end return t end
 function Mixin(o, ...) for _, m in ipairs({ ... }) do for k, v in pairs(m) do rawset(o, k, v) end end return o end
 function IsModifiedClick() return false end
@@ -864,7 +866,12 @@ assert(debugText:find("jumps=", 1, true) and debugText:find("0.5.0", 1, true), "
 out("  ok  /nat debug: " .. (#chatLines - chatBefore) .. " lines")
 fire("UNIT_AURA", "player", { addedAuras = nil })
 fire("UNIT_AURA", "player", { isFullUpdate = true })
-out("  ok  aura updates without a change are skipped")
+local campsBefore = NatsTallTalesCharDB.stats.camps
+auras[1229739] = {}
+fire("UNIT_AURA", "player", { isFullUpdate = SECRET, addedAuras = SECRET, removedAuraInstanceIDs = SECRET })
+assert(NatsTallTalesCharDB.stats.camps == campsBefore, "secret aura updates are never looked at")
+auras[1229739] = nil
+out("  ok  aura updates without a change, or with secret fields, are skipped")
 
 out("--- every tale ---")
 -- Each tale, old or new: it has a text, its banner shows, its journal card draws.

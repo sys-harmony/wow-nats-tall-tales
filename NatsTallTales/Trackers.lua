@@ -396,8 +396,14 @@ end
 function handlers.PLAYER_MONEY() CheckFeats() end
 function handlers.PLAYER_REGEN_ENABLED() CheckCamp() end
 -- Auras change all the time: only look when one was added or removed.
+-- In combat the game makes these fields secret: then skip, the campfire is
+-- checked again when the fight ends (PLAYER_REGEN_ENABLED).
 function handlers.UNIT_AURA(self, unit, info)
-    if type(info) == "table" and not info.isFullUpdate and not info.addedAuras and not info.removedAuraInstanceIDs then return end
+    if type(info) == "table" then
+        local full, added, removed = info.isFullUpdate, info.addedAuras, info.removedAuraInstanceIDs
+        if isSecret(full) or isSecret(added) or isSecret(removed) then return end
+        if not full and not added and not removed then return end
+    end
     CheckCamp()
 end
 function handlers.CHAT_MSG_SYSTEM(self, text) OnSystemMessage(text) end
