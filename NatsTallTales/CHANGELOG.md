@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.5.4-beta (2026-12-12)
 
 - When your quest log fills up, Nat now speaks of forty promises, the size of the Forever quest log, no longer twenty-five.
 
