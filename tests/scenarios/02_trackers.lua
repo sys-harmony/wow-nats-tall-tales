@@ -51,7 +51,10 @@ S.repairCost = 150000; fire("MERCHANT_SHOW"); hooks.RepairAllItems(); expect("SA
 for i = 1, 10 do hooks.BuybackItem(i) end; expect("BUYBACK10", "10 buybacks")
 for i = 1, 5 do fire("BARBER_SHOP_OPEN") end; expect("BARBER5", "5 barbers")
 for i = 1, 10 do hooks.AbandonQuest() end; expect("ABANDON10", "10 abandons")
-S.quests = 25; fire("QUEST_ACCEPTED"); advance(1); expect("FULL_LOG", "full quest log")
+-- The Forever quest log holds 40 quests.
+S.quests = 39; fire("QUEST_ACCEPTED"); advance(1)
+if earned("FULL_LOG") then T.fail("39 quests of 40 is not a full log") else ok("39 quests of 40 is not a full log") end
+S.quests = 40; fire("QUEST_ACCEPTED"); advance(1); expect("FULL_LOG", "full quest log, 40 quests")
 for i = 1, 25 do hooks.TakeTaxiNode(i) end; expect("TOURIST25", "25 flights")
 fire("CINEMATIC_START"); S.now = S.now + 2; fire("CINEMATIC_STOP"); expect("IMPATIENT", "skipped cinematic")
 S.hour = 3; tick(); expect("NIGHT_OWL", "playing at 3 am")
