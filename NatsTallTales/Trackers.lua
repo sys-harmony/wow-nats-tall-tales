@@ -174,7 +174,8 @@ local function OnDeath()
     if aliveAt and now - aliveAt < 10 then Trigger("QUICK_REDEATH") end
     aliveAt = nil
     CheckKiller()
-    fallStart = nil
+    -- The fall is over: the death may come before the next FallTick has seen the landing.
+    fallStart, airborne = nil, false
     underwater = false
 
     -- Same Player Casts Again I (2 deaths in 5 min) and II (3 in 10 min), in real time.
