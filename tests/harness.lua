@@ -67,9 +67,63 @@ function PlaySoundFile(f) table.insert(sounds, "file:" .. tostring(f)); return t
 function BreakUpLargeNumbers(n) return tostring(n) end
 function strtrim(s) return (s:gsub("^%s+", ""):gsub("%s+$", "")) end
 function GetLocale() return LOCALE end
--- SECRET stands for a value the game hides from addons (in combat, for example).
-SECRET = setmetatable({}, { __tostring = function() return "<secret>" end })
-function issecretvalue(v) return v == SECRET end
+-- Secret values. In combat the game hides part of what it hands addons: a
+-- secret can be passed along or tested with issecretvalue, and nothing else
+-- (comparing it, adding to it, indexing or joining it errors). Secret(v) makes
+-- one; SECRET is a ready-made one. Tables that come with an event are secret
+-- field by field in combat, all together: fire() fails when the addon read
+-- fields of such a table without asking issecretvalue about any of them, since
+-- testing one directly errors in the game (an "if" on a secret is the one
+-- misuse only the game itself can see).
+local secretMT, checkedSecrets = {}, setmetatable({}, { __mode = "k" })
+local function misuse(op) return function() error("SECRET MISUSE: " .. op, 2) end end
+for _, op in ipairs({ "index", "newindex", "call", "concat", "add", "sub", "mul", "div", "mod", "pow", "unm", "lt", "le", "eq" }) do
+    secretMT["__" .. op] = misuse(op)
+end
+secretMT.__tostring = function() return "<secret>" end
+function Secret(v)
+    local s = setmetatable({}, secretMT)
+    rawset(s, "\0v", v)
+    return s
+end
+SECRET = Secret(nil)
+function issecretvalue(v)
+    local secret = type(v) == "table" and getmetatable(v) == secretMT
+    if secret then checkedSecrets[v] = true end
+    return secret
+end
+-- Hands an event to a frame as the game would: in combat, its tables secret.
+function Dispatch(frame, event, ...)
+    local n, args, reads = select("#", ...), { ... }, {}
+    if InCombatLockdown() then
+        for i = 1, n do
+            local t = args[i]
+            if type(t) == "table" and not issecretvalue(t) then
+                args[i] = setmetatable({}, {
+                    __index = function(_, k)
+                        if t[k] == nil then return nil end
+                        local secret = Secret(t[k])
+                        reads[i] = reads[i] or {}
+                        table.insert(reads[i], { k, secret })
+                        return secret
+                    end,
+                    __newindex = misuse("newindex"),
+                })
+            end
+        end
+    end
+    frame._scripts.OnEvent(frame, event, unpack(args, 1, n))
+    for _, list in pairs(reads) do
+        local fields, asked = {}, false
+        for _, r in ipairs(list) do
+            fields[#fields + 1] = tostring(r[1])
+            asked = asked or checkedSecrets[r[2]] == true
+        end
+        if not asked then
+            error(("SECRET MISUSE: %s: field %s read in combat without issecretvalue"):format(event, table.concat(fields, ", ")), 2)
+        end
+    end
+end
 function wipe(t) for k in pairs(t) do t[k] = nil end return t end
 function Mixin(o, ...) for _, m in ipairs({ ... }) do for k, v in pairs(m) do rawset(o, k, v) end end return o end
 function IsModifiedClick() return false end
@@ -381,7 +435,7 @@ NatsTallTalesCharDB = { installLevel = 12, stats = { jumps = 99, deaths = 1, que
 
 local events
 for _, f in ipairs(allFrames) do if f._scripts.OnEvent and rawget(f, "_events") and rawget(f._events, "ADDON_LOADED") then events = f end end
-local function fire(e, ...) events._scripts.OnEvent(events, e, ...) end
+local function fire(e, ...) Dispatch(events, e, ...) end
 local function tick() for _, fn in ipairs(timers) do fn() end end
 local function earned(id) return NatsTallTalesCharDB.earned[id] ~= nil end
 local failures = 0
@@ -868,10 +922,24 @@ fire("UNIT_AURA", "player", { addedAuras = nil })
 fire("UNIT_AURA", "player", { isFullUpdate = true })
 local campsBefore = NatsTallTalesCharDB.stats.camps
 auras[1229739] = {}
-fire("UNIT_AURA", "player", { isFullUpdate = SECRET, addedAuras = SECRET, removedAuraInstanceIDs = SECRET })
+S.combat = true
+fire("UNIT_AURA", "player", { isFullUpdate = false, addedAuras = { { spellId = 1229739 } } })
+S.combat = false
 assert(NatsTallTalesCharDB.stats.camps == campsBefore, "secret aura updates are never looked at")
 auras[1229739] = nil
 out("  ok  aura updates without a change, or with secret fields, are skipped")
+-- The test client itself: an event field read in combat without issecretvalue
+-- fails, and so does arithmetic on a secret.
+local probe = { _scripts = { OnEvent = function(_, _, info) if info.flag then return end end } }
+local checkedProbe = { _scripts = { OnEvent = function(_, _, info) if issecretvalue(info.flag) then return end end } }
+S.combat = true
+local ok, err = pcall(Dispatch, probe, "TEST_PAYLOAD", { flag = true })
+assert(not ok and tostring(err):find("field flag read in combat without issecretvalue", 1, true), "an unchecked field read in combat is caught")
+Dispatch(checkedProbe, "TEST_PAYLOAD", { flag = true })
+assert(not pcall(function() return Secret(3) + 1 end) and not pcall(function() return Secret("a") .. "b" end), "using a secret errors")
+S.combat = false
+Dispatch(probe, "TEST_PAYLOAD", { flag = true })
+out("  ok  test client: event tables are secret in combat, and an unchecked read fails")
 
 out("--- every tale ---")
 -- Each tale, old or new: it has a text, its banner shows, its journal card draws.
