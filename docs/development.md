@@ -10,7 +10,10 @@ Everything below lives in `NatsTallTales/`, the addon folder.
 |---|---|
 | `Feats.lua` | The list of tales and categories: data only |
 | `Locales/*.lua` | The texts, one language per file. `enUS.lua` is the fallback for every other one |
-| `Core.lua` | Saved variables and migrations, tracking of game events, score sharing, tooltip, `/nat` commands |
+| `Util.lua` | Small helpers every file uses: chat, addon messages, units, the game's format strings |
+| `Core.lua` | Saved variables and migrations, earning tales (`Inc`, `Trigger`), `/nat` commands, the event frame |
+| `Social.lua` | The score shared with other players, chat announcements, guild news, the line in tooltips |
+| `Trackers.lua` | What each game event counts towards the tales, and Nat's asides |
 | `Alerts.lua`, `Alerts.xml` | The banners (the achievement one with 1 to 3 stars, the legendary one for the Legends), their sounds and the parade: tales earned together are queued, in a crescendo, the Legends last |
 | `Nat.lua`, `Nat.xml` | Nat speaking: his portrait and his line, a copy of the game's talking head, registered in the alert chain so that banners stack above him. `Nat.lua` loads before `Nat.xml` |
 | `Journal.lua`, `Journal.xml` | The journal window |
@@ -33,7 +36,7 @@ One line, in the category you want. Three ways to earn it:
 -- A condition checked regularly (level, gold, number of tales...)
 { id = "LVL40", cat = "LEVEL", points = 15, icon = I.."INV_Misc_Fish_02", check = level(40) },
 
--- A specific event, fired from Core.lua with Trigger("MY_ID")
+-- A specific event, fired from Trackers.lua with Trigger("MY_ID")
 { id = "MY_ID", cat = "SILLY", points = 10, icon = I.."INV_Misc_QuestionMark", event = true },
 ```
 
@@ -63,18 +66,19 @@ English (`enUS.lua`) is required. A language that does not have its line yet sho
 
 Nat can have several lines for the same tale: add the extra ones in the `ns.AddLines(T, { ... })` block at the bottom of the language file (`FISH500 = "Again? There won't be any left for anyone.",`). One line is drawn at random when the tale is earned, then kept (`cdb.lines`): the banner, Nat, the journal and the chat all tell the same version. `tools/check.py` reports the tales that have a single line.
 
-### 3. If the counter does not exist yet: `Core.lua`
+### 3. If the counter does not exist yet: `Trackers.lua`
 
 Existing counters: `jumps`, `deaths`, `fallDeaths`, `drownDeaths`, `camps`, `afkCitySeconds`, `dances`, `chickens`, `quests`, `zones`, `fish`, `hearths`, `ghostRuns`, `spiritRes`, `needs`, `duelLosses`, `mails`, `buybacks`, `barbers`, `binds`, `abandons`, `taxis`, `hugs`, `books`, `snacks`, `mapOpens`, and the red error message ones: `wrongWay`, `outOfRange`, `bagsFull`, `noMana`.
 
-A red error message from the game is counted without code: add the name of the game string (`ERR_...` or `SPELL_FAILED_...`) to `ERROR_STRINGS` at the top of `Core.lua`. The same error counts at most once per second.
+A red error message from the game is counted without code: add the name of the game string (`ERR_...` or `SPELL_FAILED_...`) to `ERROR_STRINGS` at the top of `Trackers.lua`. The same error counts at most once per second.
 
 A new counter also goes on the Statistics page of the journal: add it to `STAT_GROUPS` (`Journal.lua`) and write its label `L.STAT_MY_COUNTER` in each language (the counter's name in capitals, a `_` before each capital).
 
 For a new counter, listen to the game event and call `Inc("myCounter")`:
 
 ```lua
--- in the PLAYER_LOGIN event list: "MY_EVENT",
+-- Core.lua, in the PLAYER_LOGIN event list: "MY_EVENT",
+-- Trackers.lua:
 function handlers.MY_EVENT() Inc("myCounter") end
 ```
 

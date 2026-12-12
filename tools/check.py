@@ -66,13 +66,15 @@ for f in feats:
         warnings.append(f"{where}: legendary already plays its own sound, serious = true does nothing")
 
 # Event tales need a Trigger("ID") somewhere in the code, stat tales an Inc("stat").
-code = "\n".join(read(p) for p in ["Core.lua"])
+# Every Lua file of the addon (translations aside).
+CODE_FILES = sorted(p.name for p in ROOT.glob("*.lua"))
+code = "\n".join(read(p) for p in CODE_FILES)
 for f in feats:
     if f["event"] and f'Trigger("{f["id"]}")' not in code:
-        errors.append(f"tale {f['id']}: event = true but no Trigger(\"{f['id']}\") in Core.lua")
+        errors.append(f"tale {f['id']}: event = true but no Trigger(\"{f['id']}\") in the addon")
     counted_elsewhere = re.findall(r'^\s*(\w+)\s*=\s*\{ "(?:ERR|SPELL)_', code, re.M)   # ERROR_STRINGS
     if f["stat"] and f'Inc("{f["stat"]}"' not in code and f["stat"] not in counted_elsewhere:
-        warnings.append(f"tale {f['id']}: nothing in Core.lua counts the stat {f['stat']!r} yet")
+        warnings.append(f"tale {f['id']}: nothing in the addon counts the stat {f['stat']!r} yet")
 
 
 # --- Languages ----------------------------------------------------------------
@@ -106,7 +108,7 @@ for cat in categories:
         errors.append(f"category {cat}: no L.CAT_{cat} in Locales/enUS.lua")
 
 used = set()
-for path in ["Core.lua", "Alerts.lua", "Journal.lua", "Options.lua", "Feats.lua", "Minimap.lua", "Nat.lua"]:
+for path in CODE_FILES:
     src = read(path)
     used |= set(re.findall(r"\bL\.([A-Z][A-Z_0-9]+)", src))
     used |= set(re.findall(r'(?:label|tooltip|header) = "([A-Z_0-9]+)"', src))

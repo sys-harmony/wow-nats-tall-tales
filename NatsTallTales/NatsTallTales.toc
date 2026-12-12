@@ -40,7 +40,10 @@ Locales\koKR.lua
 Locales\zhTW.lua
 
 Feats.lua
+Util.lua
 Core.lua
+Social.lua
+Trackers.lua
 Alerts.xml
 Alerts.lua
 Nat.lua

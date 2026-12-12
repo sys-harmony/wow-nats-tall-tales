@@ -19,7 +19,7 @@ Get it on [CurseForge](https://www.curseforge.com/wow/addons/nats-tall-tales), [
 
 ## Highlights
 
-- **No combat log.** WoW: Forever reserves the combat log to the game and keeps combat data from addons. Every tale is detected from ordinary game events, the game's red error messages and its statistics; nothing is computed from a fight ([`Core.lua`](NatsTallTales/Core.lua)).
+- **No combat log.** WoW: Forever reserves the combat log to the game and keeps combat data from addons. Every tale is detected from ordinary game events, the game's red error messages and its statistics; nothing is computed from a fight ([`Trackers.lua`](NatsTallTales/Trackers.lua)).
 - **The game's own interface.** Tales go through the client's alert system, so they queue and stack like real achievements; Nat's talking head is registered in the same alert chain ([`Alerts.lua`](NatsTallTales/Alerts.lua), [`Nat.lua`](NatsTallTales/Nat.lua)). The journal is a scroll box over a data provider ([`Journal.lua`](NatsTallTales/Journal.lua)).
 - **Data-driven tales.** A tale is one line of data with one of three triggers: a counter reaching a goal, a condition checked regularly, or an event ([`Feats.lua`](NatsTallTales/Feats.lua)). [`tools/check.py`](tools/check.py) validates every definition and translation, placeholders included.
 - **Peer-to-peer, language-neutral.** Scores and guild news travel over a hidden addon channel as tale IDs only, so each player reads them in their own language. Received numbers are bounded, and forgotten after a day.
