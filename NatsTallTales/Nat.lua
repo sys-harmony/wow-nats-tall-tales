@@ -1,3 +1,4 @@
+-- Nat's Tall Tales - Nat: Nat speaking: his portrait and his line, in the game's talking head
 local ADDON, ns = ...
 local L = ns.L
 

@@ -1,3 +1,4 @@
+-- Nat's Tall Tales - Journal: the tale journal window
 local ADDON, ns = ...
 local L = ns.L
 

@@ -1,3 +1,4 @@
+-- Nat's Tall Tales - Locales: English, the fallback for every other language
 local ADDON, ns = ...
 
 -- English: the reference language and the fallback for every other one.

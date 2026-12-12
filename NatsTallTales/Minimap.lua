@@ -1,3 +1,4 @@
+-- Nat's Tall Tales - Minimap: the minimap button
 local ADDON, ns = ...
 
 ------------------------------------------------------------------------

@@ -1,3 +1,4 @@
+-- Nat's Tall Tales - Locales: Deutsch
 local ADDON, ns = ...
 if GetLocale() ~= "deDE" then return end
 local L, T = ns.L, ns.TEXT

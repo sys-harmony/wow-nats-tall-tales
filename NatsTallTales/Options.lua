@@ -1,3 +1,4 @@
+-- Nat's Tall Tales - Options: the options panel, the add-ons menu entry and the key binding
 local ADDON, ns = ...
 local L = ns.L
 

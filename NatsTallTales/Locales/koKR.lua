@@ -1,3 +1,4 @@
+-- Nat's Tall Tales - Locales: 한국어
 local ADDON, ns = ...
 if GetLocale() ~= "koKR" then return end
 local L, T = ns.L, ns.TEXT

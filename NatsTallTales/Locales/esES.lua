@@ -1,5 +1,5 @@
+-- Nat's Tall Tales - Locales: Español (España y México)
 local ADDON, ns = ...
--- Spanish: Spain (esES) and Latin America (esMX) share these texts.
 local locale = GetLocale()
 if locale ~= "esES" and locale ~= "esMX" then return end
 local L, T = ns.L, ns.TEXT

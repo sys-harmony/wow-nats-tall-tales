@@ -1,3 +1,4 @@
+-- Nat's Tall Tales - Alerts: the banners, their sounds and the parade of tales earned together
 local ADDON, ns = ...
 local L = ns.L
 

@@ -1,3 +1,4 @@
+-- Nat's Tall Tales - Locales: Français
 local ADDON, ns = ...
 if GetLocale() ~= "frFR" then return end
 local L, T = ns.L, ns.TEXT

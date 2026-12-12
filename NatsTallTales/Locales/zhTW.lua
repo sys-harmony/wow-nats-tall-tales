@@ -1,3 +1,4 @@
+-- Nat's Tall Tales - Locales: 繁體中文
 local ADDON, ns = ...
 if GetLocale() ~= "zhTW" then return end
 local L, T = ns.L, ns.TEXT

@@ -1,3 +1,4 @@
+-- Nat's Tall Tales - Feats: the tales and their categories (data only)
 local ADDON, ns = ...
 
 ------------------------------------------------------------------------

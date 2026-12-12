@@ -1,3 +1,4 @@
+-- Nat's Tall Tales - Locales: Русский
 local ADDON, ns = ...
 if GetLocale() ~= "ruRU" then return end
 local L, T = ns.L, ns.TEXT

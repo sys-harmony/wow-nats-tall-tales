@@ -1,3 +1,4 @@
+-- Nat's Tall Tales - Locales: Português do Brasil
 local ADDON, ns = ...
 if GetLocale() ~= "ptBR" then return end
 local L, T = ns.L, ns.TEXT
