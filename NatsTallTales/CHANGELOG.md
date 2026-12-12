@@ -1,10 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.5.2-beta (2026-12-12)
 
+- No more Lua error about `isFullUpdate` when your auras change during a fight: the game hides that information in combat, and the campfire check now leaves it alone.
 - Earning a tale no longer makes the game warn about `AchievementShield_OnLoad` (visible with error-catching addons such as BugSack): the game's achievement window is now loaded before the first banner, as the game itself does.
 - The minimap button, the add-on list and the add-ons menu now show the addon's own logo, redrawn to stay recognisable at that small size.
-- No more Lua error about `isFullUpdate` when your auras change during a fight: the game hides that information in combat, and the campfire check now leaves it alone.
 
 ## 0.5.1-beta (2026-12-12)
 
