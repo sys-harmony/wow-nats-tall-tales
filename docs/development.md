@@ -1,6 +1,14 @@
 # Developing Nat's Tall Tales
 
-This file, `tools/` and `tests/` are for development: they never go into the players' zip (see `.pkgmeta`).
+`docs/`, `tests/` and `tools/` are for development: they never go into the players' zip (see `.pkgmeta`).
+
+## Ground rules
+
+WoW: Forever runs the modern client API (Midnight era) on Lua 5.1. Three rules shape the addon:
+
+- **Nothing from combat.** The combat log (`COMBAT_LOG_EVENT_UNFILTERED`) is reserved for the game and nothing that happens in combat may be used for calculations: the addon does without both, and sends nothing in combat.
+- **Secret values.** Some values (health, names, GUIDs, incoming messages...) can be secret: test them with `ns.isSecret` before comparing them.
+- **Identifiers are frozen.** A tale's identifier is the key of the players' saved data: it never changes once published.
 
 ## The files
 
@@ -22,6 +30,22 @@ Everything below lives in `NatsTallTales/`, the addon folder.
 | `CHANGELOG.md` | What changes, version by version, for players |
 
 The text of the CurseForge and Wago page is in `docs/description.md`, English first, then French.
+
+## Saved data
+
+Data lives in `NatsTallTalesDB` (account) and `NatsTallTalesCharDB` (character), each with a `schema` number. To change their format, raise `SCHEMA` in `Core.lua` and add a numbered migration to `ACCOUNT_MIGRATIONS` or `CHAR_MIGRATIONS`. Never edit a migration that has been published: add a new one. `tests/run.lua` starts from 0.3.0 saved data.
+
+A new option is declared in `ACCOUNT_DEFAULTS` (`Core.lua`) and in the `OPTIONS` list (`Options.lua`), with its texts in each language.
+
+## Network messages
+
+Nat's Tall Tales talks to other players' copies over hidden addon messages, prefix `NatTales1`:
+
+- `S:points:tales:deaths`: the player's score, sent to the guild and the group 5 s after it changes, and in answer to `Q`.
+- `Q`: "what is your score?", whispered when the mouse is over a player whose score is unknown or more than 10 minutes old (at most every 2 minutes per player).
+- `E:count:ID,ID,...`: guild news, the tales a guildmate just earned (at most 12 identifiers per message).
+
+Received numbers are bounded (`MAX_POINTS`, `MAX_TALES`, `MAX_DEATHS` in `Social.lua`), far above anything reachable, so that a newer version with more tales is never refused; an out-of-range message is ignored. Received scores are forgotten after a day. Nothing is sent in combat, and the "Share my score" option turns `S` off.
 
 ## Adding a tale
 
@@ -50,7 +74,7 @@ All the others get the achievement banner, with 1 star up to 5 points, 2 up to 1
 
 Rules:
 
-- **An identifier never changes once published**: it is the key of the players' saved data.
+- **An identifier never changes once published** (see the ground rules).
 - Removing a tale breaks nothing: the addon ignores old entries.
 - Icons are the game's own (`Interface\Icons\...`). A missing icon shows as a green square: check it with `/nat test` or in the journal.
 
@@ -84,7 +108,7 @@ function handlers.MY_EVENT() Inc("myCounter") end
 
 For an `event = true` tale, call `Trigger("MY_ID")` at the right moment. Both take care of the rest: banner, sound, Nat's line, announcement, shared score, journal, Legends.
 
-Before using a game function or event, check that it exists in Forever: the generated API documentation is in the public copy of the client's interface code, `forever` branch of the `Gethe/wow-ui-source` GitHub repository (folder `Interface/AddOns/Blizzard_APIDocumentationGenerated`). Nothing that happens in combat may be used for calculations: Forever's rules forbid it. The combat log (`COMBAT_LOG_EVENT_UNFILTERED`) is reserved for the game: the addon does without it. Some values (health, GUID, etc.) can be "secret": test them with `isSecret` before comparing them.
+Before using a game function or event, check that it exists in Forever: the generated API documentation is in the public copy of the client's interface code, `forever` branch of the `Gethe/wow-ui-source` GitHub repository (folder `Interface/AddOns/Blizzard_APIDocumentationGenerated`). Follow the ground rules above: no combat log, nothing counted in combat, secret values tested first.
 
 ### 4. Adding a category (optional)
 
@@ -105,18 +129,19 @@ The CI runs all three on every push, and before every release. `.luacheckrc` lis
 
 The simulated test loads the addon as the game does (from the `.toc`), starts from 0.3.0 saved data, fires the events and checks every counter, the banners and their stars, the sounds, Nat speaking, the journal, the options and the minimap button. It also checks that **every** tale, old or new, has its text, its banner and its journal card. It does not replace a test in game: the real display, the sounds, Nat's 3D model and the icons are checked with `/nat test` and `/nat`.
 
-## Saved data and migrations
-
-Data lives in `NatsTallTalesDB` (account) and `NatsTallTalesCharDB` (character), each with a `schema` number. To change their format, raise `SCHEMA` in `Core.lua` and add a numbered migration to `ACCOUNT_MIGRATIONS` or `CHAR_MIGRATIONS`. Never edit a migration that has been published: add a new one.
-
-A new option is declared in `ACCOUNT_DEFAULTS` (`Core.lua`) and in the `OPTIONS` list (`Options.lua`), with its texts in each language.
-
 ## Releasing a version
 
 The version number comes from the git tag: the TOC holds `@project-version@`, which the BigWigs packager fills in. While the addon is in beta, versions are `0.x.y-beta`.
 
 1. Add the version at the top of `NatsTallTales/CHANGELOG.md`, in the same style: what the player sees, then an "Unchanged:" line.
 2. If the page changes, update `docs/description.md`.
-3. Commit and push, then tag the version and push the tag (`git tag -a 0.6.0-beta -m "Nat's Tall Tales 0.6.0-beta"`, then `git push origin 0.6.0-beta`). The release workflow runs the lint and the tests on the tagged commit, then the packager reads `.pkgmeta` and publishes to CurseForge, Wago and GitHub Releases.
+3. Commit and push, then tag the version and push the tag:
+
+   ```sh
+   git tag -a 0.6.0-beta -m "Nat's Tall Tales 0.6.0-beta"
+   git push origin 0.6.0-beta
+   ```
+
+The release workflow runs the lint and the tests on the tagged commit, then the packager publishes to CurseForge, Wago and GitHub Releases.
 
 To build the zip locally without publishing anything, run the BigWigs packager with `-d` (skip upload): it reads the same `.pkgmeta` and fills in the version from the tag.
