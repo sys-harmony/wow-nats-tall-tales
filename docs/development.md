@@ -90,9 +90,8 @@ Add its identifier to `ns.Categories` (`Feats.lua`), at the place you want, and 
 
 ```sh
 python3 tools/check.py          # definitions and translations
-cd tests && npm install         # once (installs fengari, a Lua VM)
-node tests/run.js               # simulated test in the 8 languages
-node tests/run.js frFR          # one language, with the details
+lua5.1 tests/run.lua            # simulated test in the 9 client languages
+lua5.1 tests/run.lua frFR       # one language, with the details
 ```
 
 `tools/check.py` stops on a real error (unknown category, missing English text, `%d` lost in a translation, `event` tale never fired...) and reports the translations still missing.

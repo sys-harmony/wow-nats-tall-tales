@@ -1,5 +1,5 @@
 -- Fake WoW client for smoke-testing Nat's Tall Tales outside the game.
--- Run it through tests/run.js, which sets ADDON_DIR, TOC_FILES and LOCALE_UNDER_TEST.
+-- Run it through tests/run.lua, which sets ADDON_DIR, TOC_FILES and LOCALE_UNDER_TEST.
 -- It loads the add-on from its TOC, feeds it saved data from 0.3.0, fires game events
 -- and checks that every tracker, banner, sound, Nat's talking head, the journal, the options
 -- and the minimap button work.
@@ -74,7 +74,7 @@ function IsModifiedClick() return false end
 function strsplit(sep, str)
     local parts = {}
     for piece in (str .. sep):gmatch("(.-)" .. sep:gsub("%p", "%%%0")) do table.insert(parts, piece) end
-    return table.unpack(parts)
+    return unpack(parts)
 end
 -- Random numbers on demand: tests queue the next results; otherwise the first line of a
 -- tale (1) and no chance-based aside (0.99).
