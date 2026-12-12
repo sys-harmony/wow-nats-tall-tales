@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.5.3-beta (2026-12-12)
 
 - **Italiano**: Nat now tells his tales in Italian too, the last language of the Forever client still missing.
 - No more Lua error a moment after dying from a fall, when the death came before the addon had noticed the landing.
