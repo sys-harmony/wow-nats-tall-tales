@@ -129,19 +129,34 @@ The CI runs all three on every push, and before every release. `.luacheckrc` lis
 
 The simulated test loads the addon as the game does (from the `.toc`), starts from 0.3.0 saved data, fires the events and checks every counter, the banners and their stars, the sounds, Nat speaking, the journal, the options and the minimap button. It also checks that **every** tale, old or new, has its text, its banner and its journal card. It does not replace a test in game: the real display, the sounds, Nat's 3D model and the icons are checked with `/nat test` and `/nat`.
 
+In combat, the test client hands over the tables that come with an event as the game does: secret, field by field. A test fails when a handler reads fields of such a table without asking `issecretvalue` about any of them, which is how the `isFullUpdate` error of Nat's Tall Tales 0.5.1 would have been caught.
+
+## Checking in game
+
+The tests run on a simulated client; the real one can still differ (two warnings, from the world map and the achievement banners, were only ever seen in game). Before tagging a version, copy the addon folder of the repository into `Interface/AddOns`, restart the game (a new or changed file needs a restart, `/reload` is not enough), show Lua errors with `/console scriptErrors 1`, then:
+
+- `/nat` opens the journal: open a category and the statistics page.
+- `/nat test` shows a banner, and Nat reads it.
+- Hover another player who has the addon: the tooltip line.
+- Fight once, with buffs and debuffs coming and going: auras change in combat.
+- The minimap button and the entry in the game's add-ons menu.
+
+No error window should open. `/console scriptErrors 0` hides them again.
+
 ## Releasing a version
 
 The version number comes from the git tag: the TOC holds `@project-version@`, which the BigWigs packager fills in. While the addon is in beta, versions are `0.x.y-beta`.
 
-1. Add the version at the top of `NatsTallTales/CHANGELOG.md`, in the same style: what the player sees, then an "Unchanged:" line.
-2. If the page changes, update `docs/description.md`.
-3. Commit and push, then tag the version and push the tag:
+1. Check the addon in game (above).
+2. In `NatsTallTales/CHANGELOG.md`, turn `## Unreleased` into the version and its date, `## 0.6.0-beta (YYYY-MM-DD)`, in the same style: what the player sees, then an "Unchanged:" line.
+3. If what players see has changed, update `docs/description.md`, in both languages.
+4. Commit and push, then tag the version and push the tag:
 
    ```sh
    git tag -a 0.6.0-beta -m "Nat's Tall Tales 0.6.0-beta"
    git push origin 0.6.0-beta
    ```
 
-The release workflow runs the lint and the tests on the tagged commit, then the packager publishes to CurseForge, Wago and GitHub Releases.
+The release workflow checks that the changelog's first section is the tag and runs the lint and the tests on the tagged commit; if any of them fails, nothing is published. Then the packager publishes to CurseForge, Wago and GitHub Releases.
 
 To build the zip locally without publishing anything, run the BigWigs packager with `-d` (skip upload): it reads the same `.pkgmeta` and fills in the version from the tag.
