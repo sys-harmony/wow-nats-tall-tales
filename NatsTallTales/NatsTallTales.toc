@@ -18,9 +18,6 @@
 ## Notes-koKR: 냇 페이글이 들려주는 WoW Forever의 엉뚱한 업적.
 ## Notes-zhTW: 由納特·帕格講述的 WoW Forever 荒謬成就。
 ## Author: sys-harmony
-## X-Curse-Project-ID: 1859918
-## X-Wago-ID: YK9xmj6L
-## X-License: MIT
 ## Version: @project-version@
 ## Category: Achievements
 ## IconTexture: Interface\Icons\Achievement_Faction_Anglers
@@ -29,6 +26,9 @@
 ## AddonCompartmentFuncOnLeave: NatsTallTales_OnAddonCompartmentLeave
 ## SavedVariables: NatsTallTalesDB
 ## SavedVariablesPerCharacter: NatsTallTalesCharDB
+## X-License: MIT
+## X-Curse-Project-ID: 1859918
+## X-Wago-ID: YK9xmj6L
 
 Locales\enUS.lua
 Locales\frFR.lua

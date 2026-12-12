@@ -1,3 +1,4 @@
-*.zip
+# Packager output and local secrets
 .release/
 .env
+*.zip
