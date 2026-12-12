@@ -234,7 +234,7 @@ C_ChatInfo = {
 }
 C_PlayerInteractionManager = { ConfirmationInteraction = function() end }
 Enum = { UIMapType = { Zone = 3 }, TooltipDataType = { Unit = 2 }, PlayerInteractionType = { SpiritHealer = 7, Binder = 8 }, ItemQuality = { Legendary = 5 } }
-C_QuestLog = { AbandonQuest = function() end, GetNumQuestLogEntries = function() return 25, S.quests or 20 end, GetMaxNumQuestsCanAccept = function() return 25 end }
+C_QuestLog = { AbandonQuest = function() end, GetNumQuestLogEntries = function() return 40, S.quests or 20 end, GetMaxNumQuestsCanAccept = function() return 40 end }
 local timers = {}   -- tickers: tick() runs each of them once
 -- Timers run on a fake clock: advance(seconds) fires every timer that comes due, in order.
 local function schedule(delay, fn)

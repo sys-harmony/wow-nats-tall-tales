@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- When your quest log fills up, Nat now speaks of forty promises, the size of the Forever quest log, no longer twenty-five.
+
 ## 0.5.3-beta (2026-12-12)
 
 - **Italiano**: Nat now tells his tales in Italian too, the last language of the Forever client still missing.

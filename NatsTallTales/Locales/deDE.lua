@@ -268,7 +268,7 @@ ns.AddLines(T, {
     QUEST250 = "Zweihundertfünfzig Gefallen. Sagen die wenigstens Danke?",
     QUEST1000 = "Tausend Quests. Azeroth schuldet dir Urlaub. Mach ihn auf meinem Steg.",
     ABANDON10 = "Ich respektiere jemanden mit Prioritäten.",
-    FULL_LOG = "Fünfundzwanzig Versprechen auf einmal. Mutig.",
+    FULL_LOG = "Vierzig Versprechen auf einmal. Mutig.",
     HEARTH50 = "Fünfzigmal nach Hause. Dein Gastwirt macht sich Sorgen.",
     BINDER10 = "Die Fische ziehen nicht um. Warum du?",
     FISH1 = "Erster Fang. Rahm ihn ein. Oder iss ihn.",
