@@ -1,7 +1,7 @@
 -- Nat's Tall Tales tests - the banners: the first-login parade, stars and sounds.
 -- A scenario of tests/run.lua: the scenarios run in order, in one game.
 local T = ...
-local S, seen, ns = T.S, T.seen, T.ns
+local seen, ns = T.seen, T.ns
 local advance, earned, quipOf, ok, note, section = T.advance, T.earned, T.quipOf, T.ok, T.note, T.section
 local banners, bannerFrames, natLines = seen.banners, seen.bannerFrames, seen.natLines
 
