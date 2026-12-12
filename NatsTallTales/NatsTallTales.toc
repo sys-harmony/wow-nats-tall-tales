@@ -20,7 +20,7 @@
 ## Author: sys-harmony
 ## Version: @project-version@
 ## Category: Achievements
-## IconTexture: Interface\Icons\Achievement_Faction_Anglers
+## IconTexture: Interface\AddOns\NatsTallTales\Media\icon
 ## AddonCompartmentFunc: NatsTallTales_OnAddonCompartmentClick
 ## AddonCompartmentFuncOnEnter: NatsTallTales_OnAddonCompartmentEnter
 ## AddonCompartmentFuncOnLeave: NatsTallTales_OnAddonCompartmentLeave

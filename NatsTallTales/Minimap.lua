@@ -5,7 +5,7 @@ local ADDON, ns = ...
 -- Minimap button: left-click opens the journal, right-click the options,
 -- drag it around the minimap. Same look and size as other add-ons' buttons.
 ------------------------------------------------------------------------
-local ICON   = "Interface\\Icons\\Achievement_Faction_Anglers"   -- the fishing hook
+local ICON   = "Interface\\AddOns\\NatsTallTales\\Media\\icon"   -- the logo, drawn round for this button
 local RADIUS = 5   -- how far outside the minimap edge the button sits
 local atan2  = math.atan2 or function(y, x) return math.atan(y, x) end
 
@@ -75,9 +75,8 @@ local function CreateButton()
 
     local icon = b:CreateTexture(nil, "ARTWORK")
     icon:SetTexture(ICON)
-    icon:SetSize(17, 17)
-    icon:SetPoint("TOPLEFT", 7, -6)
-    icon:SetTexCoord(0.05, 0.95, 0.05, 0.95)
+    icon:SetSize(20, 20)
+    icon:SetPoint("TOPLEFT", 7, -5)
     b.icon = icon
 
     local border = b:CreateTexture(nil, "OVERLAY")
@@ -88,8 +87,8 @@ local function CreateButton()
     b:SetScript("OnClick", function(_, mouseButton)
         if mouseButton == "RightButton" then ns.OpenOptions() else ns.ToggleJournal() end
     end)
-    b:SetScript("OnMouseDown", function() icon:SetPoint("TOPLEFT", 8, -7) end)
-    b:SetScript("OnMouseUp", function() icon:SetPoint("TOPLEFT", 7, -6) end)
+    b:SetScript("OnMouseDown", function() icon:SetPoint("TOPLEFT", 8, -6) end)
+    b:SetScript("OnMouseUp", function() icon:SetPoint("TOPLEFT", 7, -5) end)
     b:SetScript("OnEnter", function(self) ns.ShowSummaryTooltip(self, "ANCHOR_LEFT") end)
     b:SetScript("OnLeave", function() GameTooltip:Hide() end)
     b:SetScript("OnDragStart", function(self)
@@ -100,7 +99,7 @@ local function CreateButton()
     b:SetScript("OnDragStop", function(self)
         self:SetScript("OnUpdate", nil)
         self:UnlockHighlight()
-        icon:SetPoint("TOPLEFT", 7, -6)
+        icon:SetPoint("TOPLEFT", 7, -5)
     end)
     return b
 end
