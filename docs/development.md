@@ -112,4 +112,4 @@ The version number comes from the git tag: the TOC holds `@project-version@`, wh
 2. If the page changes, update `docs/description.md`.
 3. Commit and push, then tag the version and push the tag (`git tag -a 0.6.0-beta -m "Nat's Tall Tales 0.6.0-beta"`, then `git push origin 0.6.0-beta`). The GitHub workflow runs the packager, which reads `.pkgmeta` and publishes to CurseForge, Wago and GitHub Releases.
 
-`sh tools/build.sh` runs the checks and tests, then builds a local zip from the last commit, without publishing anything.
+To build the zip locally without publishing anything, run the BigWigs packager with `-d` (skip upload): it reads the same `.pkgmeta` and fills in the version from the tag.
