@@ -24,14 +24,14 @@ Get it on [CurseForge](https://www.curseforge.com/wow/addons/nats-tall-tales), [
 - **Data-driven tales.** A tale is one line of data with one of three triggers: a counter reaching a goal, a condition checked regularly, or an event ([`Feats.lua`](NatsTallTales/Feats.lua)). [`tools/check.py`](tools/check.py) validates every definition and translation, placeholders included.
 - **Peer-to-peer, language-neutral.** Scores and guild news travel over a hidden addon channel as tale IDs only, so each player reads them in their own language. Received numbers are bounded, and forgotten after a day.
 - **Versioned saved data.** Numbered migrations upgrade saves one version at a time and leave data from a newer version untouched.
-- **Tested in every client language.** The smoke tests load the addon from its TOC on Lua 5.1, start from 0.3.0 saved data, fire game events and check every tale's text, banner and journal card, in all 10 client languages.
+- **Tested in every client language.** A fake WoW client loads the addon from its TOC on Lua 5.1 and plays 13 scenarios in one game, from 0.3.0 saved data: each of the 79 tales is earned by its own game event, and every banner, sound, line from Nat and journal card is checked, in all 10 client languages. In combat, event data is secret as in the game.
 
 ## Repository layout
 
 | Path | Content |
 |---|---|
 | [`NatsTallTales/`](NatsTallTales) | The addon, exactly as players get it |
-| [`tests/`](tests) | Smoke tests: a fake WoW client and a runner, on Lua 5.1 |
+| [`tests/`](tests) | Tests on Lua 5.1: a fake WoW client (`harness.lua`), the scenarios it plays (`scenarios/`) and their runner (`run.lua`) |
 | [`tools/`](tools) | `check.py`: validation of tale definitions and translations |
 | [`docs/`](docs) | [Development guide](docs/development.md) (adding a tale, saved data, releasing), the CurseForge and Wago page text, images |
 | [`.github/workflows/`](.github/workflows) | Lint and tests on every push; release on every tag |
@@ -42,7 +42,7 @@ Get it on [CurseForge](https://www.curseforge.com/wow/addons/nats-tall-tales), [
 ```sh
 luacheck .                # lint
 python3 tools/check.py    # tale definitions and translations
-lua5.1 tests/run.lua      # smoke tests in every client language
+lua5.1 tests/run.lua      # the test scenarios, in every client language
 ```
 
 **Releases** are cut by pushing a tag. The release workflow runs the lint and the tests on the tagged commit, then the [BigWigs packager](https://github.com/BigWigsMods/packager) publishes to CurseForge, Wago and GitHub Releases. The version number comes from the tag; what changed is in [`NatsTallTales/CHANGELOG.md`](NatsTallTales/CHANGELOG.md).

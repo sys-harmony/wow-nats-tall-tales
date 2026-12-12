@@ -110,7 +110,11 @@ For an `event = true` tale, call `Trigger("MY_ID")` at the right moment. Both ta
 
 Before using a game function or event, check that it exists in Forever: the generated API documentation is in the public copy of the client's interface code, `forever` branch of the `Gethe/wow-ui-source` GitHub repository (folder `Interface/AddOns/Blizzard_APIDocumentationGenerated`). Follow the ground rules above: no combat log, nothing counted in combat, secret values tested first.
 
-### 4. Adding a category (optional)
+### 4. Test it
+
+Earn the tale in a scenario of `tests/scenarios/` with its real game event, then check it with `expect("MY_ID", "what earned it")`. A milestone goes in `08_milestones.lua`: `almost("FISH500")` takes it back and sets its counter one short of the goal, then `fire("LOOT_OPENED")` must bring it. An `event = true` tale goes next to the tales like it. The last scenario fails when a tale was never earned.
+
+### 5. Adding a category (optional)
 
 Add its identifier to `ns.Categories` (`Feats.lua`), at the place you want, and a line `L.CAT_MYID = "..."` in each language. The journal creates the button by itself.
 
@@ -119,7 +123,7 @@ Add its identifier to `ns.Categories` (`Feats.lua`), at the place you want, and 
 ```sh
 luacheck .                      # lint, configured in .luacheckrc
 python3 tools/check.py          # definitions and translations
-lua5.1 tests/run.lua            # simulated test in the 10 client languages
+lua5.1 tests/run.lua            # the test scenarios, in the 10 client languages
 lua5.1 tests/run.lua frFR       # one language, with the details
 ```
 
@@ -127,7 +131,9 @@ The CI runs all three on every push, and before every release. `.luacheckrc` lis
 
 `tools/check.py` stops on a real error (unknown category, missing English text, `%d` lost in a translation, `event` tale never fired...) and reports the translations still missing.
 
-The simulated test loads the addon as the game does (from the `.toc`), starts from 0.3.0 saved data, fires the events and checks every counter, the banners and their stars, the sounds, Nat speaking, the journal, the options and the minimap button. It also checks that **every** tale, old or new, has its text, its banner and its journal card. It does not replace a test in game: the real display, the sounds, Nat's 3D model and the icons are checked with `/nat test` and `/nat`.
+The tests run on a fake WoW client, `tests/harness.lua`, which loads the addon as the game does (from the `.toc`). The scenarios in `tests/scenarios/` then play one game, in order, from 0.3.0 saved data: login and migration, the trackers, the banners and their stars and sounds, Nat speaking, the journal, the minimap button and the tooltip, the 0.5.0 tales, the milestones, guild news, Nat's asides, the statistics, secret values, and a last pass over **every** tale (its text, its banner, its journal card). Every tale is earned at least once by its own game event; a milestone is taken back, its counter set one short of its goal, and the event must bring it back. A new tale needs its own check (see "Test it" above). The scenarios share the context the harness returns: `S`, the game world they set (level, money, clock, map...), and `seen`, what the client recorded (sounds, banners, Nat's lines, chat, addon messages).
+
+The tests do not replace a test in game: the real display, the sounds, Nat's 3D model and the icons are checked with `/nat test` and `/nat`.
 
 In combat, the test client hands over the tables that come with an event as the game does: secret, field by field. A test fails when a handler reads fields of such a table without asking `issecretvalue` about any of them, which is how the `isFullUpdate` error of Nat's Tall Tales 0.5.1 would have been caught.
 

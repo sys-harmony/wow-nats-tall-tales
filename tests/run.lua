@@ -1,8 +1,15 @@
--- Runs tests/harness.lua once per client language, each in its own Lua 5.1 process
--- (WoW: Forever embeds Lua 5.1, so the tests run on the same language version).
+-- Runs the test scenarios once per client language, each language in its own Lua 5.1
+-- process (WoW: Forever embeds Lua 5.1, so the tests run on the same language version).
+-- tests/harness.lua is the fake client; tests/scenarios/ holds the scenarios, which run
+-- in the order below, in one game: each one starts where the one before left off.
 --   lua5.1 tests/run.lua           all 10 client languages
 --   lua5.1 tests/run.lua frFR      one language, with the full log
 local LOCALES = { "enUS", "frFR", "deDE", "esES", "esMX", "itIT", "ptBR", "ruRU", "koKR", "zhTW" }
+local SCENARIOS = {
+    "01_login", "02_trackers", "03_banners", "04_nat_speaks", "05_journal", "06_minimap_and_tooltip",
+    "07_tales_from_0_5_0", "08_milestones", "09_guild_news", "10_asides", "11_statistics_and_debug",
+    "12_secrets", "13_every_tale",
+}
 local here = arg[0]:match("^(.*)[/\\]") or "."
 local addonDir = here .. "/../NatsTallTales/"
 
@@ -13,7 +20,7 @@ local function readFile(path)
     return text
 end
 
--- Child: one language, in a fresh Lua state. The harness prints its log.
+-- Child: one language, in a fresh Lua state. The scenarios print the log.
 if arg[1] == "--child" then
     local toc = {}
     for line in io.lines(addonDir .. "NatsTallTales.toc") do
@@ -26,7 +33,13 @@ if arg[1] == "--child" then
     LOCALE_UNDER_TEST = arg[2]
     NAT_FRAME_TYPE = natXml:match('<(%w+)%s+name="NatsTallTalesNatFrame"') or ""
     TOC_FILES = toc
-    local ok, err = pcall(dofile, here .. "/harness.lua")
+    local ok, err = pcall(function()
+        local T = dofile(here .. "/harness.lua")
+        for _, name in ipairs(SCENARIOS) do
+            assert(loadfile(here .. "/scenarios/" .. name .. ".lua"))(T)
+        end
+        print(T.failures == 0 and "ALL CHECKS PASSED" or (T.failures .. " FAILURE(S)"))
+    end)
     if not ok then print("LUA ERROR: " .. tostring(err)) end
     return
 end
