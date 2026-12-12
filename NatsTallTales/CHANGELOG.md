@@ -3,7 +3,7 @@
 ## 0.5.1-beta (2026-12-12)
 
 - Scores, tale counts and death counts received from other players are now checked: an impossible number (a broken or modified client) is ignored instead of showing up in your tooltips and guild news.
-- Versions now carry "-beta" everywhere, as on Wago and GitHub, until 1.0.
+- Until 1.0, version numbers end in "-beta".
 
 ## 0.5.0 (2026-12-10)
 
