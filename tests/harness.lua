@@ -157,13 +157,13 @@ math.random = function(m)
 end
 
 -- The player and the unit they target
-local function T(u) return (u == "target" or u == "mouseover") and S.target or nil end
-function UnitLevel(u) local t = T(u); if t then return t.level or S.level end return S.level end
-function UnitExists(u) return u == "player" or T(u) ~= nil end
-function UnitGUID(u) local t = T(u); return t and t.guid or (u == "player" and "Player-1-0001" or nil) end
-function UnitCanAttack(_, u) local t = T(u); return t ~= nil and t.npc == true end
-function UnitIsDeadOrGhost(u) local t = T(u); if t then return t.dead == true end return S.dead end
-function UnitPlayerControlled(u) local t = T(u); return t ~= nil and not t.npc end
+local function targetOf(u) return (u == "target" or u == "mouseover") and S.target or nil end
+function UnitLevel(u) local t = targetOf(u); if t then return t.level or S.level end return S.level end
+function UnitExists(u) return u == "player" or targetOf(u) ~= nil end
+function UnitGUID(u) local t = targetOf(u); return t and t.guid or (u == "player" and "Player-1-0001" or nil) end
+function UnitCanAttack(_, u) local t = targetOf(u); return t ~= nil and t.npc == true end
+function UnitIsDeadOrGhost(u) local t = targetOf(u); if t then return t.dead == true end return S.dead end
+function UnitPlayerControlled(u) local t = targetOf(u); return t ~= nil and not t.npc end
 function UnitHealth() return S.health end
 function UnitHealthMax() return S.healthMax end
 function UnitAffectingCombat() return S.combat == true end
@@ -196,9 +196,9 @@ function IsInGroup() return S.inGroup end
 function GetNumGroupMembers() return 2 end
 function GetGuildInfo() return "Les Pêcheurs" end
 function Ambiguate(n) return n end
-function UnitName(u) if u == "player" then return "Moi" end local t = T(u); if t and t.name then return t.name end return "Bob" end
+function UnitName(u) if u == "player" then return "Moi" end local t = targetOf(u); if t and t.name then return t.name end return "Bob" end
 function GetUnitName(u) return u == "target" and "Alice" or "Bob" end
-function UnitIsPlayer(u) local t = T(u); if t then return not t.npc end return true end
+function UnitIsPlayer(u) local t = targetOf(u); if t then return not t.npc end return true end
 function UnitIsUnit(a, b) return a == b end
 function UnitFactionGroup() return "Alliance" end
 function UnitInParty(n) return n == "Copain" end
@@ -314,7 +314,7 @@ AlertFrame = {
         local frame = Mock()
         rawset(frame, "Unlocked", NewFrame("FontString"))
         -- The banner's exit: held while the game is told the outro is managed elsewhere.
-        rawset(frame, "SetExternallyManagedOutroAnimation", function(self, v) rawset(self, "_held", v) end)
+        rawset(frame, "SetExternallyManagedOutroAnimation", function(f, v) rawset(f, "_held", v) end)
         rawset(frame, "IsMouseOver", function() return false end)
         seen.bannerFrames[feat.id] = frame
         local ok, res = pcall(setUp, frame, feat)

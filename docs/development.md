@@ -139,7 +139,7 @@ In combat, the test client hands over the tables that come with an event as the 
 
 ## Checking in game
 
-The tests run on a simulated client; the real one can still differ (two warnings, from the world map and the achievement banners, were only ever seen in game). Before tagging a version, copy the addon folder of the repository into `Interface/AddOns`, restart the game (a new or changed file needs a restart, `/reload` is not enough), show Lua errors with `/console scriptErrors 1`, then:
+The tests run on a simulated client, and the real one can still differ: the achievement banner warning and the Lua error on secret aura fields, both fixed in 0.5.2-beta, were first seen in game. Before tagging a version, copy the addon folder of the repository into `Interface/AddOns`, restart the game (a new or changed file needs a restart, `/reload` is not enough), show Lua errors with `/console scriptErrors 1`, then:
 
 - `/nat` opens the journal: open a category and the statistics page.
 - `/nat test` shows a banner, and Nat reads it.
