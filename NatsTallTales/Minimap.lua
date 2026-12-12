@@ -1,5 +1,4 @@
 local ADDON, ns = ...
-local L = ns.L
 
 ------------------------------------------------------------------------
 -- Minimap button: left-click opens the journal, right-click the options,
