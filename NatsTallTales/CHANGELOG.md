@@ -3,7 +3,6 @@
 ## 0.5.1-beta (2026-12-12)
 
 - Scores, tale counts and death counts received from other players are now checked: an impossible number (a broken or modified client) is ignored instead of showing up in your tooltips and guild news.
-- The add-on list now shows the addon's category and license.
 - Versions now carry "-beta" everywhere, as on Wago and GitHub, until 1.0.
 
 ## 0.5.0 (2026-12-10)
