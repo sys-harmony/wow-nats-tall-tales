@@ -89,10 +89,13 @@ Add its identifier to `ns.Categories` (`Feats.lua`), at the place you want, and 
 ## Checking
 
 ```sh
+luacheck .                      # lint, configured in .luacheckrc
 python3 tools/check.py          # definitions and translations
 lua5.1 tests/run.lua            # simulated test in the 9 client languages
 lua5.1 tests/run.lua frFR       # one language, with the details
 ```
+
+The CI runs all three on every push, and before every release. `.luacheckrc` lists the WoW API the addon uses: luacheck reports any other global, which is either new API to add to the list or a typo.
 
 `tools/check.py` stops on a real error (unknown category, missing English text, `%d` lost in a translation, `event` tale never fired...) and reports the translations still missing.
 
@@ -110,6 +113,6 @@ The version number comes from the git tag: the TOC holds `@project-version@`, wh
 
 1. Add the version at the top of `NatsTallTales/CHANGELOG.md`, in the same style: what the player sees, then an "Unchanged:" line.
 2. If the page changes, update `docs/description.md`.
-3. Commit and push, then tag the version and push the tag (`git tag -a 0.6.0-beta -m "Nat's Tall Tales 0.6.0-beta"`, then `git push origin 0.6.0-beta`). The GitHub workflow runs the packager, which reads `.pkgmeta` and publishes to CurseForge, Wago and GitHub Releases.
+3. Commit and push, then tag the version and push the tag (`git tag -a 0.6.0-beta -m "Nat's Tall Tales 0.6.0-beta"`, then `git push origin 0.6.0-beta`). The release workflow runs the lint and the tests on the tagged commit, then the packager reads `.pkgmeta` and publishes to CurseForge, Wago and GitHub Releases.
 
 To build the zip locally without publishing anything, run the BigWigs packager with `-d` (skip upload): it reads the same `.pkgmeta` and fills in the version from the tag.

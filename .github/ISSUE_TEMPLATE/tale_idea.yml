@@ -1,0 +1,21 @@
+name: Tale idea
+description: Suggest a new tall tale for Nat to tell.
+labels: [tale idea]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      placeholder: Gone Fishing
+  - type: textarea
+    id: how
+    attributes:
+      label: How to earn it
+      description: What the player does. It must be something the addon can see outside of combat.
+    validations:
+      required: true
+  - type: textarea
+    id: line
+    attributes:
+      label: What Nat says
+      placeholder: '"Same spot, same bait, same result."'

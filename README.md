@@ -1,43 +1,56 @@
-# Nat's Tall Tales
+<p align="center">
+  <img src="docs/images/banner.png" alt="Nat's Tall Tales: absurd achievements for WoW Forever, told by Nat Pagle" width="900">
+</p>
 
-**79 absurd achievements for World of Warcraft: Forever, told by Nat Pagle himself.** Die twice in five minutes, skip a cinematic, hug fifty strangers: Nat turns your everyday adventures into tall tales, pops them up in the game's own banners and reads every one of them to you.
+<p align="center">
+  <a href="https://github.com/sys-harmony/wow-nats-tall-tales/actions/workflows/tests.yml"><img src="https://github.com/sys-harmony/wow-nats-tall-tales/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+  <a href="https://github.com/sys-harmony/wow-nats-tall-tales/releases"><img src="https://img.shields.io/github/v/release/sys-harmony/wow-nats-tall-tales?include_prereleases&sort=semver" alt="Latest release"></a>
+  <a href="https://www.curseforge.com/wow/addons/nats-tall-tales"><img src="https://img.shields.io/curseforge/dt/1859918?label=CurseForge" alt="CurseForge downloads"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/sys-harmony/wow-nats-tall-tales" alt="MIT license"></a>
+</p>
 
-- 79 tales in 12 categories, 1,170 points, 18 of them secret.
-- Banners with 1 to 3 stars, a talking-head Nat, a journal with progress bars, and statistics.
-- Solo or in a group, from level 1 to 60. Nothing to set up.
-- 8 languages: English, Deutsch, Español (ES and MX), Français, Português (BR), Русский, 한국어, 繁體中文.
+**Nat's Tall Tales** adds 79 absurd achievements to **World of Warcraft: Forever**, told by the fisherman Nat Pagle: die twice in five minutes, skip a cinematic, hug fifty strangers. Each tale pops up in the game's own achievement banner, and Nat reads it aloud in a talking head.
 
-> Public beta: it is played on the live WoW Forever client, but it is new. If something looks wrong, please open an issue.
+Get it on [CurseForge](https://www.curseforge.com/wow/addons/nats-tall-tales), [Wago](https://addons.wago.io/addons/YK9xmj6L) or from the [Releases](../../releases) page. Public beta: versions are `0.x.y-beta`.
 
-## Install
+<p align="center">
+  <img src="docs/images/2-banners.png" alt="Tale banners with one to three stars, and the legendary banner" width="720">
+</p>
 
-Download Nat's Tall Tales from CurseForge or Wago with your addon manager, or take the zip from the [Releases](../../releases) page and copy the `NatsTallTales` folder into your `Interface/AddOns/` folder.
+## Highlights
 
-Then type `/nat` to open the journal.
-
-What changed in each version is in [`NatsTallTales/CHANGELOG.md`](NatsTallTales/CHANGELOG.md).
-
-## Report a bug
-
-Open an [issue](../../issues) with your addon version, what you were doing, and the Lua error if there is one (`/console scriptErrors 1` shows them). `/nat debug` prints every counter, which helps.
+- **No combat log.** WoW: Forever reserves the combat log to the game and keeps combat data from addons. Every tale is detected from ordinary game events, the game's red error messages and its statistics; nothing is computed from a fight ([`Core.lua`](NatsTallTales/Core.lua)).
+- **The game's own interface.** Tales go through the client's alert system, so they queue and stack like real achievements; Nat's talking head is registered in the same alert chain ([`Alerts.lua`](NatsTallTales/Alerts.lua), [`Nat.lua`](NatsTallTales/Nat.lua)). The journal is a scroll box over a data provider ([`Journal.lua`](NatsTallTales/Journal.lua)).
+- **Data-driven tales.** A tale is one line of data with one of three triggers: a counter reaching a goal, a condition checked regularly, or an event ([`Feats.lua`](NatsTallTales/Feats.lua)). [`tools/check.py`](tools/check.py) validates every definition and translation, placeholders included.
+- **Peer-to-peer, language-neutral.** Scores and guild news travel over a hidden addon channel as tale IDs only, so each player reads them in their own language. Received numbers are bounded, and forgotten after a day.
+- **Versioned saved data.** Numbered migrations upgrade saves one version at a time and leave data from a newer version untouched.
+- **Tested in every client language.** The smoke tests load the addon from its TOC on Lua 5.1, start from 0.3.0 saved data, fire game events and check every tale's text, banner and journal card, in all 9 client languages.
 
 ## Repository layout
 
 | Path | Content |
 |---|---|
-| `NatsTallTales/` | The addon, exactly as players get it |
-| `tests/` | Smoke tests, run outside the game with Node.js |
-| `tools/` | Checks and a local build script |
-| `docs/development.md` | How the addon is built, and how to add a tale |
-| `docs/description.md` | The text of the CurseForge and Wago page, in English and French |
-| `.pkgmeta` | Packaging rules for the BigWigs packager |
+| [`NatsTallTales/`](NatsTallTales) | The addon, exactly as players get it |
+| [`tests/`](tests) | Smoke tests: a fake WoW client and a runner, on Lua 5.1 |
+| [`tools/`](tools) | `check.py`: validation of tale definitions and translations |
+| [`docs/`](docs) | [Development guide](docs/development.md) (adding a tale, saved data, releasing), the CurseForge and Wago page text, images |
+| [`.github/workflows/`](.github/workflows) | Lint and tests on every push; release on every tag |
+| `.luacheckrc`, `.pkgmeta` | Lint rules, and packaging rules for the BigWigs packager |
 
-## Not affiliated with Blizzard
+## Development
 
-Nat Pagle is a Blizzard character. This addon is a fan project, not affiliated with or endorsed by Blizzard Entertainment.
+```sh
+luacheck .                # lint
+python3 tools/check.py    # tale definitions and translations
+lua5.1 tests/run.lua      # smoke tests in every client language
+```
 
-Releases are built and published by the [BigWigs packager](https://github.com/BigWigsMods/packager).
+**Releases** are cut by pushing a tag. The release workflow runs the lint and the tests on the tagged commit, then the [BigWigs packager](https://github.com/BigWigsMods/packager) publishes to CurseForge, Wago and GitHub Releases. The version number comes from the tag; what changed is in [`NatsTallTales/CHANGELOG.md`](NatsTallTales/CHANGELOG.md).
+
+## Bugs and ideas
+
+Open an [issue](../../issues/new/choose): a bug form, and one for new tales. Nat always has room for one more story.
 
 ## License
 
-[MIT](LICENSE) © sys-harmony
+[MIT](LICENSE) © sys-harmony. Nat Pagle and World of Warcraft belong to Blizzard Entertainment; this fan project is not affiliated with or endorsed by Blizzard. Its humour owes a lot to [Goblin Glory](https://www.curseforge.com/wow/addons/goblin-glory).
