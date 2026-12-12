@@ -9,6 +9,11 @@ local SCHEMA         = 3      -- saved data layout, see MIGRATIONS
 local QUERY_COOLDOWN = 120    -- seconds between two score requests to the same player
 local CACHE_TTL      = 600    -- seconds a received score stays valid
 local ANNOUNCE_GAP   = 30     -- minimum seconds between two chat announcements
+-- Upper bounds for numbers received from other players. Far above anything
+-- reachable, so that later versions with more tales are never refused.
+local MAX_POINTS     = 99999
+local MAX_TALES      = 999
+local MAX_DEATHS     = 9999999
 
 local CAMP_AURAS       = { 1229739, 1289723 }   -- "Welcoming Campfire": you sat by a campfire
 local HEARTHSTONE_ITEM = 6948
@@ -95,6 +100,12 @@ local function SendChat(msg, channel)
     if fn then pcall(fn, msg, channel) end
 end
 
+-- Addon messages (prefix NatTales1), plain text:
+--   Q                        "what is your score?" (whisper, answered with S)
+--   S:points:tales[:deaths]  a player's score (group, guild, or whisper answer)
+--   E:count:ID,ID,...        tales just earned, for the guild news
+-- Received numbers are capped (MAX_*): they come from other clients and are
+-- only displayed, never trusted further. Nothing is sent during a fight.
 local function SendAddon(msg, channel, target)
     if C_ChatInfo and C_ChatInfo.SendAddonMessage then
         pcall(C_ChatInfo.SendAddonMessage, PREFIX, msg, channel, target)
@@ -723,12 +734,17 @@ local function OnAddonMessage(prefix, msg, channel, sender)
 
     local score, count, deaths = msg:match("^S:(%d+):(%d+):?(%d*)$")
     if score then
-        db.cache[who] = { score = tonumber(score), count = tonumber(count), deaths = tonumber(deaths) or 0, t = time() }
+        score, count, deaths = tonumber(score), tonumber(count), tonumber(deaths) or 0
+        if score <= MAX_POINTS and count <= MAX_TALES and deaths <= MAX_DEATHS then
+            db.cache[who] = { score = score, count = count, deaths = deaths, t = time() }
+        end
         return
     end
 
     local newCount, list = msg:match("^E:(%d+):([%w_,]+)$")
-    if newCount and channel == "GUILD" then ShowGuildNews(sender, tonumber(newCount), list) end
+    if newCount and channel == "GUILD" and tonumber(newCount) <= MAX_TALES then
+        ShowGuildNews(sender, tonumber(newCount), list)
+    end
 end
 
 -- Drop cached scores older than a day, so the saved file does not grow forever.
