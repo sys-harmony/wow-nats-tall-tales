@@ -26,7 +26,8 @@ globals = {
 -- The WoW API the addon reads. A name missing here is either new API to add,
 -- or a typo.
 read_globals = {
-    "AcceptResurrect", "AchievementShield_SetPoints", "AlertFrame", "AlertFrame_OnClick",
+    "AcceptResurrect", "AchievementFrame_LoadUI", "AchievementShield_OnLoad", "AchievementShield_SetPoints",
+    "AlertFrame", "AlertFrame_OnClick",
     "AlertFrame_PauseOutAnimation", "AlertFrame_PlayOutAnimation", "AlertFrame_ResumeOutAnimation",
     "Ambiguate", "BreakUpLargeNumbers", "BuybackItem", "C_AddOns", "C_ChatInfo", "C_Item", "C_Map",
     "C_PlayerInteractionManager", "C_QuestLog", "C_Spell", "C_Texture", "C_Timer", "C_UnitAuras",

@@ -306,9 +306,16 @@ function ns.InitAlerts()
     systems.legendary   = Add("NatsTallTalesLegendaryAlertTemplate", SetUpLegendary)
 end
 
+-- The achievement banner's shield runs code of the game's achievement window,
+-- which loads on demand: load it first, as the game does before its own banners.
+local function LoadAchievementUI()
+    if not AchievementShield_OnLoad and AchievementFrame_LoadUI then pcall(AchievementFrame_LoadUI) end
+end
+
 -- Shows a tale's banner now (or queues it in the game's alert system).
 function ns.ShowTale(feat)
     local system = systems[ns.BannerFor(feat)] or systems.achievement
+    if system == systems.achievement then LoadAchievementUI() end
     if system and pcall(system.AddAlert, system, feat) then return end
     -- Something went wrong with the game's banners: fall back to our own toast.
     fallback = fallback or CreateFallback()

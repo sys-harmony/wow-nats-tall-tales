@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Earning a tale no longer makes the game warn about `AchievementShield_OnLoad` (visible with error-catching addons such as BugSack): the game's achievement window is now loaded before the first banner, as the game itself does.
+
 ## 0.5.1-beta (2026-12-12)
 
 - Scores, tale counts and death counts received from other players are now checked: an impossible number (a broken or modified client) is ignored instead of showing up in your tooltips and guild news.

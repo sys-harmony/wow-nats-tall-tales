@@ -227,6 +227,15 @@ function GetMinimapShape() return minimapShape end
 local cursorX, cursorY = 1000, 800
 function GetCursorPosition() return cursorX, cursorY end
 
+-- The game's achievement window loads on demand, and the achievement banner's
+-- shield runs its code: without it, the game warns about AchievementShield_OnLoad.
+local achievementUILoads = 0
+function AchievementFrame_LoadUI()
+  achievementUILoads = achievementUILoads + 1
+  AchievementShield_OnLoad = function() end
+  return true
+end
+
 -- Game alert system: calls the set-up function on a fresh mock banner right away.
 local banners = {}
 local bannerFrames = {}   -- the last banner frame shown for each tale
@@ -250,6 +259,7 @@ AlertFrame = {
       GetNumVisibleAlerts = function() return isAchievement and achievementsOnScreen or 0 end,
       GetNumQueuedAlerts = function() return 0 end,
       AddAlert = function(sys, feat)
+        assert(not isAchievement or AchievementShield_OnLoad, "the achievement UI must load before an achievement banner")
         local frame = Mock()
         rawset(frame, "Unlocked", NewFrame("FontString"))
         -- The banner's exit: held while the game is told the outro is managed elsewhere.
@@ -487,6 +497,7 @@ local parade = {}
 for i = paradeStart + 1, #banners do table.insert(parade, banners[i]) end
 out("  first-login parade: " .. #parade .. " banners, " .. (#natLines - linesStart) .. " lines from Nat")
 assert(#parade == #firstLogin, "every tale should get its banner")
+assert(achievementUILoads == 1, "the achievement UI is loaded once, before the first banner")
 assert(#natLines - linesStart == #firstLogin, "Nat should read every tale")
 for i, b in ipairs(parade) do
     assert(natLines[linesStart + i] == quipOf(b:match(":(.+)$")), "Nat's line " .. i .. " does not match its banner")
