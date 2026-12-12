@@ -24,7 +24,7 @@ Solo or in a group, from level 1 to 60, in every language of the client. Nothing
 *   **Nat's asides** — now and then, Nat has a word for you when you die again and again, fall or drown once more, or while you fish. Never on top of a new tale, at most one every few minutes.
 *   **Guild news** — guildmates with the addon see your new tales in their chat, **in their own language**, and you see theirs. The tales of one moment travel together; a secret stays "???" for those who haven't earned it yet.
 *   **Statistics** — a page of the journal lists every counter the addon keeps: deaths, jumps, catches, flights, books, red error messages and more. `/nat debug` prints them in your chat, with the five tales closest to done.
-*   **Every language of the Forever client** — English, Deutsch, Español (España and México), Français, Português (Brasil), Русский, 한국어 and 繁體中文. Tale names, descriptions and Nat's lines included: each player reads Nat in his own language. Native speakers: corrections are very welcome.
+*   **Every language of the Forever client** — English, Deutsch, Español (España and México), Français, Italiano, Português (Brasil), Русский, 한국어 and 繁體中文. Tale names, descriptions and Nat's lines included: each player reads Nat in their own language. Native speakers: corrections are very welcome.
 *   **Minimap button** — left-click opens the journal, right-click the options, drag it around the minimap (round or square). Hide it in the options or with `/nat minimap`.
 *   **Lightweight** — no dependencies. Counters only move on the game events they follow, a closed journal costs nothing, and an open one refreshes at most four times a second.
 
@@ -160,7 +160,7 @@ En solo ou en groupe, du niveau 1 au niveau 60, dans toutes les langues du clien
 *   **Les apartés de Nat** : de temps en temps, Nat vous glisse un mot quand vous mourez encore et encore, que vous retombez ou vous noyez une fois de plus, ou pendant que vous pêchez. Jamais par-dessus une nouvelle histoire, au plus un toutes les quelques minutes.
 *   **Les nouvelles de la guilde** : les membres de votre guilde qui ont l'addon voient vos nouvelles histoires dans leur discussion, **dans leur propre langue**, et vous voyez les leurs. Les histoires d'un même moment voyagent ensemble ; une secrète reste « ??? » pour qui ne l'a pas encore obtenue.
 *   **Statistiques** : une page du journal liste tous les compteurs de l'addon : morts, sauts, prises, vols, livres, messages d'erreur rouges et plus encore. `/nat debug` les affiche dans la discussion, avec les cinq histoires les plus proches.
-*   **Toutes les langues du client Forever** : English, Deutsch, Español (España et México), Français, Português (Brasil), Русский, 한국어 et 繁體中文. Noms, descriptions et répliques de Nat compris : chacun lit Nat dans sa langue. Locuteurs natifs : vos corrections sont les bienvenues.
+*   **Toutes les langues du client Forever** : English, Deutsch, Español (España et México), Français, Italiano, Português (Brasil), Русский, 한국어 et 繁體中文. Noms, descriptions et répliques de Nat compris : chacun lit Nat dans sa langue. Locuteurs natifs : vos corrections sont les bienvenues.
 *   **Bouton de minicarte** : clic gauche pour le journal, clic droit pour les options, glissez-le autour de la minicarte (ronde ou carrée). Masquez-le dans les options ou avec `/nat minimap`.
 *   **Léger** : sans dépendance. Les compteurs ne bougent que sur les événements du jeu qu'ils suivent, un journal fermé ne coûte rien et un journal ouvert se rafraîchit au plus quatre fois par seconde.
 

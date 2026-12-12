@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Italiano**: Nat now tells his tales in Italian too, the last language of the Forever client still missing.
+
 ## 0.5.2-beta (2026-12-12)
 
 - No more Lua error about `isFullUpdate` when your auras change during a fight: the game hides that information in combat, and the campfire check now leaves it alone.

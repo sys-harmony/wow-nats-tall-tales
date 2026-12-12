@@ -119,7 +119,7 @@ Add its identifier to `ns.Categories` (`Feats.lua`), at the place you want, and 
 ```sh
 luacheck .                      # lint, configured in .luacheckrc
 python3 tools/check.py          # definitions and translations
-lua5.1 tests/run.lua            # simulated test in the 9 client languages
+lua5.1 tests/run.lua            # simulated test in the 10 client languages
 lua5.1 tests/run.lua frFR       # one language, with the details
 ```
 

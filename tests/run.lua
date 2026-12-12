@@ -1,8 +1,8 @@
 -- Runs tests/harness.lua once per client language, each in its own Lua 5.1 process
 -- (WoW: Forever embeds Lua 5.1, so the tests run on the same language version).
---   lua5.1 tests/run.lua           all 9 languages
+--   lua5.1 tests/run.lua           all 10 client languages
 --   lua5.1 tests/run.lua frFR      one language, with the full log
-local LOCALES = { "enUS", "frFR", "deDE", "esES", "esMX", "ptBR", "ruRU", "koKR", "zhTW" }
+local LOCALES = { "enUS", "frFR", "deDE", "esES", "esMX", "itIT", "ptBR", "ruRU", "koKR", "zhTW" }
 local here = arg[0]:match("^(.*)[/\\]") or "."
 local addonDir = here .. "/../NatsTallTales/"
 

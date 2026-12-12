@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks the tale definitions and the 8 language files of Nat's Tall Tales.
+"""Checks the tale definitions and the 9 language files of Nat's Tall Tales.
 
     python3 tools/check.py
 
@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent / "NatsTallTales"
-LOCALES = ["enUS", "frFR", "deDE", "esES", "ptBR", "ruRU", "koKR", "zhTW"]
+LOCALES = ["enUS", "frFR", "deDE", "esES", "itIT", "ptBR", "ruRU", "koKR", "zhTW"]
 
 errors, warnings = [], []
 

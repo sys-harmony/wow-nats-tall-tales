@@ -4,6 +4,7 @@
 ## Title-deDE: Nats Anglerlatein
 ## Title-esES: Las historias de pescador de Nat
 ## Title-esMX: Las historias de pescador de Nat
+## Title-itIT: Le storie da pescatore di Nat
 ## Title-ptBR: As histórias de pescador do Nat
 ## Title-ruRU: Байки рыбака Ната
 ## Title-koKR: 냇의 낚시꾼 허풍
@@ -13,6 +14,7 @@
 ## Notes-deDE: Absurde Erfolge für WoW Forever, erzählt von Nat Pagle.
 ## Notes-esES: Logros absurdos para WoW Forever, contados por Nat Pagle.
 ## Notes-esMX: Logros absurdos para WoW Forever, contados por Nat Pagle.
+## Notes-itIT: Imprese assurde per WoW Forever, raccontate da Nat Pagle.
 ## Notes-ptBR: Conquistas absurdas para WoW Forever, contadas por Nat Pagle.
 ## Notes-ruRU: Абсурдные достижения для WoW Forever в пересказе Ната Пэгла.
 ## Notes-koKR: 냇 페이글이 들려주는 WoW Forever의 엉뚱한 업적.
@@ -34,6 +36,7 @@ Locales\enUS.lua
 Locales\frFR.lua
 Locales\deDE.lua
 Locales\esES.lua
+Locales\itIT.lua
 Locales\ptBR.lua
 Locales\ruRU.lua
 Locales\koKR.lua
