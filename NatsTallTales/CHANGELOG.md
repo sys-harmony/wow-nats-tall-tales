@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- No more Lua error every 10 seconds during some boss fights, when the game hides even your own AFK flag. The same kind of fault is fixed wherever Nat's reads something the game can hide: deaths, hugs, tooltips, campfires, resurrections.
+
 ## 0.5.4-beta (2026-12-12)
 
 - When your quest log fills up, Nat now speaks of forty promises, the size of the Forever quest log, no longer twenty-five.

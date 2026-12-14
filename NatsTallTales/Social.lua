@@ -128,9 +128,11 @@ end
 local function AddTooltipLine(tooltip)
     if tooltip ~= GameTooltip or not ns.db.tooltip then return end
     local _, unit = tooltip:GetUnit()
-    if not unit or isSecret(unit) or not UnitIsPlayer(unit) then return end
+    if isSecret(unit) or not unit or not UnitIsPlayer(unit) then return end
 
-    if UnitIsUnit(unit, "player") then
+    local isMe = UnitIsUnit(unit, "player")
+    if isSecret(isMe) then return end
+    if isMe then
         local score = ns.Totals()
         tooltip:AddLine(TooltipText(score, ns.cdb.stats.deaths or 0), 1, 0.82, 0)
         return
