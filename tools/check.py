@@ -77,6 +77,40 @@ for f in feats:
         warnings.append(f"tale {f['id']}: nothing in the addon counts the stat {f['stat']!r} yet")
 
 
+# --- Secret values ------------------------------------------------------------
+# In combat, in some fights and while the game locks chat down, these game
+# functions can return a secret value. Even a plain "if x then" on a secret is a
+# Lua error, and the test client cannot catch that (Lua 5.1 has no hook for a
+# truth test), so the rule is checked here: store the result in a local, and
+# read it first through isSecret() (or NormalizeName(), which does). From the
+# game's API documentation (SecretReturns, SecretWhen..., SecretIn...).
+SECRET_CALLS = ["UnitIsAFK", "UnitGUID", "UnitName", "GetUnitName", "UnitIsUnit", "UnitInRaid",
+                "UnitHealth", "UnitHealthMax", "C_UnitAuras.GetPlayerAuraBySpellID"]
+SAFE_READ = re.compile(r"(?:isSecret|NormalizeName)\(\s*$")
+for name in CODE_FILES:
+    lines = read(name).split("\n")
+    for i, line in enumerate(lines):
+        code_part = line.split("--")[0]
+        for api in SECRET_CALLS:
+            for m in re.finditer(r"(?<![\w.:])" + re.escape(api) + r"\(", code_part):
+                where = f"{name}:{i + 1}: {api}"
+                if SAFE_READ.search(code_part[:m.start()]):
+                    continue
+                target = re.match(r"\s*(?:local\s+)?([\w\s,]+?)\s*=[^=]", code_part)
+                if not target:
+                    errors.append(f"{where} is used directly; store it in a local and check isSecret() first")
+                    continue
+                for var in (v.strip() for v in target.group(1).split(",")):
+                    rest = "\n".join(l.split("--")[0] for l in lines[i + 1:i + 40])
+                    for use in re.finditer(r"(?<![\w.:])" + re.escape(var) + r"\b", rest):
+                        after = rest[use.end():]
+                        if re.match(r"\s*=[^=]", after):
+                            continue   # written again, not read
+                        if not SAFE_READ.search(rest[:use.start()]):
+                            errors.append(f"{where}: {var} is read before isSecret({var})")
+                        break
+
+
 # --- Languages ----------------------------------------------------------------
 def strings(src):
     ui = dict(re.findall(r'^\s*L\.(\w+)\s*=\s*"((?:[^"\\]|\\.)*)"', src, re.M))

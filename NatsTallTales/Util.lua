@@ -46,7 +46,7 @@ local function SendAddon(msg, channel, target)
 end
 
 local function NormalizeName(name)
-    if not name or isSecret(name) or name == "" then return nil end
+    if isSecret(name) or not name or name == "" then return nil end
     return Ambiguate(name, "none")
 end
 
@@ -57,7 +57,7 @@ end
 -- The creature ID of a unit, from its GUID; nil for players or when the game hides it.
 local function NpcID(unit)
     local guid = UnitGUID(unit)
-    if not guid or isSecret(guid) then return nil end
+    if isSecret(guid) or not guid then return nil end
     local kind, _, _, _, _, id = strsplit("-", guid)
     if kind == "Creature" or kind == "Vehicle" then return tonumber(id) end
 end
@@ -65,7 +65,7 @@ end
 -- The player's health from 0 to 1, or nil when the game keeps it secret.
 local function HealthFraction()
     local current, maximum = UnitHealth("player"), UnitHealthMax("player")
-    if current == nil or maximum == nil or isSecret(current) or isSecret(maximum) or maximum <= 0 then return nil end
+    if isSecret(current) or isSecret(maximum) or current == nil or maximum == nil or maximum <= 0 then return nil end
     return current / maximum
 end
 

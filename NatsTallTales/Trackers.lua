@@ -79,14 +79,14 @@ local function OnJump()
 end
 
 local function OnEmote(token, target)
-    if type(token) ~= "string" or isSecret(token) then return end
+    if isSecret(token) or type(token) ~= "string" then return end
     token = token:upper()
     if (token == "DANCE" or token == "KISS") and not ns.cdb.earned.CHARM_NPC
         and UnitExists("target") and not UnitIsPlayer("target") and not UnitPlayerControlled("target")
         and not UnitIsDeadOrGhost("target") then
         -- Aimed at the current target: no name given, or the target's own name.
         local name = UnitName("target")
-        if type(target) ~= "string" or target == "" or isSecret(target) or (not isSecret(name) and target == name) then
+        if isSecret(target) or type(target) ~= "string" or target == "" or (not isSecret(name) and target == name) then
             Trigger("CHARM_NPC")
         end
     end
@@ -96,10 +96,13 @@ local function OnEmote(token, target)
         Inc("chickens")
     elseif token == "HUG" then
         local who
-        if type(target) == "string" and target ~= "" and not isSecret(target) then
+        if not isSecret(target) and type(target) == "string" and target ~= "" then
             who = target
-        elseif UnitIsPlayer("target") and not UnitIsUnit("target", "player") then
-            who = GetUnitName("target", true)
+        elseif UnitIsPlayer("target") then
+            local isMe = UnitIsUnit("target", "player")
+            if not isSecret(isMe) and not isMe then
+                who = GetUnitName("target", true)
+            end
         end
         who = NormalizeName(who)
         if who and not ns.cdb.hugged[who:lower()] then
@@ -154,7 +157,8 @@ local function CheckKiller()
         or not UnitCanAttack("player", "target") then return end
     if NpcID("target") == HOGGER_NPC_ID then Trigger("HOGGER") end
     local level, mine = UnitLevel("target"), UnitLevel("player")
-    if level and mine and not isSecret(level) and level > 0 and level <= GreyLevel(mine) then Trigger("GREY_KILLER") end
+    if isSecret(level) or isSecret(mine) or not level or not mine then return end
+    if level > 0 and level <= GreyLevel(mine) then Trigger("GREY_KILLER") end
 end
 
 local function OnDeath()
@@ -170,7 +174,7 @@ local function OnDeath()
         Inc("fallDeaths")
     end
     local afk = UnitIsAFK("player")
-    if afk and not isSecret(afk) then Trigger("AFK_DEATH") end
+    if not isSecret(afk) and afk then Trigger("AFK_DEATH") end
     if aliveAt and now - aliveAt < 10 then Trigger("QUICK_REDEATH") end
     aliveAt = nil
     CheckKiller()
@@ -228,7 +232,8 @@ end
 local function SittingByFire()
     if not (C_UnitAuras and C_UnitAuras.GetPlayerAuraBySpellID) then return false end
     for _, spellID in ipairs(CAMP_AURAS) do
-        if C_UnitAuras.GetPlayerAuraBySpellID(spellID) then return true end
+        local aura = C_UnitAuras.GetPlayerAuraBySpellID(spellID)
+        if not isSecret(aura) and aura then return true end
     end
     return false
 end
@@ -284,7 +289,7 @@ local function UpdateRepairCost()
 end
 
 local function OnSystemMessage(text)
-    if type(text) ~= "string" or isSecret(text) then return end
+    if isSecret(text) or type(text) ~= "string" then return end
     local me = MyName()
 
     local roll = MatchFormat(rollPattern, text)
@@ -328,7 +333,7 @@ local function LearnErrors()
 end
 
 local function OnUIError(errorType, message)
-    if type(message) ~= "string" or isSecret(message) then return end
+    if isSecret(message) or type(message) ~= "string" then return end
     local stat = errorStats[message]
     if not stat then return end
     local now = GetTime()
@@ -373,7 +378,9 @@ end
 
 -- Every 10 seconds: idling, following, the time of day, the session length.
 local function SlowTick()
-    if UnitIsAFK("player") and IsResting() then Inc("afkCitySeconds", 10) end
+    -- In some fights the game hides even your own AFK flag: then skip.
+    local afk = UnitIsAFK("player")
+    if not isSecret(afk) and afk and IsResting() then Inc("afkCitySeconds", 10) end
     if followStart and GetTime() - followStart >= 300 then Trigger("FOLLOWER") end
     local hour = tonumber(date("%H"))
     if hour and hour >= 3 and hour < 5 then Trigger("NIGHT_OWL") end
@@ -470,7 +477,7 @@ function handlers.UNIT_COMBAT(self, ...) OnUnitCombat(...) end
 
 function handlers.ITEM_TEXT_BEGIN()
     local title = ItemTextGetItem and ItemTextGetItem()
-    if type(title) ~= "string" or isSecret(title) or title == "" or ns.cdb.books[title] then return end
+    if isSecret(title) or type(title) ~= "string" or title == "" or ns.cdb.books[title] then return end
     ns.cdb.books[title] = true
     Inc("books")
 end
@@ -507,7 +514,10 @@ function ns.InitTrackers()
     if AcceptResurrect then
         hooksecurefunc("AcceptResurrect", function()
             local who = NormalizeName(lastResser)
-            if who and not UnitInParty(who) and not UnitInRaid(who) then Trigger("SAVED_BY_STRANGER") end
+            local inParty, inRaid = who and UnitInParty(who), who and UnitInRaid(who)
+            if who and not isSecret(inParty) and not isSecret(inRaid) and not inParty and not inRaid then
+                Trigger("SAVED_BY_STRANGER")
+            end
             lastResser = nil
         end)
     end
