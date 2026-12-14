@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.5.5-beta (2026-12-14)
 
 - No more Lua error every 10 seconds during some boss fights, when the game hides even your own AFK flag. The same kind of fault is fixed wherever Nat's reads something the game can hide: deaths, hugs, tooltips, campfires, resurrections.
 
