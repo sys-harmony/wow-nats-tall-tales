@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.5.6-beta (2026-12-15)
 
 - The minimap button is redrawn, in the standard size of minimap buttons: the hook sits in the middle of its ring, and the gap that let the world show through on its left is gone.
 
