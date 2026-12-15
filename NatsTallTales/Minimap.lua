@@ -70,25 +70,25 @@ local function CreateButton()
 
     local background = b:CreateTexture(nil, "BACKGROUND")
     background:SetTexture("Interface\\Minimap\\UI-Minimap-Background")
-    background:SetSize(20, 20)
-    background:SetPoint("TOPLEFT", 8.5, -5)
+    background:SetSize(24, 24)
+    background:SetPoint("CENTER", 0, 1)   -- the middle of the ring, one unit above the button's
 
     local icon = b:CreateTexture(nil, "ARTWORK")
     icon:SetTexture(ICON)
     icon:SetSize(20, 20)
-    icon:SetPoint("TOPLEFT", 8.5, -5)
+    icon:SetPoint("CENTER", 0, 1)
     b.icon = icon
 
     local border = b:CreateTexture(nil, "OVERLAY")
     border:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder")
-    border:SetSize(53, 53)
+    border:SetSize(50, 50)
     border:SetPoint("TOPLEFT")
 
     b:SetScript("OnClick", function(_, mouseButton)
         if mouseButton == "RightButton" then ns.OpenOptions() else ns.ToggleJournal() end
     end)
-    b:SetScript("OnMouseDown", function() icon:SetPoint("TOPLEFT", 9.5, -6) end)
-    b:SetScript("OnMouseUp", function() icon:SetPoint("TOPLEFT", 8.5, -5) end)
+    b:SetScript("OnMouseDown", function() icon:SetPoint("CENTER", 1, 0) end)
+    b:SetScript("OnMouseUp", function() icon:SetPoint("CENTER", 0, 1) end)
     b:SetScript("OnEnter", function(self) ns.ShowSummaryTooltip(self, "ANCHOR_LEFT") end)
     b:SetScript("OnLeave", function() GameTooltip:Hide() end)
     b:SetScript("OnDragStart", function(self)
@@ -99,7 +99,7 @@ local function CreateButton()
     b:SetScript("OnDragStop", function(self)
         self:SetScript("OnUpdate", nil)
         self:UnlockHighlight()
-        icon:SetPoint("TOPLEFT", 8.5, -5)
+        icon:SetPoint("CENTER", 0, 1)
     end)
     return b
 end
