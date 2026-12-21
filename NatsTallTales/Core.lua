@@ -17,7 +17,7 @@ local ACCOUNT_DEFAULTS = {
 }
 local CHAR_DEFAULTS = {
     stats = {}, earned = {}, campSpots = {}, zoneIDs = {}, hugged = {}, recentDeaths = {},
-    books = {}, lines = {},
+    books = {}, lines = {}, bossesDown = {},
 }
 
 ------------------------------------------------------------------------
@@ -212,24 +212,75 @@ end
 -- counts too. A counter is never lowered.
 local GAME_STATISTICS = {
     deaths = 60, drownDeaths = 112, fallDeaths = 114, quests = 98, abandons = 94,
-    hearths = 353, taxis = 349, fish = 1518,
+    hearths = 353, taxis = 349, fish = 1518, duelLosses = 320,
 }
+-- Counters only the game keeps: read from its statistics at login, then every few
+-- seconds out of combat (READ_EVERY).
+local GAME_COUNTERS = { kills = 107, critters = 108, waves = 1065, auctions = 329, drinks = 346 }
+-- How many times you defeated the last boss of each dungeon. Raids are left out.
+local DUNGEON_BOSSES = {
+    15027, 63570, 15028, 1092, 15029, 6137, 6140, 6139, 1093, 6786, 6141, 6142, 1094, 6143, 6144,
+    1095, 6146, 6145, 1096, 15030, 15031,                    -- Ragefire Chasm to Stratholme
+    63573, 63571, 63572, 63589, 63574, 63575, 63580, 63581,  -- the dungeons Forever adds
+}
+ns.VANCLEEF = 63570      -- Edwin VanCleef, the Deadmines (Feats.lua)
+local HOGGER_KILLS = 594 -- deaths caused by Hogger
+local READ_EVERY = 10
 
--- Returns true when a counter went up.
-local function CatchUpWithGame()
-    if not GetStatistic then return false end
+-- A statistic as a number: "75", "1,342"; nil for "--" (nothing yet) or a hidden value.
+local function ReadStatistic(id)
+    if not GetStatistic then return nil end
+    local ok, value = pcall(GetStatistic, id)
+    if not ok or value == nil or ns.isSecret(value) then return nil end
+    return tonumber((tostring(value):gsub("%D", "")))
+end
+
+-- Raises a counter that is behind the game's number. At login (live false) quietly;
+-- later through Inc, which tells the tales it reaches. Returns true when it went up.
+local function RaiseTo(stat, past, live)
+    local now = cdb.stats[stat] or 0
+    if not past or past <= now then return false end
+    if live then Inc(stat, past - now) else cdb.stats[stat] = past end
+    return true
+end
+
+local function ReadCounters(counters, live)
     local raised = false
-    for stat, id in pairs(GAME_STATISTICS) do
-        local ok, value = pcall(GetStatistic, id)   -- "75", or "--" for nothing yet
-        if ok and not ns.isSecret(value) and value ~= nil then
-            local past = tonumber((tostring(value):gsub("%D", "")))
-            if past and past > (cdb.stats[stat] or 0) then
-                cdb.stats[stat] = past
-                raised = true
-            end
-        end
+    for stat, id in pairs(counters) do
+        if RaiseTo(stat, ReadStatistic(id), live) then raised = true end
     end
     return raised
+end
+
+local function ReadDungeons(live)
+    for _, id in ipairs(DUNGEON_BOSSES) do
+        if (ReadStatistic(id) or 0) > 0 then cdb.bossesDown[id] = true end
+    end
+    local count = 0
+    for _ in pairs(cdb.bossesDown) do count = count + 1 end
+    return RaiseTo("dungeons", count, live)
+end
+
+-- At login: every counter the game also keeps. Returns true when one went up.
+local function CatchUpWithGame()
+    local tracked = ReadCounters(GAME_STATISTICS, false)
+    local gameOnly = ReadCounters(GAME_COUNTERS, false)
+    local dungeons = ReadDungeons(false)
+    local hogger = not cdb.earned.HOGGER and (ReadStatistic(HOGGER_KILLS) or 0) > 0
+    return tracked or gameOnly or dungeons or hogger
+end
+
+-- The game knows who killed you; Nat's only guesses it from your target (Trackers.lua).
+local function CheckHogger()
+    if (ReadStatistic(HOGGER_KILLS) or 0) > 0 then Trigger("HOGGER") end
+end
+
+-- Every few seconds out of combat: the counters only the game keeps.
+local function ReadGameNow()
+    if InCombatLockdown() then return end
+    ReadCounters(GAME_COUNTERS, true)
+    ReadDungeons(true)
+    CheckHogger()
 end
 
 function handlers.PLAYER_LOGIN(self)
@@ -264,8 +315,10 @@ function handlers.PLAYER_LOGIN(self)
     ns.catchUp = firstRun or caughtUp
     ns.CheckZone()
     ns.CheckCamp()
+    CheckHogger()
     CheckFeats()
     ns.catchUp = false
+    C_Timer.NewTicker(READ_EVERY, ReadGameNow)
     if firstRun then
         local score, count = ns.Totals()
         Print(L.FIRST_RUN:format(count, score))

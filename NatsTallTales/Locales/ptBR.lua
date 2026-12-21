@@ -326,3 +326,37 @@ ns.AddLines(T, {
     LEGEND40 = "Quarenta histórias. Assim você facilita demais o meu trabalho.",
     LEGEND60 = "Nem eu conseguiria inventar as suas histórias.",
 })
+
+-- 0.6.0: tales the game's own statistics tell (Core.lua) ---------------
+L.STAT_KILLS            = "Criaturas mortas"
+L.STAT_DUNGEONS         = "Masmorras vencidas"
+L.STAT_AUCTIONS         = "Leilões criados"
+L.STAT_WAVES            = "Acenos"
+L.STAT_DRINKS           = "Bebidas"
+L.STAT_CRITTERS         = "Bichos mortos"
+T.KILLS1000   = { "Limpando a área", "Mate 1.000 criaturas.", "Mil. E nenhum peixe no meio. Que desperdício." }
+T.KILLS10000  = { "Dez mil a menos", "Mate 10.000 criaturas.", "Dez mil. Em algum lugar, um coveiro está comprando uma pá maior." }
+T.VANCLEEF    = { "Um navio numa mina", "Derrote Edwin VanCleef nas Minas Mortas.", "Um navio. Numa mina. E dizem que as MINHAS histórias são exageradas." }
+T.DUNGEONS5   = { "Mergulho profundo", "Derrote o último chefe de 5 masmorras diferentes.", "Cinco masmorras. Escuras, úmidas, e nem um peixe decente." }
+T.DUNGEONS10  = { "Rato de masmorra", "Derrote o último chefe de 10 masmorras diferentes.", "Dez masmorras. Você já viu mais cavernas que um peixe das cavernas." }
+T.DUNGEONS20  = { "Senhor das profundezas", "Derrote o último chefe de 20 masmorras diferentes.", "Vinte masmorras. Eu entrei numa, uma vez. Me escondi no barco." }
+T.AUCTION100  = { "Barraca na feira", "Crie 100 leilões na casa de leilões.", "Cem leilões. Os goblins dizem que você é bom pros negócios." }
+T.AUCTION1000 = { "Goblin de coração", "Crie 1.000 leilões na casa de leilões.", "Mil leilões. Pega nas orelhas. Não estão ficando pontudas?" }
+T.WAVE100     = { "Aceno amigável", "Acene 100 vezes.", "Cem acenos. Alguns até acenaram de volta." }
+T.WAVE1000    = { "Faroleiro", "Acene 1.000 vezes.", "Mil acenos. Seu braço de acenar é mais forte que o da espada." }
+T.DRINK500    = { "Freguês da taverna", "Beba 500 vezes.", "Quinhentas bebidas. E nem uma rodada pro velho Nat?" }
+T.CRITTER50   = { "Nenhum coelho está a salvo", "Mate 50 bichos.", "Cinquenta bichos. O que os esquilos te fizeram?" }
+ns.AddLines(T, {
+    KILLS1000 = "Deixa um pouco pros outros.",
+    KILLS10000 = "Por onde você passa, Azeroth fica mais quieta.",
+    VANCLEEF = "Pelo menos procurou equipamento de pesca no porão do navio?",
+    DUNGEONS5 = "Leva uma vara da próxima vez. Lagos subterrâneos guardam surpresas.",
+    DUNGEONS10 = "Dez chefes, dez sacos de espólio. Tinha isca?",
+    DUNGEONS20 = "Vinte chefes. Eu só venci um: uma enguia muito teimosa.",
+    AUCTION100 = "Vende isca. Isca sempre vende.",
+    AUCTION1000 = "Um cobre mais barato que os outros. O truque mais velho do mundo.",
+    WAVE100 = "Cuidado, vai espantar os peixes.",
+    WAVE1000 = "Nem a maré acena tanto quanto você.",
+    DRINK500 = "Água conta. Eu conferi. Decepcionante.",
+    CRITTER50 = "Os coelhos falam de você. Aos sussurros.",
+})

@@ -344,3 +344,37 @@ ns.AddLines(T, {
     LEGEND40 = "Forty tales. You're making my job too easy.",
     LEGEND60 = "Even I couldn't make up your stories.",
 })
+
+-- 0.6.0: tales the game's own statistics tell (Core.lua) ---------------
+L.STAT_KILLS            = "Creatures killed"
+L.STAT_DUNGEONS         = "Dungeons beaten"
+L.STAT_AUCTIONS         = "Auctions posted"
+L.STAT_WAVES            = "Waves"
+L.STAT_DRINKS           = "Drinks"
+L.STAT_CRITTERS         = "Critters killed"
+T.KILLS1000   = { "Thinning the Herd", "Kill 1,000 creatures.", "A thousand. And not one of them was a fish. What a waste." }
+T.KILLS10000  = { "Ten Thousand Fewer", "Kill 10,000 creatures.", "Ten thousand. Somewhere, a gravedigger is buying a bigger shovel." }
+T.VANCLEEF    = { "A Ship in a Mine", "Defeat Edwin VanCleef in the Deadmines.", "A ship. In a mine. And they call MY stories tall." }
+T.DUNGEONS5   = { "Deep Diver", "Defeat the last boss of 5 different dungeons.", "Five dungeons. Dark, damp, and not one decent fish." }
+T.DUNGEONS10  = { "Dungeon Delver", "Defeat the last boss of 10 different dungeons.", "Ten dungeons. You've seen more caves than a cave fish." }
+T.DUNGEONS20  = { "Master of the Depths", "Defeat the last boss of 20 different dungeons.", "Twenty dungeons. I went into one once. I hid in the boat." }
+T.AUCTION100  = { "Market Stall", "Put up 100 auctions at the auction house.", "A hundred auctions. The goblins say you're good for business." }
+T.AUCTION1000 = { "Goblin at Heart", "Put up 1,000 auctions at the auction house.", "A thousand auctions. Feel your ears. Getting pointy?" }
+T.WAVE100     = { "Friendly Wave", "Wave 100 times.", "A hundred waves. Some of them even waved back." }
+T.WAVE1000    = { "Lighthouse Keeper", "Wave 1,000 times.", "A thousand waves. Your waving arm is stronger than your sword arm." }
+T.DRINK500    = { "Tavern Regular", "Have 500 drinks.", "Five hundred drinks. And not one round for old Nat?" }
+T.CRITTER50   = { "No Rabbit Is Safe", "Kill 50 critters.", "Fifty critters. What did the squirrels ever do to you?" }
+ns.AddLines(T, {
+    KILLS1000 = "Leave some for the others.",
+    KILLS10000 = "Azeroth gets quieter wherever you go.",
+    VANCLEEF = "Did you at least check the hold for fishing gear?",
+    DUNGEONS5 = "Bring a rod next time. Underground lakes are full of surprises.",
+    DUNGEONS10 = "Ten bosses, ten bags of loot. Any bait in there?",
+    DUNGEONS20 = "Twenty bosses. I've only ever beaten one: a very stubborn eel.",
+    AUCTION100 = "Sell bait. Bait always sells.",
+    AUCTION1000 = "Undercut by one copper. The oldest trick there is.",
+    WAVE100 = "Careful, you'll scare the fish.",
+    WAVE1000 = "Even the tide waves less than you.",
+    DRINK500 = "Water counts. I checked. Disappointing.",
+    CRITTER50 = "The rabbits talk about you. In whispers.",
+})

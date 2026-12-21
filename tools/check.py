@@ -73,6 +73,9 @@ for f in feats:
     if f["event"] and f'Trigger("{f["id"]}")' not in code:
         errors.append(f"tale {f['id']}: event = true but no Trigger(\"{f['id']}\") in the addon")
     counted_elsewhere = re.findall(r'^\s*(\w+)\s*=\s*\{ "(?:ERR|SPELL)_', code, re.M)   # ERROR_STRINGS
+    m = re.search(r'local GAME_COUNTERS = \{([^}]*)\}', code)   # read from the game's statistics (Core.lua)
+    counted_elsewhere += re.findall(r'(\w+)\s*=\s*\d+', m.group(1)) if m else []
+    counted_elsewhere += re.findall(r'RaiseTo\("(\w+)"', code)
     if f["stat"] and f'Inc("{f["stat"]}"' not in code and f["stat"] not in counted_elsewhere:
         warnings.append(f"tale {f['id']}: nothing in the addon counts the stat {f['stat']!r} yet")
 

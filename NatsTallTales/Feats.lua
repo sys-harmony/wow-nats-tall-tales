@@ -41,6 +41,14 @@ ns.Feats = {
     { id = "LVL20_DEATH20", cat = "LEVEL", points = 10, icon = I.."INV_Misc_Bone_HumanSkull_01",
       check = function(cdb) return UnitLevel("player") >= 20 and (cdb.stats.deaths or 0) >= 20 end },
     { id = "LEGACY1",       cat = "LEVEL", points = 10, icon = I.."Achievement_General", event = true, serious = true },
+    -- From the game's own statistics (Core.lua): creatures killed, dungeons beaten
+    { id = "KILLS1000",  cat = "LEVEL", points = 10, icon = I.."Ability_Warrior_Cleave", stat = "kills", goal = 1000 },
+    { id = "KILLS10000", cat = "LEVEL", points = 25, icon = I.."Ability_Warrior_DecisiveStrike", stat = "kills", goal = 10000, serious = true },
+    { id = "VANCLEEF",   cat = "LEVEL", points = 10, icon = I.."INV_Misc_Bandana_03",
+      check = function(cdb) return cdb.bossesDown[ns.VANCLEEF] ~= nil end },
+    { id = "DUNGEONS5",  cat = "LEVEL", points = 10, icon = I.."INV_Misc_Key_03", stat = "dungeons", goal = 5 },
+    { id = "DUNGEONS10", cat = "LEVEL", points = 15, icon = I.."INV_Misc_Key_10", stat = "dungeons", goal = 10 },
+    { id = "DUNGEONS20", cat = "LEVEL", points = 25, icon = I.."INV_Misc_Key_14", stat = "dungeons", goal = 20, serious = true },
 
     -- The Tackle Box: gold and merchants
     { id = "GOLD10",     cat = "GOLD", points = 5,  icon = I.."INV_Misc_Coin_01", check = gold(100000) },
@@ -49,6 +57,8 @@ ns.Feats = {
       check = function() return UnitLevel("player") >= 20 and GetMoney() < 100 end },
     { id = "SALTY_BILL", cat = "GOLD", points = 10, icon = I.."Trade_BlackSmithing", event = true },
     { id = "BUYBACK10",  cat = "GOLD", points = 10, icon = I.."INV_Misc_Coin_17", stat = "buybacks", goal = 10 },
+    { id = "AUCTION100",  cat = "GOLD", points = 10, icon = I.."INV_Scroll_03", stat = "auctions", goal = 100 },
+    { id = "AUCTION1000", cat = "GOLD", points = 25, icon = I.."INV_Scroll_05", stat = "auctions", goal = 1000 },
 
     -- Uncharted Waters: exploration, campfires, flights
     { id = "ZONES10",   cat = "TRAVEL", points = 10, icon = I.."INV_Misc_Map_01", stat = "zones", goal = 10 },
@@ -108,6 +118,8 @@ ns.Feats = {
     { id = "MAIL50",      cat = "SOCIAL", points = 10, icon = I.."INV_Letter_15", stat = "mails", goal = 50 },
     { id = "FOLLOWER",    cat = "SOCIAL", points = 5,  icon = I.."Ability_Tracking", event = true },
     { id = "CHARM_NPC",   cat = "SOCIAL", points = 5,  icon = I.."INV_ValentinesCandy", event = true, secret = true },
+    { id = "WAVE100",     cat = "SOCIAL", points = 5,  icon = I.."INV_Gauntlets_05", stat = "waves", goal = 100 },
+    { id = "WAVE1000",    cat = "SOCIAL", points = 15, icon = I.."INV_Gauntlets_05", stat = "waves", goal = 1000 },
 
     -- Shenanigans
     { id = "JUMP100",   cat = "SILLY", points = 5,  icon = I.."Ability_Rogue_Sprint", stat = "jumps", goal = 100 },
@@ -119,6 +131,8 @@ ns.Feats = {
     { id = "BARBER5",   cat = "SILLY", points = 5,  icon = I.."INV_Misc_Comb_02", stat = "barbers", goal = 5 },
     { id = "IMPATIENT", cat = "SILLY", points = 5,  icon = I.."INV_Misc_PocketWatch_01", event = true, secret = true },
     { id = "SNACK50",   cat = "SILLY", points = 5,  icon = I.."INV_Misc_Food_11", stat = "snacks", goal = 50 },
+    { id = "DRINK500",  cat = "SILLY", points = 10, icon = I.."INV_Drink_07", stat = "drinks", goal = 500 },
+    { id = "CRITTER50", cat = "SILLY", points = 5,  icon = I.."Spell_Nature_Polymorph", stat = "critters", goal = 50 },
 
     -- Tangled Lines: the game's red error messages, and the map
     { id = "WRONG_WAY100",    cat = "OOPS", points = 10, icon = I.."Ability_Rogue_Feint", stat = "wrongWay", goal = 100 },

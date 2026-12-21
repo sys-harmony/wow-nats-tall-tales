@@ -327,3 +327,37 @@ ns.AddLines(T, {
     LEGEND40 = "Cuarenta historias. Me lo pones demasiado fácil.",
     LEGEND60 = "Ni yo podría inventarme tus historias.",
 })
+
+-- 0.6.0: tales the game's own statistics tell (Core.lua) ---------------
+L.STAT_KILLS            = "Criaturas asesinadas"
+L.STAT_DUNGEONS         = "Mazmorras superadas"
+L.STAT_AUCTIONS         = "Subastas puestas"
+L.STAT_WAVES            = "Saludos con la mano"
+L.STAT_DRINKS           = "Bebidas"
+L.STAT_CRITTERS         = "Alimañas asesinadas"
+T.KILLS1000   = { "Limpieza de campo", "Mata 1000 criaturas.", "Mil. Y ni un solo pez entre ellas. Qué desperdicio." }
+T.KILLS10000  = { "Diez mil menos", "Mata 10 000 criaturas.", "Diez mil. En algún lugar, un sepulturero se compra una pala más grande." }
+T.VANCLEEF    = { "Un barco en una mina", "Derrota a Edwin VanCleef en las Minas de la Muerte.", "Un barco. En una mina. Y luego dicen que MIS historias son exageradas." }
+T.DUNGEONS5   = { "Buceo profundo", "Derrota al último jefe de 5 mazmorras distintas.", "Cinco mazmorras. Oscuras, húmedas y sin un pez decente." }
+T.DUNGEONS10  = { "Explorador de mazmorras", "Derrota al último jefe de 10 mazmorras distintas.", "Diez mazmorras. Has visto más cuevas que un pez de las cavernas." }
+T.DUNGEONS20  = { "Señor de las profundidades", "Derrota al último jefe de 20 mazmorras distintas.", "Veinte mazmorras. Yo entré en una, una vez. Me escondí en el barco." }
+T.AUCTION100  = { "Puesto en el mercado", "Pon 100 subastas en la casa de subastas.", "Cien subastas. Los goblins dicen que eres bueno para el negocio." }
+T.AUCTION1000 = { "Goblin de corazón", "Pon 1000 subastas en la casa de subastas.", "Mil subastas. Tócate las orejas. ¿No se te están poniendo puntiagudas?" }
+T.WAVE100     = { "Saludo amistoso", "Saluda con la mano 100 veces.", "Cien saludos. Algunos hasta te devolvieron el saludo." }
+T.WAVE1000    = { "Farero", "Saluda con la mano 1000 veces.", "Mil saludos. Tu brazo de saludar es más fuerte que el de la espada." }
+T.DRINK500    = { "Cliente de la taberna", "Bebe 500 veces.", "Quinientas bebidas. ¿Y ni una ronda para el viejo Nat?" }
+T.CRITTER50   = { "Ningún conejo está a salvo", "Mata 50 alimañas.", "Cincuenta alimañas. ¿Qué te hicieron las ardillas?" }
+ns.AddLines(T, {
+    KILLS1000 = "Deja algunas para los demás.",
+    KILLS10000 = "Azeroth se vuelve más silencioso por donde pasas.",
+    VANCLEEF = "¿Al menos buscaste aparejos de pesca en la bodega?",
+    DUNGEONS5 = "La próxima vez lleva una caña. Los lagos subterráneos dan sorpresas.",
+    DUNGEONS10 = "Diez jefes, diez bolsas de botín. ¿Había cebo?",
+    DUNGEONS20 = "Veinte jefes. Yo solo he vencido a uno: una anguila muy terca.",
+    AUCTION100 = "Vende cebo. El cebo siempre se vende.",
+    AUCTION1000 = "Un cobre más barato que los demás. El truco más viejo del mundo.",
+    WAVE100 = "Cuidado, vas a espantar a los peces.",
+    WAVE1000 = "Ni la marea saluda tanto como tú.",
+    DRINK500 = "El agua cuenta. Lo comprobé. Decepcionante.",
+    CRITTER50 = "Los conejos hablan de ti. En susurros.",
+})

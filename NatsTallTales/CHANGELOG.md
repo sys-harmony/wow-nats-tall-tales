@@ -3,6 +3,9 @@
 ## Unreleased
 
 - **Your past counts now.** Quests turned in and abandoned, Hearthstone uses, flights, fish caught, deaths, drownings and deadly falls now start from the game's own statistics, which it has kept since your character was created, instead of from the day you installed Nat's. Characters who already have the addon catch up at their next login, and the tales they have earned meanwhile pop up then, without guild news. A counter is never lowered.
+- **12 new tales, from the game's own statistics**, 91 in all and 1,335 points. Kill 1,000 then 10,000 creatures, defeat Edwin VanCleef in the Deadmines, beat the last boss of 5, 10 and 20 different dungeons, put up 100 then 1,000 auctions, wave 100 then 1,000 times, have 500 drinks, kill 50 critters. Your past counts here too: they start from what the game has counted since your character was created. Six new counters on the Statistics page.
+- **Duels lost** also start from the game's statistic.
+- **Hogger Says Hi** now comes from the game's own count of the deaths Hogger caused, so it is told even when Hogger was not your target, or for a death before you installed Nat's.
 
 ## 0.5.6-beta (2026-12-15)
 

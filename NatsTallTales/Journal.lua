@@ -10,14 +10,15 @@ local TALE_HEIGHT, BAR_HEIGHT, HEADER_HEIGHT, MESSAGE_HEIGHT, STAT_HEIGHT = 122,
 -- The Statistics page: every counter the add-on keeps, grouped by the category of
 -- the tales it feeds. Each label is STAT_ plus the counter name in capitals (StatLabel).
 local STAT_GROUPS = {
+    { cat = "LEVEL",   stats = { "kills", "dungeons" } },
     { cat = "SPLASH",  stats = { "deaths", "fallDeaths", "drownDeaths" } },
     { cat = "SURFACE", stats = { "ghostRuns", "spiritRes" } },
     { cat = "WATER",   stats = { "fish" } },
     { cat = "TRAVEL",  stats = { "zones", "camps", "taxis", "books" } },
     { cat = "CHORES",  stats = { "quests", "abandons", "hearths", "binds" } },
-    { cat = "GOLD",    stats = { "buybacks" } },
-    { cat = "SOCIAL",  stats = { "hugs", "needs", "duelLosses", "mails" } },
-    { cat = "SILLY",   stats = { "jumps", "dances", "chickens", "barbers", "snacks" } },
+    { cat = "GOLD",    stats = { "buybacks", "auctions" } },
+    { cat = "SOCIAL",  stats = { "hugs", "needs", "duelLosses", "mails", "waves" } },
+    { cat = "SILLY",   stats = { "jumps", "dances", "chickens", "barbers", "snacks", "drinks", "critters" } },
     { cat = "OOPS",    stats = { "wrongWay", "outOfRange", "bagsFull", "noMana", "mapOpens" } },
     { cat = "FLOW",    stats = { "afkCitySeconds" } },
 }

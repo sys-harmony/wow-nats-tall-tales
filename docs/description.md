@@ -2,7 +2,7 @@
 
 > 🎣 **Public beta.** Nat's Tall Tales works and is played on the live WoW Forever client, but it is new. If something looks wrong, see _Found a problem?_ at the bottom of this page: your report helps a lot.
 
-**79 absurd achievements for World of Warcraft: Forever, told by Nat Pagle himself. Die twice in five minutes, skip a cinematic, hug fifty strangers: Nat turns your everyday adventures into tall tales, pops them up in the game's own banners and reads every one of them to you.**
+**91 absurd achievements for World of Warcraft: Forever, told by Nat Pagle himself. Die twice in five minutes, skip a cinematic, hug fifty strangers: Nat turns your everyday adventures into tall tales, pops them up in the game's own banners and reads every one of them to you.**
 
 Solo or in a group, from level 1 to 60, in every language of the client. Nothing to set up: install it, log in, and Nat starts telling.
 
@@ -12,18 +12,18 @@ Solo or in a group, from level 1 to 60, in every language of the client. Nothing
 
 ## ✦ Features
 
-*   **79 tall tales in 12 categories** — levels and gold, deaths and falls, corpse runs, odd jobs, fishing, hugs and duels, campfires, Legacy challenges, the game's red error messages, and a few things you probably didn't mean to do. 1,170 points in all. **18 tales are secret**: they show as "???" until you earn them. Nat isn't telling. Not yet.
+*   **91 tall tales in 12 categories** — levels and gold, dungeons and creatures, deaths and falls, corpse runs, odd jobs, fishing, hugs and duels, campfires, Legacy challenges, the auction house, the game's red error messages, and a few things you probably didn't mean to do. 1,335 points in all. **18 tales are secret**: they show as "???" until you earn them. Nat isn't telling. Not yet.
 *   **The game's own banners** — every tale pops up in the real achievement banner, with **1 to 3 stars** next to "Nat tells a tale..." depending on its points: one star up to 5 points, two up to 15, three above. The three **Legends** (20, 40 and 60 tales) get the legendary loot banner. Hover a banner to read the whole tale, click it to open the journal on that tale, right-click to dismiss it, as with any game banner.
 *   **Nat reads every tale** — Nat Pagle appears in the game's talking head, the portrait non-player characters use when they speak to you, with his own 3D model, and reads each tale in full. No more hovering a banner to read his line. Nat has **two lines for every tale**: one is picked when you earn it, and that is the story he sticks to.
 *   **A proper parade** — tales earned together come **one at a time, as a crescendo**: one star first, then two, then three, and the Legends close the show. Each banner waits on screen while Nat speaks, then leaves with him, and the banners stack above him like they do above any talking head. **Click Nat** to skip to the next tale; **right-click** him to let him rest until the end of the batch (the remaining banners then come two by two). Hover him and he reminds you.
-*   **Sounds from the game** — every tale sounds like a catch: the **splash of a bite, then the reel-in** the game plays when you land a fish. Serious tales (levels 30 and 60, 100 gold, 25 zones, 1,000 quests, 1,000 fish, your first Legacy challenge) add the **achievement fanfare**; the Legends, the **legendary loot sound**. Two banners at once make one catch, not two.
+*   **Sounds from the game** — every tale sounds like a catch: the **splash of a bite, then the reel-in** the game plays when you land a fish. Serious tales (levels 30 and 60, 100 gold, 25 zones, 1,000 quests, 1,000 fish, 10,000 creatures, 20 dungeons, your first Legacy challenge) add the **achievement fanfare**; the Legends, the **legendary loot sound**. Two banners at once make one catch, not two.
 *   **The tale journal** — `/nat`, a key binding, the minimap button or the add-ons menu next to the minimap opens a window built with the art of Forever's own Legacy window. A summary with your progress in each category and your latest tales, then one page per category: icon, Nat's line in gold, points, the date you earned it, and a **progress bar** for every tale you are counting towards, which moves as you play, even with the journal open. A search box finds any tale by its name, its description or Nat's line. **Shift-click** a tale to paste it in the chat.
 *   **Your legend in every tooltip** — players of your faction who have the addon see your points and deaths when they hover you: _"Nat's Tall Tales: 455 pts - 42 deaths"_. Hover yourself to see your own. Your death count starts from the game's own **Total deaths** statistic when the game has it, so a veteran is a veteran from day one.
 *   **Group and guild announcements** — when you earn a tale, your group can read it in its chat: _"[Nat's Tall Tales] Free Hugs: Fifty hugs. Fish never hug back, you know."_ At most one announcement every 30 seconds. Guild announcements are off until you turn them on.
 *   **Nat comments on your Legacy challenges** — the first one is a tale of its own; after that, Nat has a word for you each time you complete one. Only you see it.
 *   **Nat's asides** — now and then, Nat has a word for you when you die again and again, fall or drown once more, or while you fish. Never on top of a new tale, at most one every few minutes.
 *   **Guild news** — guildmates with the addon see your new tales in their chat, **in their own language**, and you see theirs. The tales of one moment travel together; a secret stays "???" for those who haven't earned it yet.
-*   **Statistics** — a page of the journal lists every counter the addon keeps: deaths, jumps, catches, flights, books, red error messages and more. `/nat debug` prints them in your chat, with the five tales closest to done.
+*   **Statistics** — a page of the journal lists every counter the addon keeps: deaths, jumps, catches, flights, books, red error messages and more. Counters the game keeps too (quests, deaths, flights, fish, creatures killed, dungeons beaten, auctions and more) start from its own statistics, so your past counts. `/nat debug` prints them in your chat, with the five tales closest to done.
 *   **Every language of the Forever client** — English, Deutsch, Español (España and México), Français, Italiano, Português (Brasil), Русский, 한국어 and 繁體中文. Tale names, descriptions and Nat's lines included: each player reads Nat in their own language. Native speakers: corrections are very welcome.
 *   **Minimap button** — left-click opens the journal, right-click the options, drag it around the minimap (round or square). Hide it in the options or with `/nat minimap`.
 *   **Lightweight** — no dependencies. Counters only move on the game events they follow, a closed journal costs nothing, and an open one refreshes at most four times a second.
@@ -32,15 +32,15 @@ Solo or in a group, from level 1 to 60, in every language of the client. Nothing
 
 | Category | Tales | For example |
 | --- | --- | --- |
-| **The Long Cast** | 6 | Reach level 60 (_The Lake Monster_), complete a Legacy challenge |
-| **The Tackle Box** | 5 | Pay more than 10 gold for a single repair (_Salty Bill_), buy back 10 items you had just sold |
+| **The Long Cast** | 12 | Reach level 60 (_The Lake Monster_), defeat Edwin VanCleef (_A Ship in a Mine_), beat 20 dungeons, kill 10,000 creatures |
+| **The Tackle Box** | 7 | Pay more than 10 gold for a single repair (_Salty Bill_), put up 1,000 auctions (_Goblin at Heart_) |
 | **Uncharted Waters** | 7 | Visit 25 zones, sit at 100 different campfires (_Certified Pyromaniac_), read 25 books (_Bookworm_) |
 | **Odd Jobs** | 7 | Turn in 1,000 quests (_Slave to the Exclamation Mark_), abandon 10 quests (_Gone Fishing_) |
 | **By the Water** | 7 | Catch 1,000 things while fishing (_Nat's Apprentice_), fish in a capital city (_City Angler_) |
 | **Big Splashes** | 14 | Die from a fall 10 times (_Lesson Not Learned_), step into lava (_Hot Feet_), die to a grey monster (_Humbled_) |
 | **Back to the Surface** | 4 | Recover your corpse 50 times (_Ghost Marathon_), die again 10 seconds after coming back (_Express Return_) |
-| **Fishing Buddies** | 7 | Hug 50 different players (_Free Hugs_), lose 10 duels (_Sunday Duelist_) |
-| **Shenanigans** | 9 | Jump 5,000 times (_Gravity Is Optional_), eat 50 times at full health (_Second Breakfast_) |
+| **Fishing Buddies** | 10 | Hug 50 different players (_Free Hugs_), lose 10 duels (_Sunday Duelist_), wave 1,000 times |
+| **Shenanigans** | 11 | Jump 5,000 times (_Gravity Is Optional_), eat 50 times at full health (_Second Breakfast_), kill 50 critters (_No Rabbit Is Safe_) |
 | **Tangled Lines** | 5 | Be told 100 times you're facing the wrong way, open the world map 500 times (_Always Lost_) |
 | **Going With the Flow** | 4 | Spend an hour AFK in a resting area (_Living Statue_), play 6 hours in one session |
 | **Legend** | 3 | Earn 20 tales, then 40 (_Nat's Favorite_), then 60 (_Lord of the Lake_) |
@@ -56,6 +56,7 @@ The secret ones are not on this list. Nat isn't telling.
 | **Salty Bill** | Pay more than 10 gold for a single repair | _"For that price, I'd have bought a boat."_ |
 | **Free Hugs** | Hug 50 different players | _"Fifty hugs. Fish never hug back, you know."_ |
 | **Slave to the Exclamation Mark** | Turn in 1,000 quests | _"See a yellow mark, run to it. Like a trout to a fly."_ |
+| **A Ship in a Mine** | Defeat Edwin VanCleef in the Deadmines | _"A ship. In a mine. And they call MY stories tall."_ |
 | **Certified Pyromaniac** | Sit at 100 different campfires | _"Quests? You came for the marshmallows."_ |
 | **Hot Feet** | Take fire damage from lava or a fire, outside of combat | _"A foot bath. In lava. Bold."_ |
 | **Magpie** | Be told 100 times that your bags are full | _"Sell the rocks. I know you kept the rocks."_ |
@@ -106,7 +107,7 @@ Options are shared by all your characters; each character has its own tales.
 
 ## ✦ Known limitations
 
-*   **Some counters start when you install the addon.** Quests turned in and abandoned, Hearthstone uses, flights, fish caught, deaths, drownings and deadly falls start from the game's own statistics, kept since your character was created. The game keeps no history of your jumps, hugs, campfires and the rest, so those start from zero.
+*   **Some counters start when you install the addon.** Quests turned in and abandoned, Hearthstone uses, flights, fish caught, deaths, drownings, deadly falls and duels lost start from the game's own statistics, kept since your character was created, and so do creatures and critters killed, waves, auctions posted, drinks and dungeons beaten. The game keeps no history of your jumps, hugs, campfires and the rest, so those start from zero.
 *   **Tales belong to each character.** Your alts tell their own stories.
 *   **The tooltip line needs the addon on both sides**, and works between players of the same faction.
 *   **In combat, Nat waits and nothing is shared** until the fight is over.
@@ -142,24 +143,24 @@ Nat's Tall Tales is a new addon written from scratch for WoW: Forever. Its humou
 
 > 🎣 **Bêta publique.** Nat's Tall Tales fonctionne et tourne sur le vrai client WoW Forever, mais il est tout neuf. Si quelque chose vous semble faux, voyez _Un problème ?_ en bas de page : votre retour aide beaucoup.
 
-**79 hauts faits absurdes pour World of Warcraft: Forever, racontés par Nat Pagle en personne. Mourir deux fois en cinq minutes, passer une cinématique, faire un câlin à cinquante inconnus : Nat transforme vos aventures de tous les jours en histoires de pêcheur, les affiche dans les vrais bandeaux du jeu et vous les lit une par une.**
+**91 hauts faits absurdes pour World of Warcraft: Forever, racontés par Nat Pagle en personne. Mourir deux fois en cinq minutes, passer une cinématique, faire un câlin à cinquante inconnus : Nat transforme vos aventures de tous les jours en histoires de pêcheur, les affiche dans les vrais bandeaux du jeu et vous les lit une par une.**
 
 En solo ou en groupe, du niveau 1 au niveau 60, dans toutes les langues du client. Rien à régler : installez, connectez-vous, et Nat commence à raconter.
 
 ## ✦ Fonctionnalités
 
-*   **79 histoires en 12 catégories** : niveaux et or, morts et chutes, retours de fantôme, petits boulots, pêche, câlins et duels, feux de camp, défis Legacy, les messages d'erreur rouges du jeu, et quelques bêtises que vous n'aviez sûrement pas prévues. 1 170 points en tout. **18 histoires sont secrètes** : elles restent « ??? » tant que vous ne les avez pas obtenues. Nat ne les raconte pas. Pas encore.
+*   **91 histoires en 12 catégories** : niveaux et or, donjons et créatures, morts et chutes, retours de fantôme, petits boulots, pêche, câlins et duels, feux de camp, défis Legacy, l'hôtel des ventes, les messages d'erreur rouges du jeu, et quelques bêtises que vous n'aviez sûrement pas prévues. 1 335 points en tout. **18 histoires sont secrètes** : elles restent « ??? » tant que vous ne les avez pas obtenues. Nat ne les raconte pas. Pas encore.
 *   **Les vrais bandeaux du jeu** : chaque histoire apparaît dans le bandeau des hauts faits, avec **1 à 3 étoiles** à côté de « Nat raconte... » selon ses points : une étoile jusqu'à 5 points, deux jusqu'à 15, trois au-delà. Les trois **Légendes** (20, 40 et 60 histoires) ont droit au bandeau du butin légendaire. Survolez un bandeau pour lire toute l'histoire, cliquez pour ouvrir le journal sur elle, clic droit pour le fermer, comme n'importe quel bandeau du jeu.
 *   **Nat lit chaque histoire** : Nat Pagle apparaît dans la tête qui parle du jeu, le portrait des personnages qui s'adressent à vous, avec son propre modèle 3D, et lit chaque histoire en entier. Plus besoin de survoler un bandeau pour lire sa réplique. Nat a **deux répliques pour chaque histoire** : l'une est tirée quand vous l'obtenez, et c'est la version qu'il racontera toujours.
 *   **Un vrai défilé** : les histoires obtenues ensemble arrivent **une par une, en crescendo** : une étoile d'abord, puis deux, puis trois, et les Légendes ferment le spectacle. Chaque bandeau attend à l'écran que Nat ait fini, puis part avec lui, et les bandeaux s'empilent au-dessus de lui comme au-dessus de toute tête qui parle. **Clic sur Nat** pour passer à l'histoire suivante ; **clic droit** pour le laisser se reposer jusqu'à la fin des histoires en cours (les bandeaux restants passent alors deux par deux). Survolez-le, il vous le rappelle.
-*   **Les sons du jeu** : chaque histoire sonne comme une prise : **le plouf du bouchon, puis le moulinet** que le jeu joue quand on sort un poisson. Les histoires sérieuses (niveaux 30 et 60, 100 pièces d'or, 25 zones, 1 000 quêtes, 1 000 prises, votre premier défi Legacy) ajoutent la **fanfare des hauts faits** ; les Légendes, le **son du butin légendaire**. Deux bandeaux en même temps font une seule prise, pas deux.
+*   **Les sons du jeu** : chaque histoire sonne comme une prise : **le plouf du bouchon, puis le moulinet** que le jeu joue quand on sort un poisson. Les histoires sérieuses (niveaux 30 et 60, 100 pièces d'or, 25 zones, 1 000 quêtes, 1 000 prises, 10 000 créatures, 20 donjons, votre premier défi Legacy) ajoutent la **fanfare des hauts faits** ; les Légendes, le **son du butin légendaire**. Deux bandeaux en même temps font une seule prise, pas deux.
 *   **Le journal des histoires** : `/nat`, un raccourci clavier, le bouton de la minicarte ou le menu des addons à côté de la minicarte ouvrent une fenêtre construite avec l'art de la fenêtre Legacy de Forever. Un résumé de votre progression dans chaque catégorie et vos dernières histoires, puis une page par catégorie : icône, réplique de Nat en doré, points, date d'obtention, et une **barre de progression** pour chaque histoire en cours, qui avance pendant que vous jouez, même journal ouvert. Une recherche retrouve n'importe quelle histoire par son nom, sa description ou la réplique de Nat. **Maj-clic** sur une histoire pour la coller dans la discussion.
 *   **Votre légende dans les infobulles** : les joueurs de votre faction qui ont l'addon voient vos points et vos morts en vous survolant : _« Histoires de Nat : 455 pts - 42 morts »_. Survolez-vous pour voir la vôtre. Le compteur de morts part de la statistique **Morts au total** du jeu quand elle existe : un vétéran est un vétéran dès le premier jour.
 *   **Annonces de groupe et de guilde** : quand vous obtenez une histoire, votre groupe peut la lire dans sa discussion : _« [Nat raconte] Câlins gratuits : Cinquante câlins. Les poissons, eux, ne rendent jamais les câlins. »_ Au plus une annonce toutes les 30 secondes. Les annonces de guilde sont désactivées tant que vous ne les activez pas.
 *   **Nat commente vos défis Legacy** : le premier est une histoire à lui seul ; ensuite, Nat vous glisse un mot à chaque défi réussi. Vous seul le voyez.
 *   **Les apartés de Nat** : de temps en temps, Nat vous glisse un mot quand vous mourez encore et encore, que vous retombez ou vous noyez une fois de plus, ou pendant que vous pêchez. Jamais par-dessus une nouvelle histoire, au plus un toutes les quelques minutes.
 *   **Les nouvelles de la guilde** : les membres de votre guilde qui ont l'addon voient vos nouvelles histoires dans leur discussion, **dans leur propre langue**, et vous voyez les leurs. Les histoires d'un même moment voyagent ensemble ; une secrète reste « ??? » pour qui ne l'a pas encore obtenue.
-*   **Statistiques** : une page du journal liste tous les compteurs de l'addon : morts, sauts, prises, vols, livres, messages d'erreur rouges et plus encore. `/nat debug` les affiche dans la discussion, avec les cinq histoires les plus proches.
+*   **Statistiques** : une page du journal liste tous les compteurs de l'addon : morts, sauts, prises, vols, livres, messages d'erreur rouges et plus encore. Les compteurs que le jeu tient aussi (quêtes, morts, vols, prises, créatures tuées, donjons vaincus, enchères et d'autres) partent de ses propres statistiques : votre passé compte. `/nat debug` les affiche dans la discussion, avec les cinq histoires les plus proches.
 *   **Toutes les langues du client Forever** : English, Deutsch, Español (España et México), Français, Italiano, Português (Brasil), Русский, 한국어 et 繁體中文. Noms, descriptions et répliques de Nat compris : chacun lit Nat dans sa langue. Locuteurs natifs : vos corrections sont les bienvenues.
 *   **Bouton de minicarte** : clic gauche pour le journal, clic droit pour les options, glissez-le autour de la minicarte (ronde ou carrée). Masquez-le dans les options ou avec `/nat minimap`.
 *   **Léger** : sans dépendance. Les compteurs ne bougent que sur les événements du jeu qu'ils suivent, un journal fermé ne coûte rien et un journal ouvert se rafraîchit au plus quatre fois par seconde.
@@ -168,15 +169,15 @@ En solo ou en groupe, du niveau 1 au niveau 60, dans toutes les langues du clien
 
 | Catégorie | Histoires | Par exemple |
 | --- | --- | --- |
-| **Le parcours du pêcheur** | 6 | Atteindre le niveau 60 (_Le monstre du lac_), réussir un défi Legacy |
-| **La boîte à appâts** | 5 | Payer plus de 10 pièces d'or de réparation d'un coup (_Facture salée_), racheter 10 objets que vous veniez de vendre |
+| **Le parcours du pêcheur** | 12 | Atteindre le niveau 60 (_Le monstre du lac_), vaincre Edwin VanCleef (_Un navire dans une mine_), vaincre 20 donjons, tuer 10 000 créatures |
+| **La boîte à appâts** | 7 | Payer plus de 10 pièces d'or de réparation d'un coup (_Facture salée_), mettre 1 000 objets aux enchères (_Gobelin dans l'âme_) |
 | **Eaux inconnues** | 7 | Visiter 25 zones, vous asseoir à 100 feux de camp différents (_Pyromane certifié_), lire 25 livres (_Rat de bibliothèque_) |
 | **Petits boulots** | 7 | Rendre 1 000 quêtes (_Esclave du point d'exclamation_), abandonner 10 quêtes (_Parti pêcher_) |
 | **Au bord de l'eau** | 7 | Faire 1 000 prises en pêchant (_Apprenti de Nat_), pêcher dans une capitale (_Pêcheur des villes_) |
 | **Les grands plongeons** | 14 | Mourir de chute 10 fois (_Leçon non retenue_), marcher dans la lave (_Bain de pieds_), mourir face à un monstre gris (_L'humiliation_) |
 | **Retour à la surface** | 4 | Récupérer votre cadavre 50 fois (_Marathon du fantôme_), remourir 10 secondes après être revenu (_Retour express_) |
-| **Compagnons de pêche** | 7 | Faire un câlin à 50 joueurs différents (_Câlins gratuits_), perdre 10 duels (_Duelliste du dimanche_) |
-| **Bêtises** | 9 | Sauter 5 000 fois (_Gravité facultative_), manger 50 fois sans avoir faim (_Le petit creux_) |
+| **Compagnons de pêche** | 10 | Faire un câlin à 50 joueurs différents (_Câlins gratuits_), perdre 10 duels (_Duelliste du dimanche_), faire 1 000 signes de la main |
+| **Bêtises** | 11 | Sauter 5 000 fois (_Gravité facultative_), manger 50 fois sans avoir faim (_Le petit creux_), tuer 50 bestioles (_Aucun lapin n'est à l'abri_) |
 | **Lignes emmêlées** | 5 | Vous faire dire 100 fois que vous regardez dans le mauvais sens, ouvrir la carte 500 fois (_Toujours perdu_) |
 | **Au fil de l'eau** | 4 | Passer une heure absent dans une zone de repos (_Statue vivante_), jouer 6 heures d'affilée |
 | **Légende** | 3 | Obtenir 20 histoires, puis 40 (_Le chouchou de Nat_), puis 60 (_Seigneur du lac_) |
@@ -192,6 +193,7 @@ Les secrètes ne sont pas dans cette liste. Nat ne dit rien.
 | **Facture salée** | Payer plus de 10 pièces d'or de réparation d'un coup | _« À ce prix-là, je me serais acheté une barque. »_ |
 | **Câlins gratuits** | Faire un câlin à 50 joueurs différents | _« Cinquante câlins. Les poissons, eux, ne rendent jamais les câlins. »_ |
 | **Esclave du point d'exclamation** | Rendre 1 000 quêtes | _« Un point jaune, et tu cours. Comme une truite vers la mouche. »_ |
+| **Un navire dans une mine** | Vaincre Edwin VanCleef dans les Mortemines | _« Un navire. Dans une mine. Et c'est MES histoires qu'on trouve exagérées. »_ |
 | **Pyromane certifié** | Vous asseoir à 100 feux de camp différents | _« Les quêtes ? Tu viens pour les guimauves. »_ |
 | **Bain de pieds** | Prendre des dégâts de feu dans la lave ou un feu, hors combat | _« Un bain de pieds. Dans la lave. Audacieux. »_ |
 | **La pie voleuse** | Vous faire dire 100 fois que votre sac est plein | _« Vends les cailloux. Je sais que tu as gardé les cailloux. »_ |
@@ -242,7 +244,7 @@ Les options sont communes à tous vos personnages ; chaque personnage a ses prop
 
 ## ✦ Limites connues
 
-*   **Certains compteurs démarrent à l'installation.** Les quêtes rendues et abandonnées, les pierres de foyer, les voyages en griffon, les poissons pêchés, les morts, les noyades et les chutes mortelles partent des statistiques du jeu, tenues depuis la création du personnage. Le jeu ne garde aucun historique de vos sauts, câlins, feux de camp et du reste : ceux-là partent de zéro.
+*   **Certains compteurs démarrent à l'installation.** Les quêtes rendues et abandonnées, les pierres de foyer, les voyages en griffon, les poissons pêchés, les morts, les noyades, les chutes mortelles et les duels perdus partent des statistiques du jeu, tenues depuis la création du personnage, tout comme les créatures et bestioles tuées, les signes de la main, les mises aux enchères, les boissons et les donjons vaincus. Le jeu ne garde aucun historique de vos sauts, câlins, feux de camp et du reste : ceux-là partent de zéro.
 *   **Les histoires appartiennent à chaque personnage.** Vos rerolls racontent les leurs.
 *   **La ligne dans l'infobulle demande l'addon des deux côtés**, et marche entre joueurs de la même faction.
 *   **En combat, Nat attend et rien n'est partagé** jusqu'à la fin du combat.
