@@ -63,6 +63,13 @@ local function run(locale, verbose)
             if line:find("FAIL") or line:find("LUA ERROR") then problems[#problems + 1] = "  " .. line end
         end
         print(locale .. ": " .. (passed and "ok" or "FAILED") .. (#problems > 0 and ("\n" .. table.concat(problems, "\n")) or ""))
+        -- On GitHub, failures also become annotations, readable without access to the log.
+        if os.getenv("GITHUB_ACTIONS") == "true" and not passed then
+            if #problems == 0 then problems[1] = lines[#lines] or "no output" end
+            for _, problem in ipairs(problems) do
+                print(("::error title=Smoke tests (%s)::%s"):format(locale, (problem:gsub("^%s+", ""))))
+            end
+        end
     end
     return passed
 end
