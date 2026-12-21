@@ -206,17 +206,36 @@ function handlers.ADDON_LOADED(self, name)
     ns.PruneCache()
 end
 
-function handlers.PLAYER_LOGIN(self)
-    local firstRun = not cdb.installLevel
-    if firstRun then
-        cdb.installLevel = UnitLevel("player")
-        -- Start from the game's own "Total deaths" statistic (ID 60) when it is available.
-        if GetStatistic then
-            local ok, value = pcall(GetStatistic, 60)
-            local past = ok and tonumber(value)
-            if past and past > (cdb.stats.deaths or 0) then cdb.stats.deaths = past end
+-- Counters the game keeps itself, in its statistics, since the character was created
+-- (IDs checked on the Forever client). At every login a counter that is behind its
+-- statistic catches up: what you did before installing Nat's, or with the addon off,
+-- counts too. A counter is never lowered.
+local GAME_STATISTICS = {
+    deaths = 60, drownDeaths = 112, fallDeaths = 114, quests = 98, abandons = 94,
+    hearths = 353, taxis = 349, fish = 1518,
+}
+
+-- Returns true when a counter went up.
+local function CatchUpWithGame()
+    if not GetStatistic then return false end
+    local raised = false
+    for stat, id in pairs(GAME_STATISTICS) do
+        local ok, value = pcall(GetStatistic, id)   -- "75", or "--" for nothing yet
+        if ok and not ns.isSecret(value) and value ~= nil then
+            local past = tonumber((tostring(value):gsub("%D", "")))
+            if past and past > (cdb.stats[stat] or 0) then
+                cdb.stats[stat] = past
+                raised = true
+            end
         end
     end
+    return raised
+end
+
+function handlers.PLAYER_LOGIN(self)
+    local firstRun = not cdb.installLevel
+    if firstRun then cdb.installLevel = UnitLevel("player") end
+    local caughtUp = CatchUpWithGame()
 
     ns.InitTrackers()
     ns.InitSocial()
@@ -240,9 +259,9 @@ function handlers.PLAYER_LOGIN(self)
     self:RegisterUnitEvent("UNIT_SPELLCAST_SUCCEEDED", "player")
     self:RegisterUnitEvent("UNIT_COMBAT", "player")
 
-    -- First run: every tale already earned pops up, one after another. On purpose.
-    -- They are old news for the guild, though.
-    ns.catchUp = firstRun
+    -- First run, or counters that caught up with the game: every tale already earned
+    -- pops up, one after another. On purpose. They are old news for the guild, though.
+    ns.catchUp = firstRun or caughtUp
     ns.CheckZone()
     ns.CheckCamp()
     CheckFeats()

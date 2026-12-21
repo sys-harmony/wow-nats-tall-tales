@@ -210,7 +210,8 @@ function GetInventoryItemDurability(slot) local d = S.durability[slot]; if d the
 function IsFishingLoot() return true end
 function CanMerchantRepair() return true end
 function GetRepairAllCost() return S.repairCost end
-function GetStatistic(id) return id == 60 and "3" or "--" end
+S.statistics = { [60] = "3" }   -- the game's statistics, by ID: "--" when it has none
+function GetStatistic(id) return S.statistics[id] or "--", false, id end
 RANDOM_ROLL_RESULT = "%s obtient un %d (%d-%d)."
 DUEL_WINNER_KNOCKOUT = "%1$s a vaincu %2$s lors d'un duel."
 DUEL_WINNER_RETREAT = "%2$s s'est enfui face à %1$s lors d'un duel."

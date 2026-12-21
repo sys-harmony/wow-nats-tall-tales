@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Your past counts now.** Quests turned in and abandoned, Hearthstone uses, flights, fish caught, deaths, drownings and deadly falls now start from the game's own statistics, which it has kept since your character was created, instead of from the day you installed Nat's. Characters who already have the addon catch up at their next login, and the tales they have earned meanwhile pop up then, without guild news. A counter is never lowered.
+
 ## 0.5.6-beta (2026-12-15)
 
 - The minimap button is redrawn, in the standard size of minimap buttons: the hook sits in the middle of its ring, and the gap that let the world show through on its left is gone.

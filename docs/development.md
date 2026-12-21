@@ -96,7 +96,7 @@ Existing counters: `jumps`, `deaths`, `fallDeaths`, `drownDeaths`, `camps`, `afk
 
 A red error message from the game is counted without code: add the name of the game string (`ERR_...` or `SPELL_FAILED_...`) to `ERROR_STRINGS` at the top of `Trackers.lua`. The same error counts at most once per second.
 
-A new counter also goes on the Statistics page of the journal: add it to `STAT_GROUPS` (`Journal.lua`) and write its label `L.STAT_MY_COUNTER` in each language (the counter's name in capitals, a `_` before each capital).
+A new counter also goes on the Statistics page of the journal: add it to `STAT_GROUPS` (`Journal.lua`) and write its label `L.STAT_MY_COUNTER` in each language (the counter's name in capitals, a `_` before each capital). If the game keeps a statistic of the same thing, add its ID to `GAME_STATISTICS` (`Core.lua`): the counter then catches up with it at every login. Check the ID in game first: `/run print(GetStatistic(ID), GetAchievementInfo(ID))`.
 
 For a new counter, listen to the game event and call `Inc("myCounter")`:
 

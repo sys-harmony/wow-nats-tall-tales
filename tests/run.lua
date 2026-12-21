@@ -8,7 +8,7 @@ local LOCALES = { "enUS", "frFR", "deDE", "esES", "esMX", "itIT", "ptBR", "ruRU"
 local SCENARIOS = {
     "01_login", "02_trackers", "03_banners", "04_nat_speaks", "05_journal", "06_minimap_and_tooltip",
     "07_tales_from_0_5_0", "08_milestones", "09_guild_news", "10_asides", "11_statistics_and_debug",
-    "12_secrets", "13_every_tale",
+    "12_secrets", "13_every_tale", "14_game_statistics",
 }
 local here = arg[0]:match("^(.*)[/\\]") or "."
 local addonDir = here .. "/../NatsTallTales/"

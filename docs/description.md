@@ -106,7 +106,7 @@ Options are shared by all your characters; each character has its own tales.
 
 ## ✦ Known limitations
 
-*   **Counters start when you install the addon.** The game keeps no history of your jumps, hugs, quests or campfires, so these start from zero. Deaths are the exception: they start from the game's own statistic when it has it.
+*   **Some counters start when you install the addon.** Quests turned in and abandoned, Hearthstone uses, flights, fish caught, deaths, drownings and deadly falls start from the game's own statistics, kept since your character was created. The game keeps no history of your jumps, hugs, campfires and the rest, so those start from zero.
 *   **Tales belong to each character.** Your alts tell their own stories.
 *   **The tooltip line needs the addon on both sides**, and works between players of the same faction.
 *   **In combat, Nat waits and nothing is shared** until the fight is over.
@@ -242,7 +242,7 @@ Les options sont communes à tous vos personnages ; chaque personnage a ses prop
 
 ## ✦ Limites connues
 
-*   **Les compteurs démarrent à l'installation.** Le jeu ne garde aucun historique de vos sauts, câlins, quêtes ou feux de camp : ils partent de zéro. Les morts font exception : elles partent de la statistique du jeu quand elle existe.
+*   **Certains compteurs démarrent à l'installation.** Les quêtes rendues et abandonnées, les pierres de foyer, les voyages en griffon, les poissons pêchés, les morts, les noyades et les chutes mortelles partent des statistiques du jeu, tenues depuis la création du personnage. Le jeu ne garde aucun historique de vos sauts, câlins, feux de camp et du reste : ceux-là partent de zéro.
 *   **Les histoires appartiennent à chaque personnage.** Vos rerolls racontent les leurs.
 *   **La ligne dans l'infobulle demande l'addon des deux côtés**, et marche entre joueurs de la même faction.
 *   **En combat, Nat attend et rien n'est partagé** jusqu'à la fin du combat.
