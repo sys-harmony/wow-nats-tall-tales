@@ -38,6 +38,10 @@ S.statistics[108] = "47"      -- critters killed
 S.statistics[1065] = "378"    -- waves
 S.statistics[329] = "393"     -- auctions posted
 S.statistics[346] = "255"     -- drinks
+S.statistics[918] = "15"      -- deaths in 5-player dungeons
+S.statistics[931] = "16"      -- factions met
+S.statistics[344] = "16"      -- bandages used
+S.statistics[330] = "39"      -- auction house purchases
 S.statistics[594] = "1"       -- deaths caused by Hogger
 local beaten = { 63570, 1093, 63571, 63572, 15028, 1092, 6137, 6139, 6140 }   -- VanCleef first
 for _, id in ipairs(beaten) do S.statistics[id] = "1" end
@@ -46,12 +50,14 @@ sentBefore = #seen.addonSent
 fire("PLAYER_LOGIN")
 advance(60)
 assert(stats.kills == 5377 and stats.critters == 47 and stats.waves == 378 and stats.auctions == 393
-    and stats.drinks == 255, "the game-only counters are read at login")
+    and stats.drinks == 255 and stats.dungeonDeaths == 15 and stats.factions == 16 and stats.bandages == 16
+    and stats.auctionBuys == 39, "the game-only counters are read at login")
 assert(stats.dungeons == #beaten, "dungeons counted from their last boss, raids left out (" .. tostring(stats.dungeons) .. ")")
 for _, id in ipairs({ "KILLS1000", "VANCLEEF", "DUNGEONS5", "AUCTION100", "WAVE100", "HOGGER" }) do
     assert(earned(id), id .. " is earned at login")
 end
-for _, id in ipairs({ "KILLS10000", "DUNGEONS10", "CRITTER50", "DRINK500", "WAVE1000", "AUCTION1000" }) do
+for _, id in ipairs({ "KILLS10000", "DUNGEONS10", "CRITTER50", "DRINK500", "WAVE1000", "AUCTION1000",
+    "DUNGEON_DEATH25", "FACTIONS25", "BANDAGE50", "AUCTION_BUY100" }) do
     assert(not earned(id), id .. " is not earned yet")
 end
 for i = sentBefore + 1, #seen.addonSent do
@@ -69,10 +75,12 @@ S.combat = false
 tick()
 assert(stats.critters == 50 and earned("CRITTER50"), "out of combat, the next reading catches up and tells the tale")
 S.statistics[107], S.statistics[1065], S.statistics[329], S.statistics[346] = "10,000", "1,000", "1,000", "500"
+S.statistics[918], S.statistics[931], S.statistics[344], S.statistics[330] = "25", "25", "50", "100"
 for _, id in ipairs({ 15027, 15029, 6141, 6786, 6142, 1094, 6143, 6144, 1095, 6146, 6145 }) do S.statistics[id] = "1" end
 tick()
 assert(stats.dungeons == 20, "twenty dungeons (" .. tostring(stats.dungeons) .. ")")
-for _, id in ipairs({ "KILLS10000", "WAVE1000", "AUCTION1000", "DRINK500", "DUNGEONS10", "DUNGEONS20" }) do
+for _, id in ipairs({ "KILLS10000", "WAVE1000", "AUCTION1000", "DRINK500", "DUNGEONS10", "DUNGEONS20",
+    "DUNGEON_DEATH25", "FACTIONS25", "BANDAGE50", "AUCTION_BUY100" }) do
     assert(earned(id), id .. " is earned while playing")
 end
 S.statistics[63570], S.statistics[107] = SECRET, "--"   -- hidden or gone: nothing goes down

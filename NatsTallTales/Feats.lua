@@ -59,6 +59,7 @@ ns.Feats = {
     { id = "BUYBACK10",  cat = "GOLD", points = 10, icon = I.."INV_Misc_Coin_17", stat = "buybacks", goal = 10 },
     { id = "AUCTION100",  cat = "GOLD", points = 10, icon = I.."INV_Scroll_03", stat = "auctions", goal = 100 },
     { id = "AUCTION1000", cat = "GOLD", points = 25, icon = I.."INV_Scroll_05", stat = "auctions", goal = 1000 },
+    { id = "AUCTION_BUY100", cat = "GOLD", points = 10, icon = I.."INV_Misc_Coin_04", stat = "auctionBuys", goal = 100 },
 
     -- Uncharted Waters: exploration, campfires, flights
     { id = "ZONES10",   cat = "TRAVEL", points = 10, icon = I.."INV_Misc_Map_01", stat = "zones", goal = 10 },
@@ -68,6 +69,7 @@ ns.Feats = {
     { id = "TOURIST25", cat = "TRAVEL", points = 15, icon = I.."Ability_Mount_Gryphon_01", stat = "taxis", goal = 25 },
     { id = "TOURIST100", cat = "TRAVEL", points = 25, icon = I.."Ability_Mount_Wyvern_01", stat = "taxis", goal = 100 },
     { id = "BOOKS25",   cat = "TRAVEL", points = 10, icon = I.."INV_Misc_Book_09", stat = "books", goal = 25 },
+    { id = "FACTIONS25", cat = "TRAVEL", points = 10, icon = I.."Achievement_Reputation_01", stat = "factions", goal = 25 },
 
     -- Odd Jobs: quests and Hearthstone
     { id = "QUEST50",   cat = "CHORES", points = 5,  icon = I.."INV_Misc_Note_01", stat = "quests", goal = 50 },
@@ -91,6 +93,7 @@ ns.Feats = {
     { id = "DEATH1",      cat = "SPLASH", points = 5,  icon = I.."INV_Misc_Bone_HumanSkull_01", stat = "deaths", goal = 1 },
     { id = "DEATH25",     cat = "SPLASH", points = 10, icon = I.."INV_Misc_Bone_HumanSkull_01", stat = "deaths", goal = 25 },
     { id = "DEATH100",    cat = "SPLASH", points = 25, icon = I.."INV_Misc_Bone_HumanSkull_01", stat = "deaths", goal = 100 },
+    { id = "DUNGEON_DEATH25", cat = "SPLASH", points = 10, icon = I.."INV_Misc_Bone_ElfSkull_01", stat = "dungeonDeaths", goal = 25 },
     { id = "FALL1",       cat = "SPLASH", points = 10, icon = I.."Spell_Magic_FeatherFall", stat = "fallDeaths", goal = 1 },
     { id = "FALL10",      cat = "SPLASH", points = 25, icon = I.."Spell_Magic_FeatherFall", stat = "fallDeaths", goal = 10 },
     { id = "DING_DONG",   cat = "SPLASH", points = 10, icon = I.."Spell_Holy_Resurrection", event = true, secret = true },
@@ -106,6 +109,7 @@ ns.Feats = {
     -- Back to the Surface: resurrections
     { id = "GHOST_RUN50",       cat = "SURFACE", points = 15, icon = I.."Ability_Rogue_FeignDeath", stat = "ghostRuns", goal = 50 },
     { id = "SPIRIT_HEALER",     cat = "SURFACE", points = 5,  icon = I.."Spell_Holy_Resurrection", stat = "spiritRes", goal = 1 },
+    { id = "BANDAGE50",         cat = "SURFACE", points = 5,  icon = I.."INV_Misc_Bandage_15", stat = "bandages", goal = 50 },
     { id = "SAVED_BY_STRANGER", cat = "SURFACE", points = 10, icon = I.."Spell_Nature_Reincarnation", event = true, secret = true },
     { id = "QUICK_REDEATH",     cat = "SURFACE", points = 10, icon = I.."Spell_Holy_Resurrection", event = true },
 

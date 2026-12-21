@@ -216,7 +216,10 @@ local GAME_STATISTICS = {
 }
 -- Counters only the game keeps: read from its statistics at login, then every few
 -- seconds out of combat (READ_EVERY).
-local GAME_COUNTERS = { kills = 107, critters = 108, waves = 1065, auctions = 329, drinks = 346 }
+local GAME_COUNTERS = {
+    kills = 107, critters = 108, waves = 1065, auctions = 329, auctionBuys = 330, drinks = 346,
+    bandages = 344, dungeonDeaths = 918, factions = 931,
+}
 -- How many times you defeated the last boss of each dungeon. Raids are left out.
 local DUNGEON_BOSSES = {
     15027, 63570, 15028, 1092, 15029, 6137, 6140, 6139, 1093, 6786, 6141, 6142, 1094, 6143, 6144,

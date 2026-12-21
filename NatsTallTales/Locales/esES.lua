@@ -335,6 +335,10 @@ L.STAT_AUCTIONS         = "Subastas puestas"
 L.STAT_WAVES            = "Saludos con la mano"
 L.STAT_DRINKS           = "Bebidas"
 L.STAT_CRITTERS         = "Alimañas asesinadas"
+L.STAT_DUNGEON_DEATHS   = "Muertes en mazmorras"
+L.STAT_FACTIONS         = "Facciones conocidas"
+L.STAT_BANDAGES         = "Vendas usadas"
+L.STAT_AUCTION_BUYS     = "Compras en subastas"
 T.KILLS1000   = { "Limpieza de campo", "Mata 1000 criaturas.", "Mil. Y ni un solo pez entre ellas. Qué desperdicio." }
 T.KILLS10000  = { "Diez mil menos", "Mata 10 000 criaturas.", "Diez mil. En algún lugar, un sepulturero se compra una pala más grande." }
 T.VANCLEEF    = { "Un barco en una mina", "Derrota a Edwin VanCleef en las Minas de la Muerte.", "Un barco. En una mina. Y luego dicen que MIS historias son exageradas." }
@@ -347,6 +351,10 @@ T.WAVE100     = { "Saludo amistoso", "Saluda con la mano 100 veces.", "Cien salu
 T.WAVE1000    = { "Farero", "Saluda con la mano 1000 veces.", "Mil saludos. Tu brazo de saludar es más fuerte que el de la espada." }
 T.DRINK500    = { "Cliente de la taberna", "Bebe 500 veces.", "Quinientas bebidas. ¿Y ni una ronda para el viejo Nat?" }
 T.CRITTER50   = { "Ningún conejo está a salvo", "Mata 50 alimañas.", "Cincuenta alimañas. ¿Qué te hicieron las ardillas?" }
+T.DUNGEON_DEATH25 = { "El lastre del grupo", "Muere 25 veces en mazmorras.", "Veinticinco muertes bajo tierra. Tu grupo debe de adorarte." }
+T.FACTIONS25      = { "Amigo de todos", "Conoce 25 facciones.", "Veinticinco facciones. Y ni un solo club de pesca." }
+T.BANDAGE50       = { "Remendado", "Usa 50 vendas.", "Cincuenta vendas. Ya eres más lino que carne." }
+T.AUCTION_BUY100  = { "Comprador compulsivo", "Compra 100 objetos en la casa de subastas.", "Cien compras. ¿Nunca has pensado en pescar tu propio pescado?" }
 ns.AddLines(T, {
     KILLS1000 = "Deja algunas para los demás.",
     KILLS10000 = "Azeroth se vuelve más silencioso por donde pasas.",
@@ -360,4 +368,8 @@ ns.AddLines(T, {
     WAVE1000 = "Ni la marea saluda tanto como tú.",
     DRINK500 = "El agua cuenta. Lo comprobé. Decepcionante.",
     CRITTER50 = "Los conejos hablan de ti. En susurros.",
+    DUNGEON_DEATH25 = "La próxima vez, deja que el tanque vaya delante.",
+    FACTIONS25 = "Cuidado. Siempre hay una que acaba odiándote.",
+    BANDAGE50 = "En mis tiempos usábamos algas.",
+    AUCTION_BUY100 = "Los goblins te saludan cuando te ven llegar.",
 })

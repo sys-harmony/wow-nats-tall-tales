@@ -334,6 +334,10 @@ L.STAT_AUCTIONS         = "Leilões criados"
 L.STAT_WAVES            = "Acenos"
 L.STAT_DRINKS           = "Bebidas"
 L.STAT_CRITTERS         = "Bichos mortos"
+L.STAT_DUNGEON_DEATHS   = "Mortes em masmorras"
+L.STAT_FACTIONS         = "Facções conhecidas"
+L.STAT_BANDAGES         = "Ataduras usadas"
+L.STAT_AUCTION_BUYS     = "Compras no leilão"
 T.KILLS1000   = { "Limpando a área", "Mate 1.000 criaturas.", "Mil. E nenhum peixe no meio. Que desperdício." }
 T.KILLS10000  = { "Dez mil a menos", "Mate 10.000 criaturas.", "Dez mil. Em algum lugar, um coveiro está comprando uma pá maior." }
 T.VANCLEEF    = { "Um navio numa mina", "Derrote Edwin VanCleef nas Minas Mortas.", "Um navio. Numa mina. E dizem que as MINHAS histórias são exageradas." }
@@ -346,6 +350,10 @@ T.WAVE100     = { "Aceno amigável", "Acene 100 vezes.", "Cem acenos. Alguns at�
 T.WAVE1000    = { "Faroleiro", "Acene 1.000 vezes.", "Mil acenos. Seu braço de acenar é mais forte que o da espada." }
 T.DRINK500    = { "Freguês da taverna", "Beba 500 vezes.", "Quinhentas bebidas. E nem uma rodada pro velho Nat?" }
 T.CRITTER50   = { "Nenhum coelho está a salvo", "Mate 50 bichos.", "Cinquenta bichos. O que os esquilos te fizeram?" }
+T.DUNGEON_DEATH25 = { "Peso morto", "Morra 25 vezes em masmorras.", "Vinte e cinco mortes debaixo da terra. Seu grupo deve te adorar." }
+T.FACTIONS25      = { "Amigo de todo mundo", "Conheça 25 facções.", "Vinte e cinco facções. E nenhum clube de pesca." }
+T.BANDAGE50       = { "Remendado", "Use 50 ataduras.", "Cinquenta ataduras. Você já é mais linho que carne." }
+T.AUCTION_BUY100  = { "Mão aberta", "Compre 100 itens na casa de leilões.", "Cem compras. Já pensou em pescar o próprio peixe?" }
 ns.AddLines(T, {
     KILLS1000 = "Deixa um pouco pros outros.",
     KILLS10000 = "Por onde você passa, Azeroth fica mais quieta.",
@@ -359,4 +367,8 @@ ns.AddLines(T, {
     WAVE1000 = "Nem a maré acena tanto quanto você.",
     DRINK500 = "Água conta. Eu conferi. Decepcionante.",
     CRITTER50 = "Os coelhos falam de você. Aos sussurros.",
+    DUNGEON_DEATH25 = "Da próxima vez, deixa o tanque ir na frente.",
+    FACTIONS25 = "Cuidado. Sempre tem uma que acaba te odiando.",
+    BANDAGE50 = "No meu tempo, a gente usava alga.",
+    AUCTION_BUY100 = "Os goblins acenam quando te veem chegando.",
 })

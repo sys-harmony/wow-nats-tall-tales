@@ -334,6 +334,10 @@ L.STAT_AUCTIONS         = "Objets mis aux enchères"
 L.STAT_WAVES            = "Signes de la main"
 L.STAT_DRINKS           = "Boissons"
 L.STAT_CRITTERS         = "Bestioles tuées"
+L.STAT_DUNGEON_DEATHS   = "Morts en donjon"
+L.STAT_FACTIONS         = "Factions rencontrées"
+L.STAT_BANDAGES         = "Bandages utilisés"
+L.STAT_AUCTION_BUYS     = "Achats aux enchères"
 T.KILLS1000   = { "Faire le ménage", "Tuer 1 000 créatures.", "Mille. Et pas un seul poisson dans le lot. Quel gâchis." }
 T.KILLS10000  = { "Dix mille de moins", "Tuer 10 000 créatures.", "Dix mille. Quelque part, un fossoyeur s'achète une plus grande pelle." }
 T.VANCLEEF    = { "Un navire dans une mine", "Vaincre Edwin VanCleef dans les Mortemines.", "Un navire. Dans une mine. Et c'est MES histoires qu'on trouve exagérées." }
@@ -346,6 +350,10 @@ T.WAVE100     = { "Petit coucou", "Faire 100 signes de la main.", "Cent coucous.
 T.WAVE1000    = { "Gardien de phare", "Faire 1 000 signes de la main.", "Mille coucous. Ton bras qui salue est plus musclé que celui qui tient l'épée." }
 T.DRINK500    = { "Habitué de la taverne", "Boire 500 fois.", "Cinq cents verres. Et pas une tournée pour le vieux Nat ?" }
 T.CRITTER50   = { "Aucun lapin n'est à l'abri", "Tuer 50 bestioles.", "Cinquante bestioles. Qu'est-ce que les écureuils t'ont fait ?" }
+T.DUNGEON_DEATH25 = { "Le boulet du groupe", "Mourir 25 fois en donjon.", "Vingt-cinq morts sous terre. Ton groupe doit t'adorer." }
+T.FACTIONS25      = { "Ami de tout le monde", "Rencontrer 25 factions.", "Vingt-cinq factions. Et pas un seul club de pêche dans le lot." }
+T.BANDAGE50       = { "Rafistolé", "Utiliser 50 bandages.", "Cinquante bandages. Tu es plus en lin qu'en chair, maintenant." }
+T.AUCTION_BUY100  = { "Panier percé", "Acheter 100 objets à l'hôtel des ventes.", "Cent achats. Tu as déjà pensé à pêcher ton poisson toi-même ?" }
 ns.AddLines(T, {
     KILLS1000 = "Laisses-en un peu aux autres.",
     KILLS10000 = "Azeroth devient plus calme partout où tu passes.",
@@ -359,4 +367,8 @@ ns.AddLines(T, {
     WAVE1000 = "Même la marée fait moins de vagues que toi.",
     DRINK500 = "L'eau compte. J'ai vérifié. Décevant.",
     CRITTER50 = "Les lapins parlent de toi. À voix basse.",
+    DUNGEON_DEATH25 = "La prochaine fois, laisse passer le tank devant.",
+    FACTIONS25 = "Attention. Il y en a toujours une qui finit par te détester.",
+    BANDAGE50 = "De mon temps, on se soignait avec des algues.",
+    AUCTION_BUY100 = "Les gobelins te font signe quand ils te voient arriver.",
 })

@@ -352,6 +352,10 @@ L.STAT_AUCTIONS         = "Auctions posted"
 L.STAT_WAVES            = "Waves"
 L.STAT_DRINKS           = "Drinks"
 L.STAT_CRITTERS         = "Critters killed"
+L.STAT_DUNGEON_DEATHS   = "Deaths in dungeons"
+L.STAT_FACTIONS         = "Factions met"
+L.STAT_BANDAGES         = "Bandages used"
+L.STAT_AUCTION_BUYS     = "Auction purchases"
 T.KILLS1000   = { "Thinning the Herd", "Kill 1,000 creatures.", "A thousand. And not one of them was a fish. What a waste." }
 T.KILLS10000  = { "Ten Thousand Fewer", "Kill 10,000 creatures.", "Ten thousand. Somewhere, a gravedigger is buying a bigger shovel." }
 T.VANCLEEF    = { "A Ship in a Mine", "Defeat Edwin VanCleef in the Deadmines.", "A ship. In a mine. And they call MY stories tall." }
@@ -364,6 +368,10 @@ T.WAVE100     = { "Friendly Wave", "Wave 100 times.", "A hundred waves. Some of 
 T.WAVE1000    = { "Lighthouse Keeper", "Wave 1,000 times.", "A thousand waves. Your waving arm is stronger than your sword arm." }
 T.DRINK500    = { "Tavern Regular", "Have 500 drinks.", "Five hundred drinks. And not one round for old Nat?" }
 T.CRITTER50   = { "No Rabbit Is Safe", "Kill 50 critters.", "Fifty critters. What did the squirrels ever do to you?" }
+T.DUNGEON_DEATH25 = { "Dead Weight", "Die 25 times in dungeons.", "Twenty-five deaths underground. Your group must love you." }
+T.FACTIONS25      = { "Everyone's Friend", "Meet 25 factions.", "Twenty-five factions. And not one of them is a fishing club." }
+T.BANDAGE50       = { "Patched Up", "Use 50 bandages.", "Fifty bandages. You're more linen than flesh by now." }
+T.AUCTION_BUY100  = { "Big Spender", "Buy 100 items at the auction house.", "A hundred purchases. Ever thought of catching your own fish?" }
 ns.AddLines(T, {
     KILLS1000 = "Leave some for the others.",
     KILLS10000 = "Azeroth gets quieter wherever you go.",
@@ -377,4 +385,8 @@ ns.AddLines(T, {
     WAVE1000 = "Even the tide waves less than you.",
     DRINK500 = "Water counts. I checked. Disappointing.",
     CRITTER50 = "The rabbits talk about you. In whispers.",
+    DUNGEON_DEATH25 = "Next time, let the tank go first.",
+    FACTIONS25 = "Careful. One of them always ends up hating you.",
+    BANDAGE50 = "In my day, we used seaweed.",
+    AUCTION_BUY100 = "The goblins wave when they see you coming.",
 })

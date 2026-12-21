@@ -334,6 +334,10 @@ L.STAT_AUCTIONS         = "Eingestellte Auktionen"
 L.STAT_WAVES            = "Winken"
 L.STAT_DRINKS           = "Getränke"
 L.STAT_CRITTERS         = "Getötete Kleintiere"
+L.STAT_DUNGEON_DEATHS   = "Tode in Dungeons"
+L.STAT_FACTIONS         = "Entdeckte Fraktionen"
+L.STAT_BANDAGES         = "Benutzte Verbände"
+L.STAT_AUCTION_BUYS     = "Käufe im Auktionshaus"
 T.KILLS1000   = { "Ausdünnen", "Töte 1.000 Kreaturen.", "Tausend. Und kein einziger Fisch dabei. Was für eine Verschwendung." }
 T.KILLS10000  = { "Zehntausend weniger", "Töte 10.000 Kreaturen.", "Zehntausend. Irgendwo kauft sich ein Totengräber eine größere Schaufel." }
 T.VANCLEEF    = { "Ein Schiff in einer Mine", "Besiege Edwin van Cleef in den Todesminen.", "Ein Schiff. In einer Mine. Und MEINE Geschichten nennt man übertrieben." }
@@ -346,6 +350,10 @@ T.WAVE100     = { "Freundliches Winken", "Wink 100 Mal.", "Hundertmal gewinkt. M
 T.WAVE1000    = { "Leuchtturmwärter", "Wink 1.000 Mal.", "Tausendmal gewinkt. Dein Winkarm ist stärker als dein Schwertarm." }
 T.DRINK500    = { "Stammgast in der Taverne", "Trink 500 Mal etwas.", "Fünfhundert Getränke. Und keine Runde für den alten Nat?" }
 T.CRITTER50   = { "Kein Hase ist sicher", "Töte 50 Kleintiere.", "Fünfzig Kleintiere. Was haben dir die Eichhörnchen getan?" }
+T.DUNGEON_DEATH25 = { "Klotz am Bein", "Stirb 25 Mal in Dungeons.", "Fünfundzwanzig Tode unter der Erde. Deine Gruppe muss dich lieben." }
+T.FACTIONS25      = { "Jedermanns Freund", "Triff auf 25 Fraktionen.", "Fünfundzwanzig Fraktionen. Und kein einziger Angelverein dabei." }
+T.BANDAGE50       = { "Zusammengeflickt", "Benutze 50 Verbände.", "Fünfzig Verbände. Du bist inzwischen mehr Leinen als Fleisch." }
+T.AUCTION_BUY100  = { "Kaufrausch", "Kauf 100 Gegenstände im Auktionshaus.", "Hundert Käufe. Schon mal dran gedacht, deinen Fisch selbst zu fangen?" }
 ns.AddLines(T, {
     KILLS1000 = "Lass den anderen auch noch was übrig.",
     KILLS10000 = "Wo du hingehst, wird Azeroth stiller.",
@@ -359,4 +367,8 @@ ns.AddLines(T, {
     WAVE1000 = "Nicht mal die Brandung winkt so oft wie du.",
     DRINK500 = "Wasser zählt auch. Hab nachgesehen. Enttäuschend.",
     CRITTER50 = "Die Hasen reden über dich. Im Flüsterton.",
+    DUNGEON_DEATH25 = "Lass nächstes Mal den Tank vorgehen.",
+    FACTIONS25 = "Vorsicht. Irgendeine hasst dich am Ende immer.",
+    BANDAGE50 = "Zu meiner Zeit nahm man Seetang.",
+    AUCTION_BUY100 = "Die Goblins winken, wenn sie dich kommen sehen.",
 })

@@ -15,7 +15,7 @@ for _, d in ipairs(seen.journalRows) do
         if d.label == ns.L.STAT_JUMPS then jumpsRow = d.value end
     end
 end
-assert(rows == 36 and jumpsRow == tostring(NatsTallTalesCharDB.stats.jumps), "statistics page: " .. rows .. " rows")
+assert(rows == 40 and jumpsRow == tostring(NatsTallTalesCharDB.stats.jumps), "statistics page: " .. rows .. " rows")
 ok("statistics page: " .. rows .. " counters, jumps = " .. jumpsRow)
 assert(NatsTallTalesDB.journal.category == "STATS", "the journal remembers the page")
 local chatBefore = #seen.chatLines
