@@ -92,6 +92,7 @@ local function QueueGuildNews(feat)
     C_Timer.After(NEWS_DELAY, SendGuildNews)
 end
 
+-- A guildmate's new tales, in your chat. Ids unknown to this version are left out.
 local function ShowGuildNews(sender, count, list)
     if not ns.db.guildNews then return end
     local names = {}
@@ -123,6 +124,7 @@ local function TooltipText(score, deaths)
     return fmt:format(score, deaths or 0)
 end
 
+-- The score in a player's tooltip: the one received lately, or else asked for now.
 local function AddTooltipLine(tooltip)
     if tooltip ~= GameTooltip or not ns.db.tooltip then return end
     local _, unit = tooltip:GetUnit()
@@ -149,6 +151,7 @@ local function AddTooltipLine(tooltip)
     end
 end
 
+-- Messages of other clients, in the format of Util.lua. Anything else is ignored.
 local function OnAddonMessage(prefix, msg, channel, sender)
     if prefix ~= PREFIX or isSecret(msg) or isSecret(sender) then return end
     local who = NormalizeName(sender)

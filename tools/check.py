@@ -81,11 +81,9 @@ for f in feats:
 
 
 # --- Secret values ------------------------------------------------------------
-# In combat, in some fights and while the game locks chat down, these game
-# functions can return a secret value. Even a plain "if x then" on a secret is a
-# Lua error, and the test client cannot catch that (Lua 5.1 has no hook for a
-# truth test), so the rule is checked here: store the result in a local, and
-# read it first through isSecret() (or NormalizeName(), which does). From the
+# These functions can return a secret value (combat, some fights, chat lockdown). Even a
+# plain "if x then" on one is a Lua error, which the test client cannot catch: so store
+# the result in a local, and read it first through isSecret() or NormalizeName(). From the
 # game's API documentation (SecretReturns, SecretWhen..., SecretIn...).
 SECRET_CALLS = ["UnitIsAFK", "UnitGUID", "UnitName", "GetUnitName", "UnitIsUnit", "UnitInRaid",
                 "UnitHealth", "UnitHealthMax", "C_UnitAuras.GetPlayerAuraBySpellID"]

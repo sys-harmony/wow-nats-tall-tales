@@ -3,22 +3,13 @@ local ADDON, ns = ...
 local L = ns.L
 
 ------------------------------------------------------------------------
--- Banners
---   Every tale uses the game's achievement banner, with 1 to 3 stars next to
---   "Nat tells a tale..." depending on its points. The Legend tales use the
---   legendary loot banner.
---   Tales earned together form a batch, shown in one single file as a crescendo:
---   1 star first, then 2, then 3, the Legends last.
--- Nat
---   Nat reads every tale. The parade follows his pace: one banner at a time, held
---   on screen while he speaks, then the next. A click on Nat skips to the next
---   tale, a right-click silences him for the rest of the batch (the remaining
---   banners then come two by two). In combat the banners come as usual and Nat
---   reads their lines once the fight is over.
--- Sounds
---   Every tale plays a catch: the bobber's splash when a fish bites, then the
---   reel-in the game plays when you land a fish. Serious tales follow it with the
---   achievement fanfare, the Legends with the legendary loot sound.
+-- Banners: the game's achievement banner, with 1 to 3 stars by points; the Legends use
+-- the legendary loot banner. Tales earned together show in one file, the Legends last.
+-- Nat reads every tale, and the parade follows his pace: one banner at a time. A click on
+-- him skips to the next tale, a right-click silences him for the batch (the banners then
+-- come two by two). In combat the banners come as usual and Nat waits for the end.
+-- Sounds: a fishing catch for every tale, then the achievement fanfare for serious ones,
+-- the legendary loot sound for the Legends.
 ------------------------------------------------------------------------
 local SOUND_BITE        = 569816   -- Sound/Spells/Tradeskills/FishBite.ogg (file ID): the bite splash
 local SOUND_REEL        = SOUNDKIT.FISHING_REEL_IN or 3407
@@ -103,6 +94,7 @@ local function ReleaseBanner(frame)
     if not frame:IsMouseOver() then AlertFrame_PlayOutAnimation(frame, RELEASE_DELAY) end
 end
 
+-- The parade waits here: the next banner comes once Nat is done with this one.
 local function OnBannerShown(feat, frame)
     PlayTaleSound(feat)
     if frame then frame.natHeld = nil end

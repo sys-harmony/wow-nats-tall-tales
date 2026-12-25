@@ -3,13 +3,10 @@ local ADDON, ns = ...
 local L = ns.L
 
 ------------------------------------------------------------------------
--- Nat speaks (Nat.xml): Nat Pagle's portrait and his line, in a copy of the
--- game's talking head. One line at a time, in the order they come. Like the
--- game's own talking head, he sits at the bottom of the alert chain: banners
--- stack above him while he speaks (Alerts.lua registers him).
--- A line can carry a callback, called once Nat is done with it (read, skipped or
--- silenced): the parade uses it to show the next tale. Nat never starts a line
--- in combat; he waits for the end of the fight.
+-- Nat speaks (Nat.xml): his portrait and his line, in a copy of the game's talking head,
+-- one line at a time and never in combat. He sits at the bottom of the alert chain, so
+-- banners stack above him (Alerts.lua registers him). A line can carry a callback, called
+-- once it is read, skipped or silenced: the parade shows the next tale with it.
 ------------------------------------------------------------------------
 local NAT_NPC_ID   = 12919   -- Nat Pagle, Dustwallow Marsh
 local TALK_ANIM    = 60      -- the "talk" animation of character models

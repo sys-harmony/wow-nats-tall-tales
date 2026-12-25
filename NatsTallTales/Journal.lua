@@ -141,6 +141,7 @@ local function MatchesSearch(feat, text)
     return haystack:find(text, 1, true) ~= nil
 end
 
+-- The rows of the page shown: search results, statistics, summary or one category.
 local function BuildData()
     local data = {}
     local search = journal.SearchBox:GetText()

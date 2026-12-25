@@ -78,6 +78,7 @@ local function OnJump()
     Inc("jumps")
 end
 
+-- target: the name given with the emote; none when it is aimed at the current target.
 local function OnEmote(token, target)
     if isSecret(token) or type(token) ~= "string" then return end
     token = token:upper()
@@ -238,6 +239,7 @@ local function SittingByFire()
     return false
 end
 
+-- A camp counts once a day per spot (half a percent of the map), when you sit down by the fire.
 local function CheckCamp()
     if InCombatLockdown() then return end
     local ok, present = pcall(SittingByFire)

@@ -82,14 +82,11 @@ function PlaySoundFile(f) table.insert(seen.sounds, "file:" .. tostring(f)); ret
 function BreakUpLargeNumbers(n) return tostring(n) end
 function strtrim(s) return (s:gsub("^%s+", ""):gsub("%s+$", "")) end
 function GetLocale() return LOCALE end
--- Secret values. In combat the game hides part of what it hands addons: a
--- secret can be passed along or tested with issecretvalue, and nothing else
--- (comparing it, adding to it, indexing or joining it errors). Secret(v) makes
--- one; SECRET is a ready-made one. Tables that come with an event are secret
--- field by field in combat, all together: fire() fails when the addon read
--- fields of such a table without asking issecretvalue about any of them, since
--- testing one directly errors in the game (an "if" on a secret is the one
--- misuse only the game itself can see).
+-- Secret values: in combat, some of what the game hands addons can only be passed along
+-- or tested with issecretvalue; anything else errors. Secret(v) makes one; SECRET is a
+-- ready-made one. The fields of an event's table are secret all together: fire() fails
+-- when the addon read some without testing any (a plain "if" on a secret errors only in
+-- the game, see tools/check.py).
 local secretMT, checkedSecrets = {}, setmetatable({}, { __mode = "k" })
 local function misuse(op) return function() error("SECRET MISUSE: " .. op, 2) end end
 for _, op in ipairs({ "index", "newindex", "call", "concat", "add", "sub", "mul", "div", "mod", "pow", "unm", "lt", "le", "eq" }) do
