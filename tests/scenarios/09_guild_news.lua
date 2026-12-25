@@ -39,3 +39,12 @@ fire("CHAT_MSG_ADDON", "NatTales1", "E:1:LVL10", "GUILD", "Bob")
 NatsTallTalesDB.guildNews = true
 assert(#chatLines == chatBefore + 2, "unknown tales, whispers and the option off show nothing")
 ok("guildmates' tales in your language; unknown ids, whispers and the option off show nothing")
+
+section("score sharing")
+local function scores() local n = 0; for _, m in ipairs(seen.addonSent) do if m:find("^GUILD:S:") then n = n + 1 end end return n end
+advance(60); seen.addonSent = {}
+S.combat = true; ns.BroadcastScore(); advance(30)
+assert(scores() == 0, "nothing is sent during a fight")
+S.combat = false; advance(15)
+assert(scores() == 1, "the score earned in a fight leaves after it, once")
+ok("a fight delays the score, it does not lose it")

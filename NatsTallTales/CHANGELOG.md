@@ -3,6 +3,7 @@
 ## Unreleased
 
 - **Players are recognised by their full name.** On WoW: Forever everyone has a first name and a surname. Scores now show on the right player when several share a first name, your own tales no longer come back to you as guild news, and your rolls and duels count whichever way the game writes your name.
+- A score earned during a fight reaches your guild and group once the fight is over, instead of never.
 
 ## 0.6.0-beta (2026-12-21)
 

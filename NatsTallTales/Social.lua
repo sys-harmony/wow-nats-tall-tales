@@ -39,18 +39,21 @@ local function ScoreMessage()
     return ("S:%d:%d:%d"):format(score, count, ns.cdb.stats.deaths or 0)
 end
 
--- Several tales can land at once: one score update, 5 s after the last change.
+-- Several tales can land at once: one score update, 5 s after the first. A fight delays it.
 local broadcastPending = false
+local function SendScore()
+    if InCombatLockdown() then C_Timer.After(10, SendScore); return end
+    broadcastPending = false
+    if not ns.db.share then return end
+    local msg = ScoreMessage()
+    if IsInGuild() then SendAddon(msg, "GUILD") end
+    if IsInRaid() then SendAddon(msg, "RAID") elseif IsInGroup() then SendAddon(msg, "PARTY") end
+end
+
 local function BroadcastScore()
     if not ns.db.share or broadcastPending then return end
     broadcastPending = true
-    C_Timer.After(5, function()
-        broadcastPending = false
-        if InCombatLockdown() then return end
-        local msg = ScoreMessage()
-        if IsInGuild() then SendAddon(msg, "GUILD") end
-        if IsInRaid() then SendAddon(msg, "RAID") elseif IsInGroup() then SendAddon(msg, "PARTY") end
-    end)
+    C_Timer.After(5, SendScore)
 end
 
 -- Returns true when the tale went to a chat channel the player also sees.
