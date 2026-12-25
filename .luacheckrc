@@ -42,7 +42,7 @@ read_globals = {
     "GetRepairAllCost", "GetSpellInfo", "GetStatistic", "GetTime", "GetXPExhaustion",
     "HIGHLIGHT_FONT_COLOR", "hooksecurefunc", "InCombatLockdown", "IsFalling", "IsFishingLoot",
     "IsFlying", "IsInGroup", "IsInGuild", "IsInRaid", "IsModifiedClick", "IsResting", "issecretvalue",
-    "IsSwimming", "ItemTextGetItem", "LEGENDARY_ITEM_LOOT_LABEL", "Minimap", "NatsTallTalesNatFrame",
+    "IsSwimming", "ItemTextGetItem", "LE_PARTY_CATEGORY_HOME", "LE_PARTY_CATEGORY_INSTANCE", "LEGENDARY_ITEM_LOOT_LABEL", "Minimap", "NatsTallTalesNatFrame",
     "NORMAL_FONT_COLOR", "PlaySound", "PlaySoundFile", "RANDOM_ROLL_RESULT", "RepairAllItems",
     "RetrieveCorpse", "RollOnLoot", "ScrollBoxConstants", "ScrollUtil", "SendChatMessage", "Settings",
     "SOUNDKIT", "strsplit", "strtrim", "TakeTaxiNode", "TalkingHeadFrame", "TextureKitConstants",

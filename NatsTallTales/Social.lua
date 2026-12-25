@@ -3,7 +3,7 @@
 local ADDON, ns = ...
 local L = ns.L
 local Print, isSecret, SendChat, SendAddon = ns.Print, ns.isSecret, ns.SendChat, ns.SendAddon -- Util.lua
-local NormalizeName, FullName = ns.NormalizeName, ns.FullName
+local NormalizeName, FullName, GroupChannel = ns.NormalizeName, ns.FullName, ns.GroupChannel
 local PREFIX = ns.ADDON_PREFIX
 
 local QUERY_COOLDOWN = 120    -- seconds between two score requests to the same player
@@ -47,7 +47,8 @@ local function SendScore()
     if not ns.db.share then return end
     local msg = ScoreMessage()
     if IsInGuild() then SendAddon(msg, "GUILD") end
-    if IsInRaid() then SendAddon(msg, "RAID") elseif IsInGroup() then SendAddon(msg, "PARTY") end
+    local group = GroupChannel()
+    if group then SendAddon(msg, group) end
 end
 
 local function BroadcastScore()
@@ -61,15 +62,9 @@ local function Announce(name, quip)
     local now = GetTime()
     if now - lastAnnounce < ANNOUNCE_GAP then return false end
     local msg = L.ANNOUNCE:format(name, quip)
-    local sent = false
-    if ns.db.announceGroup and (IsInRaid() or IsInGroup()) then
-        SendChat(msg, IsInRaid() and "RAID" or "PARTY")
-        sent = true
-    end
-    if ns.db.announceGuild and IsInGuild() then
-        SendChat(msg, "GUILD")
-        sent = true
-    end
+    local sent, group = false, ns.db.announceGroup and GroupChannel()
+    if group then sent = SendChat(msg, group) end
+    if ns.db.announceGuild and IsInGuild() then sent = SendChat(msg, "GUILD") or sent end
     if sent then lastAnnounce = now end
     return sent
 end

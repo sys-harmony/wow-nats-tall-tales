@@ -19,7 +19,7 @@ local S = { level = 25, money = 50, swimming = false, falling = false, afk = fal
             achievementsOnScreen = 0,  -- what the game's achievement banners report as visible
             rolls = {} }               -- the next results of math.random, queued by a scenario
 -- S.target: nil, or { npc = true/false, guid = ..., level = ..., name = ..., dead = ... }
-local seen = { sounds = {}, chatLines = {}, addonSent = {}, addonTo = {}, natLines = {},
+local seen = { sounds = {}, chatLines = {}, addonSent = {}, addonTo = {}, said = {}, natLines = {},
                banners = {}, bannerFrames = {}, lastHeader = nil, anchorUpdates = 0, natSubSystem = nil,
                achievementUILoads = 0, journalRows = nil, journalRefreshes = 0, settings = 0,
                minimapPoint = nil, natPoint = nil }
@@ -191,8 +191,13 @@ function UnitIsAFK() return S.afk end
 function IsResting() return S.resting end
 function InCombatLockdown() return S.combat == true end
 function IsInGuild() return S.guild end
-function IsInRaid() return false end
-function IsInGroup() return S.inGroup end
+LE_PARTY_CATEGORY_HOME, LE_PARTY_CATEGORY_INSTANCE = 1, 2
+function IsInRaid() return S.inRaid == true end
+function IsInGroup(category)   -- S.inGroup: a group of players; S.instanceGroup: one made by the game
+    if category == LE_PARTY_CATEGORY_HOME then return S.inGroup end
+    if category == LE_PARTY_CATEGORY_INSTANCE then return S.instanceGroup == true end
+    return S.inGroup or S.instanceGroup == true
+end
 function GetNumGroupMembers() return 2 end
 function GetGuildInfo() return "Les Pêcheurs" end
 function Ambiguate(n) return n end
@@ -233,7 +238,8 @@ function RepairAllItems() end
 function BuybackItem() end
 function TakeTaxiNode() end
 C_ChatInfo = {
-    SendChatMessage = function(m, ch) out("SAY[" .. ch .. "]: " .. m) end,
+    InChatMessagingLockdown = function() return S.chatLocked == true end,
+    SendChatMessage = function(m, ch) assert(not S.chatLocked, "chat sent during a lockdown"); table.insert(seen.said, ch); out("SAY[" .. ch .. "]: " .. m) end,
     SendAddonMessage = function(p, m, ch, to) table.insert(seen.addonSent, ch .. ":" .. m); table.insert(seen.addonTo, to or ""); out("ADDON[" .. ch .. "]: " .. m) end,
     RegisterAddonMessagePrefix = function() end,
     PerformEmote = function() end,

@@ -28,9 +28,23 @@ function ns.Print(msg)
     DEFAULT_CHAT_FRAME:AddMessage("|cffffd100" .. L.ADDON_NAME .. "|r " .. msg)
 end
 
+-- Returns whether the message left: the game locks chat down in some fights.
 local function SendChat(msg, channel)
     local fn = (C_ChatInfo and C_ChatInfo.SendChatMessage) or SendChatMessage
-    if fn then pcall(fn, msg, channel) end
+    if not fn then return false end
+    if C_ChatInfo and C_ChatInfo.InChatMessagingLockdown and C_ChatInfo.InChatMessagingLockdown() then return false end
+    return (pcall(fn, msg, channel))
+end
+
+-- Chat type of the player's group, nil when solo. A group made by the game for an
+-- instance or a battleground only hears INSTANCE_CHAT.
+local function GroupChannel()
+    if LE_PARTY_CATEGORY_INSTANCE and LE_PARTY_CATEGORY_HOME
+        and IsInGroup(LE_PARTY_CATEGORY_INSTANCE) and not IsInGroup(LE_PARTY_CATEGORY_HOME) then
+        return "INSTANCE_CHAT"
+    end
+    if IsInRaid() then return "RAID" end
+    if IsInGroup() then return "PARTY" end
 end
 
 -- Addon messages (prefix NatTales1), plain text:
@@ -121,6 +135,6 @@ local function MatchFormat(parsed, text)
     return args
 end
 
-ns.isSecret, ns.copyDefaults, ns.SendChat, ns.SendAddon = isSecret, copyDefaults, SendChat, SendAddon
+ns.isSecret, ns.copyDefaults, ns.SendChat, ns.SendAddon, ns.GroupChannel = isSecret, copyDefaults, SendChat, SendAddon, GroupChannel
 ns.NormalizeName, ns.FullName, ns.IsMe, ns.NpcID, ns.HealthFraction = NormalizeName, FullName, IsMe, NpcID, HealthFraction
 ns.SpellName, ns.GreyLevel, ns.FormatToPattern, ns.MatchFormat = SpellName, GreyLevel, FormatToPattern, MatchFormat

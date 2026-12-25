@@ -48,3 +48,20 @@ assert(scores() == 0, "nothing is sent during a fight")
 S.combat = false; advance(15)
 assert(scores() == 1, "the score earned in a fight leaves after it, once")
 ok("a fight delays the score, it does not lose it")
+
+section("announcements")
+local function announce()
+    advance(31); seen.said = {}
+    return ns.Announce("Tale", "Quip"), table.concat(seen.said, " ")
+end
+local inGroup = S.inGroup
+NatsTallTalesDB.announceGroup, S.inGroup = true, true
+local sent2, where = announce(); assert(sent2 and where == "PARTY", "group: " .. where)
+S.inRaid = true; sent2, where = announce(); assert(sent2 and where == "RAID", "raid: " .. where)
+S.inRaid, S.inGroup, S.instanceGroup = false, false, true
+sent2, where = announce(); assert(sent2 and where == "INSTANCE_CHAT", "a group made by the game: " .. where)
+S.chatLocked = true; assert(announce() == false, "nothing said when the game locks chat: the tale is printed for you")
+S.chatLocked, S.instanceGroup = false, false
+assert(announce() == false, "solo, nothing to announce")
+S.inGroup = inGroup
+ok("announced to the right channel, and never lost when chat is locked")
