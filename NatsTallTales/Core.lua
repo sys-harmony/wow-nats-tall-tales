@@ -10,7 +10,7 @@ local Print, copyDefaults = ns.Print, ns.copyDefaults -- Util.lua
 local SCHEMA         = 4      -- saved data layout, see MIGRATIONS
 
 local ACCOUNT_DEFAULTS = {
-    announceGroup = true, announceGuild = false, share = true, tooltip = true,
+    announceGroup = false, announceGuild = false, share = true, tooltip = true,
     sound = true, natSpeaks = true, natRemarks = true, legacyComments = true, guildNews = true,
     showMinimap = true, minimapAngle = 225,
     cache = {}, journal = {},

@@ -10,7 +10,7 @@ local settings = {}   -- registered settings, by saved key
 
 local OPTIONS = {
     { header = "OPT_HEADER_SHARE" },
-    { key = "announceGroup",  label = "OPT_GROUP",    tooltip = "OPT_GROUP_TT",    default = true },
+    { key = "announceGroup",  label = "OPT_GROUP",    tooltip = "OPT_GROUP_TT",    default = false },
     { key = "announceGuild",  label = "OPT_GUILD",    tooltip = "OPT_GUILD_TT",    default = false },
     { key = "share",          label = "OPT_SHARE",    tooltip = "OPT_SHARE_TT",    default = true },
     { key = "tooltip",        label = "OPT_TOOLTIP",  tooltip = "OPT_TOOLTIP_TT",  default = true },

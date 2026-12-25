@@ -24,3 +24,13 @@ fire("PLAYER_ENTERING_WORLD", true, false)
 advance(11)   -- delayed login work (the Hearthstone lookup)
 assert(seen.settings > 0, "no setting registered")
 ok(seen.settings .. " settings registered")
+
+-- A new installation keeps quiet in chat; a player who already had the addon keeps their setting.
+local savedDB, savedChar = NatsTallTalesDB, NatsTallTalesCharDB
+assert(savedDB.announceGroup == true, "the saved setting is kept")
+NatsTallTalesDB, NatsTallTalesCharDB = nil, nil
+fire("ADDON_LOADED", "NatsTallTales")
+assert(NatsTallTalesDB.announceGroup == false and NatsTallTalesDB.announceGuild == false, "announcements are off by default")
+NatsTallTalesDB, NatsTallTalesCharDB = savedDB, savedChar
+fire("ADDON_LOADED", "NatsTallTales")
+ok("announcements: off on a new installation, unchanged for others")

@@ -5,6 +5,7 @@
 - **Players are recognised by their full name.** On WoW: Forever everyone has a first name and a surname. Scores now show on the right player when several share a first name, your own tales no longer come back to you as guild news, and your rolls and duels count whichever way the game writes your name.
 - A score earned during a fight reaches your guild and group once the fight is over, instead of never.
 - In a group made by the game (dungeon finder, battleground), announcements and scores go to the instance chat, the only one that group hears. When the game locks chat, your new tale shows in your own chat instead of nowhere.
+- Group announcements are now off on a new installation, like guild announcements: turn them on in the options. If you already use Nat's, your setting does not change.
 
 ## 0.6.0-beta (2026-12-21)
 

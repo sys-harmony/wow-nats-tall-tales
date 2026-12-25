@@ -19,7 +19,7 @@ Solo or in a group, from level 1 to 60, in every language of the client. Nothing
 *   **Sounds from the game** — every tale sounds like a catch: the **splash of a bite, then the reel-in** the game plays when you land a fish. Serious tales (levels 30 and 60, 100 gold, 25 zones, 1,000 quests, 1,000 fish, 10,000 creatures, 20 dungeons, your first Legacy challenge) add the **achievement fanfare**; the Legends, the **legendary loot sound**. Two banners at once make one catch, not two.
 *   **The tale journal** — `/nat`, a key binding, the minimap button or the add-ons menu next to the minimap opens a window built with the art of Forever's own Legacy window. A summary with your progress in each category and your latest tales, then one page per category: icon, Nat's line in gold, points, the date you earned it, and a **progress bar** for every tale you are counting towards, which moves as you play, even with the journal open. A search box finds any tale by its name, its description or Nat's line. **Shift-click** a tale to paste it in the chat.
 *   **Your legend in every tooltip** — players of your faction who have the addon see your points and deaths when they hover you: _"Nat's Tall Tales: 455 pts - 42 deaths"_. Hover yourself to see your own. Your death count starts from the game's own **Total deaths** statistic when the game has it, so a veteran is a veteran from day one.
-*   **Group and guild announcements** — when you earn a tale, your group can read it in its chat: _"[Nat's Tall Tales] Free Hugs: Fifty hugs. Fish never hug back, you know."_ At most one announcement every 30 seconds. Guild announcements are off until you turn them on.
+*   **Group and guild announcements** — when you earn a tale, your group can read it in its chat: _"[Nat's Tall Tales] Free Hugs: Fifty hugs. Fish never hug back, you know."_ At most one announcement every 30 seconds. Both are off until you turn them on.
 *   **Nat comments on your Legacy challenges** — the first one is a tale of its own; after that, Nat has a word for you each time you complete one. Only you see it.
 *   **Nat's asides** — now and then, Nat has a word for you when you die again and again, fall or drown once more, or while you fish. Never on top of a new tale, at most one every few minutes.
 *   **Guild news** — guildmates with the addon see your new tales in their chat, **in their own language**, and you see theirs. The tales of one moment travel together; a secret stays "???" for those who haven't earned it yet.
@@ -92,7 +92,7 @@ _Esc > Options > AddOns > Nat's Tall Tales_, or `/nat options`:
 
 | Option | Default | What it does |
 | --- | --- | --- |
-| Group announcements | On | Tells your group or raid when you earn a tale (at most one every 30 seconds) |
+| Group announcements | Off | Tells your group or raid when you earn a tale (at most one every 30 seconds) |
 | Guild announcements | Off | The same for your guild |
 | Share my score | On | Lets players with the addon see your points and deaths in your tooltip |
 | Tooltip line | On | Shows the points and deaths of players with the addon in their tooltip |
@@ -156,7 +156,7 @@ En solo ou en groupe, du niveau 1 au niveau 60, dans toutes les langues du clien
 *   **Les sons du jeu** : chaque histoire sonne comme une prise : **le plouf du bouchon, puis le moulinet** que le jeu joue quand on sort un poisson. Les histoires sérieuses (niveaux 30 et 60, 100 pièces d'or, 25 zones, 1 000 quêtes, 1 000 prises, 10 000 créatures, 20 donjons, votre premier défi Legacy) ajoutent la **fanfare des hauts faits** ; les Légendes, le **son du butin légendaire**. Deux bandeaux en même temps font une seule prise, pas deux.
 *   **Le journal des histoires** : `/nat`, un raccourci clavier, le bouton de la minicarte ou le menu des addons à côté de la minicarte ouvrent une fenêtre construite avec l'art de la fenêtre Legacy de Forever. Un résumé de votre progression dans chaque catégorie et vos dernières histoires, puis une page par catégorie : icône, réplique de Nat en doré, points, date d'obtention, et une **barre de progression** pour chaque histoire en cours, qui avance pendant que vous jouez, même journal ouvert. Une recherche retrouve n'importe quelle histoire par son nom, sa description ou la réplique de Nat. **Maj-clic** sur une histoire pour la coller dans la discussion.
 *   **Votre légende dans les infobulles** : les joueurs de votre faction qui ont l'addon voient vos points et vos morts en vous survolant : _« Histoires de Nat : 455 pts - 42 morts »_. Survolez-vous pour voir la vôtre. Le compteur de morts part de la statistique **Morts au total** du jeu quand elle existe : un vétéran est un vétéran dès le premier jour.
-*   **Annonces de groupe et de guilde** : quand vous obtenez une histoire, votre groupe peut la lire dans sa discussion : _« [Nat raconte] Câlins gratuits : Cinquante câlins. Les poissons, eux, ne rendent jamais les câlins. »_ Au plus une annonce toutes les 30 secondes. Les annonces de guilde sont désactivées tant que vous ne les activez pas.
+*   **Annonces de groupe et de guilde** : quand vous obtenez une histoire, votre groupe peut la lire dans sa discussion : _« [Nat raconte] Câlins gratuits : Cinquante câlins. Les poissons, eux, ne rendent jamais les câlins. »_ Au plus une annonce toutes les 30 secondes. Les deux sont désactivées tant que vous ne les activez pas.
 *   **Nat commente vos défis Legacy** : le premier est une histoire à lui seul ; ensuite, Nat vous glisse un mot à chaque défi réussi. Vous seul le voyez.
 *   **Les apartés de Nat** : de temps en temps, Nat vous glisse un mot quand vous mourez encore et encore, que vous retombez ou vous noyez une fois de plus, ou pendant que vous pêchez. Jamais par-dessus une nouvelle histoire, au plus un toutes les quelques minutes.
 *   **Les nouvelles de la guilde** : les membres de votre guilde qui ont l'addon voient vos nouvelles histoires dans leur discussion, **dans leur propre langue**, et vous voyez les leurs. Les histoires d'un même moment voyagent ensemble ; une secrète reste « ??? » pour qui ne l'a pas encore obtenue.
@@ -229,7 +229,7 @@ _Échap > Options > AddOns > Les histoires de pêcheur de Nat_, ou `/nat options
 
 | Option | Par défaut | Ce qu'elle fait |
 | --- | --- | --- |
-| Annonces en groupe | Activée | Prévient votre groupe ou raid quand vous obtenez une histoire (au plus une fois toutes les 30 secondes) |
+| Annonces en groupe | Désactivée | Prévient votre groupe ou raid quand vous obtenez une histoire (au plus une fois toutes les 30 secondes) |
 | Annonces en guilde | Désactivée | La même chose pour votre guilde |
 | Partager mon score | Activée | Les joueurs qui ont l'addon voient vos points et vos morts dans votre infobulle |
 | Ligne d'infobulle | Activée | Affiche les points et les morts des joueurs qui ont l'addon dans leur infobulle |
