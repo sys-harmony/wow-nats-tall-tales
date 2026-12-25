@@ -45,13 +45,28 @@ local function SendAddon(msg, channel, target)
     end
 end
 
+-- One form for a player's name, "First Surname": other forms ("First-Surname", a realm
+-- after it) read the same. A first name alone stays as it is. nil when secret or empty.
 local function NormalizeName(name)
     if isSecret(name) or not name or name == "" then return nil end
-    return Ambiguate(name, "none")
+    local first, second = name:match("^([^ -]+)[ -]+([^ -]+)")
+    if not first then return name end
+    local realm = GetNormalizedRealmName and GetNormalizedRealmName()
+    return second == realm and first or first .. " " .. second
 end
 
-local function MyName()
-    return NormalizeName(UnitName("player"))
+-- A unit's full name: on WoW Forever, UnitName gives the surname as its second value.
+local function FullName(unit)
+    local first, surname = UnitName(unit)
+    if isSecret(first) or isSecret(surname) or not first then return nil end
+    return NormalizeName(surname and surname ~= "" and first .. " " .. surname or first)
+end
+
+-- Is this name the player's? System messages may give the first name alone.
+local function IsMe(name)
+    name = NormalizeName(name)
+    local me = FullName("player")
+    return name ~= nil and me ~= nil and (name == me or name == me:match("^[^ ]+"))
 end
 
 -- The creature ID of a unit, from its GUID; nil for players or when the game hides it.
@@ -107,5 +122,5 @@ local function MatchFormat(parsed, text)
 end
 
 ns.isSecret, ns.copyDefaults, ns.SendChat, ns.SendAddon = isSecret, copyDefaults, SendChat, SendAddon
-ns.NormalizeName, ns.MyName, ns.NpcID, ns.HealthFraction = NormalizeName, MyName, NpcID, HealthFraction
+ns.NormalizeName, ns.FullName, ns.IsMe, ns.NpcID, ns.HealthFraction = NormalizeName, FullName, IsMe, NpcID, HealthFraction
 ns.SpellName, ns.GreyLevel, ns.FormatToPattern, ns.MatchFormat = SpellName, GreyLevel, FormatToPattern, MatchFormat

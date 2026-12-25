@@ -3,7 +3,7 @@
 local ADDON, ns = ...
 local L = ns.L
 local Print, isSecret, SendChat, SendAddon = ns.Print, ns.isSecret, ns.SendChat, ns.SendAddon -- Util.lua
-local NormalizeName, MyName = ns.NormalizeName, ns.MyName
+local NormalizeName, FullName = ns.NormalizeName, ns.FullName
 local PREFIX = ns.ADDON_PREFIX
 
 local QUERY_COOLDOWN = 120    -- seconds between two score requests to the same player
@@ -139,8 +139,7 @@ local function AddTooltipLine(tooltip)
     end
 
     if UnitFactionGroup(unit) ~= UnitFactionGroup("player") then return end
-    local fullName = GetUnitName(unit, true)
-    local key = NormalizeName(fullName)
+    local key = FullName(unit)
     if not key then return end
 
     local entry = ns.db.cache[key]
@@ -148,14 +147,14 @@ local function AddTooltipLine(tooltip)
         tooltip:AddLine(TooltipText(entry.score, entry.deaths), 1, 0.82, 0)
     elseif not InCombatLockdown() and (not lastQuery[key] or GetTime() - lastQuery[key] > QUERY_COOLDOWN) then
         lastQuery[key] = GetTime()
-        SendAddon("Q", "WHISPER", fullName)
+        SendAddon("Q", "WHISPER", key)
     end
 end
 
 local function OnAddonMessage(prefix, msg, channel, sender)
     if prefix ~= PREFIX or isSecret(msg) or isSecret(sender) then return end
     local who = NormalizeName(sender)
-    if not who or who == MyName() then return end
+    if not who or who == FullName("player") then return end
 
     if msg == "Q" then
         if ns.db.share and not InCombatLockdown() then

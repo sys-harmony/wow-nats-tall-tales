@@ -7,7 +7,7 @@ local Print, copyDefaults = ns.Print, ns.copyDefaults -- Util.lua
 ------------------------------------------------------------------------
 -- Constants
 ------------------------------------------------------------------------
-local SCHEMA         = 3      -- saved data layout, see MIGRATIONS
+local SCHEMA         = 4      -- saved data layout, see MIGRATIONS
 
 local ACCOUNT_DEFAULTS = {
     announceGroup = true, announceGuild = false, share = true, tooltip = true,
@@ -50,6 +50,12 @@ local CHAR_MIGRATIONS = {
         for id, value in pairs(data.earned) do
             if type(value) ~= "number" then data.earned[id] = time() end
         end
+    end,
+    -- 4: hugged players are kept as "first surname", no longer "first-surname".
+    [4] = function(data)
+        local hugged = {}
+        for name in pairs(data.hugged) do hugged[(ns.NormalizeName(name) or name):lower()] = true end
+        data.hugged = hugged
     end,
 }
 

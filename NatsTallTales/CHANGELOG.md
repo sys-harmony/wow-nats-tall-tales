@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Players are recognised by their full name.** On WoW: Forever everyone has a first name and a surname. Scores now show on the right player when several share a first name, your own tales no longer come back to you as guild news, and your rolls and duels count whichever way the game writes your name.
+
 ## 0.6.0-beta (2026-12-21)
 
 - **Your past counts now.** Quests turned in and abandoned, Hearthstone uses, flights, fish caught, deaths, drownings and deadly falls now start from the game's own statistics, which it has kept since your character was created, instead of from the day you installed Nat's. Characters who already have the addon catch up at their next login, and the tales they have earned meanwhile pop up then, without guild news. A counter is never lowered.

@@ -2,7 +2,7 @@
 
 local ADDON, ns = ...
 local L = ns.L
-local Print, isSecret, NormalizeName, MyName = ns.Print, ns.isSecret, ns.NormalizeName, ns.MyName -- Util.lua
+local Print, isSecret, NormalizeName, FullName, IsMe = ns.Print, ns.isSecret, ns.NormalizeName, ns.FullName, ns.IsMe -- Util.lua
 local NpcID, HealthFraction, SpellName, GreyLevel = ns.NpcID, ns.HealthFraction, ns.SpellName, ns.GreyLevel
 local FormatToPattern, MatchFormat = ns.FormatToPattern, ns.MatchFormat
 local Inc, Trigger, CheckFeats = ns.Inc, ns.Trigger, ns.CheckFeats -- Core.lua
@@ -101,7 +101,7 @@ local function OnEmote(token, target)
         elseif UnitIsPlayer("target") then
             local isMe = UnitIsUnit("target", "player")
             if not isSecret(isMe) and not isMe then
-                who = GetUnitName("target", true)
+                who = FullName("target")
             end
         end
         who = NormalizeName(who)
@@ -290,10 +290,9 @@ end
 
 local function OnSystemMessage(text)
     if isSecret(text) or type(text) ~= "string" then return end
-    local me = MyName()
 
     local roll = MatchFormat(rollPattern, text)
-    if roll and NormalizeName(roll[1]) == me and tonumber(roll[3]) == 1 and tonumber(roll[4]) == 100 then
+    if roll and IsMe(roll[1]) and tonumber(roll[3]) == 1 and tonumber(roll[4]) == 100 then
         local value = tonumber(roll[2])
         if value == 1 then Trigger("ROLL_1") elseif value == 100 then Trigger("ROLL_100") end
         return
@@ -301,7 +300,7 @@ local function OnSystemMessage(text)
 
     for _, parsed in ipairs(duelPatterns) do
         local duel = MatchFormat(parsed, text)
-        if duel and NormalizeName(duel[2]) == me then   -- argument 2 is the loser
+        if duel and IsMe(duel[2]) then   -- argument 2 is the loser
             Inc("duelLosses")
             return
         end
@@ -513,7 +512,7 @@ function ns.InitTrackers()
     if RetrieveCorpse then hooksecurefunc("RetrieveCorpse", function() Inc("ghostRuns") end) end
     if AcceptResurrect then
         hooksecurefunc("AcceptResurrect", function()
-            local who = NormalizeName(lastResser)
+            local who = not isSecret(lastResser) and lastResser and Ambiguate(lastResser, "none")
             local inParty, inRaid = who and UnitInParty(who), who and UnitInRaid(who)
             if who and not isSecret(inParty) and not isSecret(inRaid) and not inParty and not inRaid then
                 Trigger("SAVED_BY_STRANGER")

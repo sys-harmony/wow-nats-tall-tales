@@ -8,13 +8,16 @@ section("login")
 NatsTallTalesDB = { announceGroup = true, announceGuild = false, tooltip = true, share = true, sound = true, natSound = true,
                     cache = { Vieux = { score = 10, count = 2, t = S.clock } } }
 NatsTallTalesCharDB = { installLevel = 12, stats = { jumps = 99, deaths = 1, quests = 49 },
-                        earned = { DEATH1 = S.clock - 500, LVL10 = true }, campSpots = {}, zoneIDs = {} }
+                        earned = { DEATH1 = S.clock - 500, LVL10 = true }, campSpots = {}, zoneIDs = {},
+                        hugged = { ["alice-val"] = true, bob = true } }
 
 fire("ADDON_LOADED", "NatsTallTales")
-assert(NatsTallTalesDB.schema == 3 and NatsTallTalesCharDB.schema == 3, "schema not set")
+assert(NatsTallTalesDB.schema == 4 and NatsTallTalesCharDB.schema == 4, "schema not set")
 assert(NatsTallTalesDB.natSound == nil, "old option left behind")
 assert(NatsTallTalesDB.cache.Vieux.deaths == 0, "account migration")
 assert(type(NatsTallTalesCharDB.earned.LVL10) == "number", "char migration")
+local hugged = NatsTallTalesCharDB.hugged
+assert(hugged["alice val"] and hugged.bob and not hugged["alice-val"], "hugged players keep their hug under the new form")
 ok("0.3.0 data migrated, new option natSpeaks = " .. tostring(NatsTallTalesDB.natSpeaks))
 fire("PLAYER_LOGIN")
 fire("PLAYER_ENTERING_WORLD", true, false)
