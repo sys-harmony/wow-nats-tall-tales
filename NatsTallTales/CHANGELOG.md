@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.6.2-beta (2026-12-26)
 
 - The tale for opening your map 500 times has its icon back.
 - In a battleground with friends, announcements and scores reach your own group instead of being lost.
