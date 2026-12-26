@@ -143,7 +143,7 @@ ns.Feats = {
     { id = "OUT_OF_RANGE500", cat = "OOPS", points = 10, icon = I.."Ability_Marksmanship", stat = "outOfRange", goal = 500 },
     { id = "BAGS_FULL100",    cat = "OOPS", points = 10, icon = I.."INV_Misc_Bag_08", stat = "bagsFull", goal = 100 },
     { id = "NO_MANA250",      cat = "OOPS", points = 10, icon = I.."Spell_Shadow_ManaBurn", stat = "noMana", goal = 250 },
-    { id = "MAP500",          cat = "OOPS", points = 10, icon = I.."INV_Misc_Map_02", stat = "mapOpens", goal = 500 },
+    { id = "MAP500",          cat = "OOPS", points = 10, icon = I.."INV_Misc_Map_01", stat = "mapOpens", goal = 500 },
 
     -- Going With the Flow: time and rest
     { id = "AFKCITY",     cat = "FLOW", points = 10, icon = I.."Spell_Nature_Sleep", stat = "afkCitySeconds", goal = 3600 },

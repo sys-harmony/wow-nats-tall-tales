@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The tale for opening your map 500 times has its icon back.
+
 ## 0.6.1-beta (2026-12-25)
 
 - **Players are recognised by their full name.** On WoW: Forever everyone has a first name and a surname. Scores now show on the right player when several share a first name, your own tales no longer come back to you as guild news, and your rolls and duels count whichever way the game writes your name.
