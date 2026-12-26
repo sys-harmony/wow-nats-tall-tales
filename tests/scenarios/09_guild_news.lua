@@ -60,6 +60,9 @@ local sent2, where = announce(); assert(sent2 and where == "PARTY", "group: " ..
 S.inRaid = true; sent2, where = announce(); assert(sent2 and where == "RAID", "raid: " .. where)
 S.inRaid, S.inGroup, S.instanceGroup = false, false, true
 sent2, where = announce(); assert(sent2 and where == "INSTANCE_CHAT", "a group made by the game: " .. where)
+S.inGroup = true
+sent2, where = announce(); assert(sent2 and where == "PARTY", "friends in a battleground: " .. where)
+S.inGroup = false
 S.chatLocked = true; assert(announce() == false, "nothing said when the game locks chat: the tale is printed for you")
 S.chatLocked, S.instanceGroup = false, false
 assert(announce() == false, "solo, nothing to announce")

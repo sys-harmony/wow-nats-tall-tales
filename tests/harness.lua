@@ -189,8 +189,13 @@ function IsResting() return S.resting end
 function InCombatLockdown() return S.combat == true end
 function IsInGuild() return S.guild end
 LE_PARTY_CATEGORY_HOME, LE_PARTY_CATEGORY_INSTANCE = 1, 2
-function IsInRaid() return S.inRaid == true end
-function IsInGroup(category)   -- S.inGroup: a group of players; S.instanceGroup: one made by the game
+-- S.inGroup, S.inRaid: a group of players; S.instanceGroup: one made by the game, a battleground's raid
+function IsInRaid(category)
+    if category == LE_PARTY_CATEGORY_HOME then return S.inRaid == true end
+    if category == LE_PARTY_CATEGORY_INSTANCE then return S.instanceGroup == true end
+    return S.inRaid == true or S.instanceGroup == true
+end
+function IsInGroup(category)
     if category == LE_PARTY_CATEGORY_HOME then return S.inGroup end
     if category == LE_PARTY_CATEGORY_INSTANCE then return S.instanceGroup == true end
     return S.inGroup or S.instanceGroup == true

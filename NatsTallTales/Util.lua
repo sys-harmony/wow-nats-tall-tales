@@ -36,15 +36,12 @@ local function SendChat(msg, channel)
     return (pcall(fn, msg, channel))
 end
 
--- Chat type of the player's group, nil when solo. A group made by the game for an
--- instance or a battleground only hears INSTANCE_CHAT.
+-- Chat type of the player's group, nil when solo: the group the players made, even inside a
+-- battleground, else the one the game made, which only hears INSTANCE_CHAT.
 local function GroupChannel()
-    if LE_PARTY_CATEGORY_INSTANCE and LE_PARTY_CATEGORY_HOME
-        and IsInGroup(LE_PARTY_CATEGORY_INSTANCE) and not IsInGroup(LE_PARTY_CATEGORY_HOME) then
-        return "INSTANCE_CHAT"
-    end
-    if IsInRaid() then return "RAID" end
-    if IsInGroup() then return "PARTY" end
+    if IsInRaid(LE_PARTY_CATEGORY_HOME) then return "RAID" end
+    if IsInGroup(LE_PARTY_CATEGORY_HOME) then return "PARTY" end
+    if LE_PARTY_CATEGORY_INSTANCE and IsInGroup(LE_PARTY_CATEGORY_INSTANCE) then return "INSTANCE_CHAT" end
 end
 
 -- Addon messages (prefix NatTales1), plain text:
