@@ -7,7 +7,7 @@ local fire, ok, note, section = T.fire, T.ok, T.note, T.section
 section("minimap")
 local mb = NatsTallTalesMinimapButton
 assert(mb and mb:IsShown(), "minimap button not shown at login")
-note(string.format("button at %.1f, %.1f (default angle 225)", seen.minimapPoint.x, seen.minimapPoint.y))
+note(string.format("button at %.1f, %.1f (default angle 240)", seen.minimapPoint.x, seen.minimapPoint.y))
 mb._scripts.OnDragStart(mb); S.cursorX, S.cursorY = 1000, 900; mb._scripts.OnUpdate(mb); mb._scripts.OnDragStop(mb)
 note(string.format("dragged above the minimap: angle %d, button at %.1f, %.1f", NatsTallTalesDB.minimapAngle, seen.minimapPoint.x, seen.minimapPoint.y))
 assert(math.abs(NatsTallTalesDB.minimapAngle - 90) < 0.01 and math.abs(seen.minimapPoint.y - 75) < 0.01, "drag")

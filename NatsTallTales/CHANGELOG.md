@@ -4,6 +4,7 @@
 
 - The tale for opening your map 500 times has its icon back.
 - In a battleground with friends, announcements and scores reach your own group instead of being lost.
+- On a new install, the minimap button no longer lands on the one of Vestiges.
 
 ## 0.6.1-beta (2026-12-25)
 

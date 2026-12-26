@@ -12,7 +12,7 @@ local SCHEMA         = 4      -- saved data layout, see MIGRATIONS
 local ACCOUNT_DEFAULTS = {
     announceGroup = false, announceGuild = false, share = true, tooltip = true,
     sound = true, natSpeaks = true, natRemarks = true, legacyComments = true, guildNews = true,
-    showMinimap = true, minimapAngle = 225,
+    showMinimap = true, minimapAngle = 240,
     cache = {}, journal = {},
 }
 local CHAR_DEFAULTS = {

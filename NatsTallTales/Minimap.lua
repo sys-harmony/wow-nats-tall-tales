@@ -31,7 +31,7 @@ local SHAPES = {
 local button
 
 local function PlaceButton()
-    local angle = math.rad(ns.db.minimapAngle or 225)
+    local angle = math.rad(ns.db.minimapAngle or 240)
     local x, y = math.cos(angle), math.sin(angle)
     local quarter = 1 + (x < 0 and 1 or 0) + (y > 0 and 2 or 0)
     local shape = GetMinimapShape and GetMinimapShape() or "ROUND"
